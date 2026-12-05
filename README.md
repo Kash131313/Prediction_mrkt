@@ -26,6 +26,7 @@ The public contributor documentation is in English.
 - [Build and test](docs/BUILD.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Contract behavior and administrator powers](docs/CONTRACTS.md)
+- [Money flows and payouts](docs/MONEY_FLOWS.md)
 - [Authority and payouts](docs/AUTHORITY_AND_PAYOUTS.md)
 - [Deployment identity and code hashes](docs/DEPLOYMENT.md)
 - [Application map](docs/APP_MAP.md)
