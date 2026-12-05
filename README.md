@@ -30,6 +30,7 @@ The public contributor documentation is in English.
 - [Authority and payouts](docs/AUTHORITY_AND_PAYOUTS.md)
 - [Deployment identity and code hashes](docs/DEPLOYMENT.md)
 - [Application map](docs/APP_MAP.md)
+- [Shellnet test deployment](shellnet/README.md)
 - [Status and known limitations](docs/STATUS.md)
 - [Security and publication boundaries](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)

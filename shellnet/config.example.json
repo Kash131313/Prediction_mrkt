@@ -1,0 +1,13 @@
+{
+  "network": "shellnet",
+  "graphql": "https://shellnet.ackinacki.org/graphql",
+  "webOrigin": "http://127.0.0.1:5182",
+  "apiOrigin": "http://127.0.0.1:5183",
+  "contracts": {
+    "predictionMarket": null,
+    "exchangeVault": null,
+    "walletTemplate": null,
+    "dappConfig": null
+  },
+  "deploymentStatus": "pending-compatibility-check"
+}
