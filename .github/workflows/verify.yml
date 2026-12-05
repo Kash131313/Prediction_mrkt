@@ -1,0 +1,41 @@
+name: Verify source
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: web/.tools
+          key: wasm-bindgen-0.2.121
+      - run: npm install --global wasm-bindgen-cli@0.2.121
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npm run build:chain
+        working-directory: web
+      - run: npm test
+        working-directory: web
+  registrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: npm
+          cache-dependency-path: media-server/wallet-registrar/package.json
+      - run: npm test
+        working-directory: media-server/wallet-registrar

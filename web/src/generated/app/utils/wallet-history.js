@@ -1,0 +1,40 @@
+
+import { parseTokenUnits, formatTokenAmount } from './token-amount.js';
+import { verifiedMarketPaymentContext } from './market-payment-context.js';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCALES=[['nackl','NACKL',9],['shell','SHELL',9],['usdc','USDC',6]];
+export function historyText(locale){return String(locale).startsWith('ru')?{
+ back:'Назад',title:'История переводов',hint:'Показаны отдельные переводы. Комиссии и служебные изменения баланса сюда не входят. Сохранённые записи доступны на этом устройстве.',loading:'Читаем историю…',more:'Загрузить ещё',read:'Не удалось загрузить историю. Сохранённые записи показаны ниже; повторите чтение.',store:'Не удалось сохранить журнал. Новые записи видны сейчас, но могут исчезнуть после перезапуска.',damaged:'Локальный журнал недоступен или повреждён. Он сохранён без изменений; свежие записи показаны отдельно.',empty:'Нет записей для показа',cached:'Сохранённые записи; актуальная история ещё не проверена.',complete:'Доступная история прочитана до конца.',partial:'Есть служебные или ещё неподтверждённые сообщения; они не показаны как переводы.',preview:'Предпросмотр: вымышленные данные.',count:'Загружено',previous:'Предыдущие',next:'Следующие',select:'Выбрать',done:'Готово',cancel:'Отмена',hide:'Скрыть выбранные',selected:'Выбрано',hidden:'Записи скрыты только на этом устройстве. Блокчейн не изменён.',incoming:'Входящий перевод',outgoing:'Исходящий перевод',sent:'Отправлено',credited:'Зачислено',legacy:'Старая сохранённая запись; точность и зачисление не перепроверены',detail:'Детали перевода',purpose:'Назначение',status:'Статус',copyAddress:'Копировать адрес',amount:'Сумма',date:'Дата и время',from:'От кого',to:'Кому',id:'ID сообщения',close:'Закрыть',copy:'Копировать',copied:'Скопировано',copyError:'Не удалось скопировать.',event:'Открыть событие',self:'Перевод себе',bounce:'Возврат перевода',marketIn:'Перевод от контракта #4ALL',marketOut:'Оплата маркета #4ALL',pull:'↓ Тяните вниз для обновления',release:'↑ Отпустите для обновления'
+}:{
+ back:'Back',title:'Transfer history',hint:'Each row is one transfer. Fees and service balance changes are separate. Saved entries are available on this device.',loading:'Reading history…',more:'Load more',read:'Could not load history. Saved entries are shown below; retry reading.',store:'Could not save history. New entries are visible now but may disappear after restart.',damaged:'Local history is unavailable or damaged. It was left unchanged; fresh entries are shown separately.',empty:'No entries to show',cached:'Saved entries; current history has not been checked.',complete:'All available history has been read.',partial:'Some messages are service traffic or are not yet confirmed; they are not shown as transfers.',preview:'Preview: sample data only.',count:'Loaded',previous:'Previous',next:'Next',select:'Select',done:'Done',cancel:'Cancel',hide:'Hide selected',selected:'Selected',hidden:'Entries are hidden on this device only. The blockchain is unchanged.',incoming:'Incoming transfer',outgoing:'Outgoing transfer',sent:'Sent',credited:'Credited',legacy:'Older saved entry; accuracy and credit have not been rechecked',detail:'Transfer details',purpose:'Purpose',status:'Status',copyAddress:'Copy address',amount:'Amount',date:'Date and time',from:'From',to:'To',id:'Message ID',close:'Close',copy:'Copy',copied:'Copied',copyError:'Could not copy.',event:'Open event',self:'Transfer to self',bounce:'Transfer returned',marketIn:'Transfer from #4ALL contract',marketOut:'#4ALL market payment',pull:'↓ Pull down to refresh',release:'↑ Release to refresh'
+};}
+
+const shortCounterparty=value=>value?value.slice(0,8)+'…'+value.slice(-6):'';
+export function historyAmounts(tx){
+ const sign=tx.is_incoming?'+':'-';return SCALES.flatMap(([key,token,scale])=>{
+  const units=tx[key+'_nano'];
+  if(typeof units==='string'&&units!==''){try{return parseTokenUnits(units)>0n?[`${sign}${formatTokenAmount(units,scale)} ${token}`]:[];}catch{return[];}}
+  if(!tx.history_verified&&typeof tx[key]==='string'&&/^[+-]?\d+(?:\.\d+)?$/.test(tx[key])&&tx[key].length<=60)return[`${tx[key]} ${token}`];return[];
+ });
+}
+
+function title(tx,c){const context=verifiedMarketPaymentContext(tx);
+ if(context)return (c.back==='Back'?({secondary_sale:'Bet sale proceeds',purchase_change:'Excess payment returned',sale_platform_fee:'Sale fee',position_payout:'Bet payout',position_refund:'Bet refund',position_win:'Bet winnings',public_pool_refund:'Bet refund',creator_fee:'Creator fee',creator_deposit:'Creator deposit returned',publication_deposit:'Publication deposit returned',platform_fee:'Platform fee',confiscated_deposit:'Confiscated deposit',creation_fee:'Creation fee',listing_fee:'Listing fee'})[context.payment_kind]||'Event payment':context.reason);
+ return ({'Перевод себе':c.self,'Возврат перевода':c.bounce,'Перевод от контракта #4ALL':c.marketIn,'Операция в маркете #4ALL':c.marketOut})[tx.comment]||(tx.is_incoming?c.incoming:c.outgoing);
+}
+const when=(ts,locale)=>ts?new Date(ts*1000).toLocaleString(String(locale).startsWith('ru')?'ru-RU':'en-GB'):'—';
+export function historyRows(items,locale,selected=new Set(),selecting=false){const c=historyText(locale);
+ return items.filter(tx=>historyAmounts(tx).length).map((tx,i)=>`<button id="historyRow${i}" data-history-id="${esc(tx.id)}" style="display:block;width:100%;text-align:left;padding:14px;margin:6px 0;background:${selected.has(tx.id)?'#10261a':'#13171c'};border:1px solid #26333b;border-radius:10px;line-height:1.6;overflow-wrap:anywhere;color:#eee;">
+ <strong>${selecting?(selected.has(tx.id)?'☑ ':'☐ '):''}${esc(title(tx,c))}</strong><div style="color:${tx.is_incoming?'#4ee394':'#ff9696'};">${historyAmounts(tx).map(esc).join('<br>')||'—'}</div>
+ <div>${esc(tx.history_verified?(tx.delivery_status==='credited'?c.credited:c.sent):c.legacy)}</div><small>${esc(when(tx.timestamp,locale))}</small>
+ <div><small>${esc(tx.counterparty_name||shortCounterparty(tx.counterparty||''))}</small></div></button>`).join('');
+}
+export function historyHtml(locale){const c=historyText(locale);return `<div class="screen-nav" style="flex-shrink:0;"><button id="historyBack" class="back-btn">← ${c.back}</button></div>
+ <div id="historyScroll" class="wallet-content" style="flex:1;min-height:0;overflow-y:auto;overflow-wrap:anywhere;line-height:1.6;"><div id="ptrIndicator" style="display:none;"></div><h2 class="form-title">${c.title}</h2>
+ <p id="historyStatus" role="status">${c.loading}</p><p id="historyError" class="form-error" role="alert"></p><p id="historyStorage" class="form-error" role="alert"></p><p id="historyPreview" style="display:none;color:#ffcc66;">${c.preview}</p>
+ <button id="historySelect" class="btn-secondary" disabled>${c.select}</button><div id="historySelection" style="display:none;flex-wrap:wrap;gap:8px;margin:12px 0;"><span id="historySelected"></span><button id="historyHide" class="btn-secondary" disabled>${c.hide}</button><button id="historyCancel" class="btn-secondary">${c.cancel}</button></div>
+ <div id="historyList"></div><p id="historyCount"></p><div style="display:flex;flex-wrap:wrap;gap:8px;"><button id="historyPrevious" class="btn-secondary" disabled>${c.previous}</button><button id="historyNext" class="btn-secondary" disabled>${c.next}</button></div><button id="historyMore" class="btn-primary" style="width:100%;margin:16px 0;display:none;" disabled>${c.more}</button></div>
+ <div id="historyOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:500;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;"><div style="width:100%;max-width:420px;max-height:calc(100vh - 24px);overflow:auto;padding:18px;background:#13171c;border-radius:12px;box-sizing:border-box;overflow-wrap:anywhere;"><h3>${c.detail}</h3><div id="historyDetail"></div><p id="historyCopyStatus" role="status"></p><button id="historyClose" class="btn-secondary" style="width:100%;margin-top:12px;">${c.close}</button></div></div>`;}
+
+
+export const historyTitle=(tx,locale)=>title(tx,historyText(locale));

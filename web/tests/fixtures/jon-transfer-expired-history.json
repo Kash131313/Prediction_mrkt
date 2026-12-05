@@ -1,0 +1,43 @@
+{
+  "observedUtc": "2026-10-22T21:05:24.004850+00:00",
+  "operation": {
+    "message_id": "dddbc6c9ee08c82954db7391baaff18f54f31196674f3e6c8b6a206dfbd614ea",
+    "body_hash": "8b4ec25c33d8d8a28c9652ffc71eb458ac0a1ec75129cc964cfba29c6fc51506",
+    "signer": "e2229b7c6748e10d0a8d38e365a08a32eff16e0ec750af01e1b25abbc485658e",
+    "wallet": "0:07b4a18b45654ff40f57caec127b4672aed218418944589bcb3edd43ef015b00",
+    "recipients": [
+      "0:0124de720c3e299f54698e2fbdc0d80465ab7958272dd36f3846e81499753b1c"
+    ],
+    "token": "NACKL",
+    "amount_each_nano": "1000000000",
+    "batch_mode": false,
+    "expires_at": 1792476697,
+    "created_at": 1792476517,
+    "execution": null,
+    "progress": [
+      {
+        "address": "0:0124de720c3e299f54698e2fbdc0d80465ab7958272dd36f3846e81499753b1c",
+        "message_id": null,
+        "status": "pending"
+      }
+    ],
+    "outcome": "pending"
+  },
+  "finalizedTimestamp": 1792702823,
+  "pages": [
+    {
+      "data": {
+        "blockchain": {
+          "account": {
+            "transactions": {
+              "edges": [],
+              "pageInfo": {
+                "hasNextPage": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

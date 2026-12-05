@@ -1,0 +1,27 @@
+[Unit]
+Description=4ALL isolated wallet registrar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wallet-registrar
+Group=wallet-registrar
+WorkingDirectory=/opt/4all-wallet-registrar
+Environment=WALLET_REGISTRAR_CONFIG=/etc/4all-wallet-registrar/config.json
+ExecStart=/usr/bin/node /opt/4all-wallet-registrar/main.cjs
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/4all-wallet-registrar
+ReadOnlyPaths=/etc/4all-wallet-registrar
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStopSec=60
+# A crash requires inspection of the stale lock and uncertain requests.
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

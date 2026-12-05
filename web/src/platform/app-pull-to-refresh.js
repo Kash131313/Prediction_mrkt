@@ -1,0 +1,3 @@
+import {attachBrowserRefresh} from '../core/browser-pull-refresh.js';
+export {spinRefreshButton,refreshButtonHtml,PTR_INDICATOR_HTML} from '../generated/browser-pull-ui.js';
+export function attachPullToRefresh(container,indicator,onRefresh,copy={}){if(!container||!indicator)return;return attachBrowserRefresh(container,onRefresh,{canStart:()=>!copy.canStart||copy.canStart({target:container}),onHint:state=>{indicator.style.display=state?'block':'none';indicator.textContent=state==='loading'?'…':state==='release'?copy.release||'↑ Отпустите для обновления':copy.pull||'↓ Тяните вниз для обновления';indicator.style.color=state==='release'?'#4caf50':'#888';}});}

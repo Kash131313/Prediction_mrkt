@@ -1,0 +1,14 @@
+{
+  "description": "Offline compatibility vector. Synthetic private bytes [7;32], never a real wallet or live token.",
+  "now": 1700000000000,
+  "challenge": {
+    "version": 1,
+    "pubkeyHex": "13be4feaeaf204c7fd3358fc9c00721881d174278128227ec674f37f7fe97b6d",
+    "ephemeralPubkey": "525e22ff7fb15735fd6a1bb3098072efdacd260216eb1341078e1406c94f8679",
+    "salt": "d1b75e8b9a3750abc554a66c584c7777a89efc2696c5504aa1581ea415d50943",
+    "nonce": "6eca4c45b95d0caa973d8215",
+    "ciphertext": "9fa292e456d4af779f0c0d4c090cc8874f42d2de43f9bd7b76c78639fdc4a8604bd7c9a5c676ebbbff53b13daad424db",
+    "expiresAt": 1700000060000
+  },
+  "expectedToken": "offline-fixture-token"
+}

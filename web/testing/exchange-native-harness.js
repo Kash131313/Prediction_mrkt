@@ -1,0 +1,27 @@
+import {AppExchangeService} from '../src/core/app-exchange-service.js';
+import {WalletExchange} from '../src/core/wallet-exchange.js';
+import '../src/style.css';
+import {ChainWorker,fetchAccount,marketSnapshot} from '../src/core/chain.js';
+import {CONFIG} from '../src/config.js';
+import contracts from '../src/generated/contracts.json';
+import {canonicalAddress} from '../src/core/bytes.js';
+import {walletReader} from '../src/core/wallet-identity.js';
+import {WalletMarketActions} from '../src/core/wallet-market-actions.js';
+import {AppMarketService} from '../src/core/app-market-service.js';
+import {APP_MARKET_WRITES} from '../src/core/app-market-commands.js';
+import {WalletDirectory} from '../src/core/wallet-directory.js';
+import {openAppFeatures} from '../src/app-features-ui.js';
+if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('LOCAL_ONLY');
+const status=document.querySelector('#status'),button=document.querySelector('#open');let opened;
+button.onclick=async()=>{if(opened?.open)return;button.disabled=true;status.textContent='Читаем публичные данные Test13…';try{
+ const chain=new ChainWorker(),signal=new AbortController().signal,pm=await fetchAccount(CONFIG.market,{signal}),snapshot=marketSnapshot(chain,pm,signal);
+ const address=canonicalAddress((await snapshot.get('getAddressByWalletName',{walletName:'Test13'})).value0,CONFIG.dapp);
+ const account=await fetchAccount(address,{signal}),info=await chain.call({op:'account',account,address,abi:JSON.stringify(contracts.wallet)},{signal});
+ const publicKey=BigInt(info.fields._pubkey).toString(16).padStart(64,'0');const session={identity:{name:'Test13',publicKey,binding:{address,codeHash:info.codeHash,kind:'existing'}},actionSignal:signal,withSecret(){throw Error('TEST_NO_SIGNING');}};
+ const reader=walletReader({chain,fetchAccount,marketSnapshot,contracts,config:CONFIG});
+ const vault={operationState:async()=>({records:[],blocked:false,creationBatches:[]})};
+ const actions=new WalletMarketActions({session,vault,reader,chain,abi:contracts.wallet,pmAbi:contracts.pm,snapshot:marketSnapshot});
+ const market=new AppMarketService({session,reader,chain,actions}),exchange=new AppExchangeService({session,vault,exchange:new WalletExchange({session,vault,reader,chain,snapshot:marketSnapshot,abi:contracts.wallet})}),registry=new WalletDirectory({chain});
+ const service={async invoke(command,args,options){if(command==='exchange_tokens_with_password'||command==='financial_archive_action'&&args.action==='connect'||APP_MARKET_WRITES.includes(command))throw Error('TEST_NO_SIGNING');if(exchange.handles(command,args))return exchange.invoke(command,args,options);if(command==='get_local_wallet_info')return {address,wallet_name:'Test13',public_key:publicKey};if(market.handles(command))return market.invoke(command,args,options).catch(error=>{console.warn(command,String(error.message).slice(0,180));throw error;});if(command==='get_wallet_name')return registry.name(args.pnAddress,options);if(command==='resolve_wallet_name')return registry.resolve(args.walletName,options);if(command==='get_platform')return 'web';if(command==='get_app_state')return {biometric_enabled:false,password_biometric_enabled:false,language:'ru'};if(['has_stored_wallet_password','is_password_biometric_enabled'].includes(command))return false;throw Error('TEST_READ_ONLY');},close(){exchange.close();market.close();registry.close();chain.close();}};
+ opened=openAppFeatures({session,service,route:'exchange-main',language:'ru',appShell:true,onBack:()=>{},onNavigate:()=>{}});status.textContent='Публичные данные Test13. Отправка запрещена.';
+ }catch(e){status.textContent='Не удалось открыть стенд: '+e.message;}finally{button.disabled=false;}};

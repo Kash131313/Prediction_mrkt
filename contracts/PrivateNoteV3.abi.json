@@ -1,0 +1,259 @@
+{
+	"ABI version": 2,
+	"version": "2.4",
+	"header": ["pubkey", "time", "expire"],
+	"functions": [
+		{
+			"name": "constructor",
+			"inputs": [
+				{"name":"_predictionMarket","type":"address"},
+				{"name":"shellAmount","type":"uint64"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "upgradeCode",
+			"inputs": [
+				{"name":"newcode","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getCodeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "execute",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"value","type":"uint128"},
+				{"name":"payload","type":"cell"},
+				{"name":"bounce","type":"bool"},
+				{"name":"cc","type":"map(uint32,varuint32)"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "withdraw",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "batchWithdraw",
+			"inputs": [
+				{"name":"recipients","type":"address[]"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amountEach","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "batchTransferNative",
+			"inputs": [
+				{"name":"recipients","type":"address[]"},
+				{"name":"amountEach","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "exchangeToken",
+			"inputs": [
+				{"name":"shellAmount","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "estimateExecuteGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateForwardValue",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateWithdrawGas",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateBatchTransferGas",
+			"inputs": [
+				{"name":"recipientCount","type":"uint16"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateExchangeGas",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getOwnerPubkey",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint256"}
+			]
+		},
+		{
+			"name": "getWalletNameHash",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint256"}
+			]
+		},
+		{
+			"name": "getBalance",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getTokenBalance",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getPredictionMarket",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"address"}
+			]
+		},
+		{
+			"name": "hasWalletName",
+			"inputs": [
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+				{"name":"value0","type":"bool"}
+			]
+		},
+		{
+			"name": "predictionMarket",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"predictionMarket","type":"address"}
+			]
+		},
+		{
+			"name": "codeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"codeVersion","type":"uint32"}
+			]
+		}
+	],
+	"events": [
+		{
+			"name": "MessageExecuted",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"value","type":"uint128"},
+				{"name":"bounce","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "TokenWithdrawn",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "BatchTokenWithdrawn",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amountEach","type":"uint128"},
+				{"name":"recipientCount","type":"uint16"},
+				{"name":"totalAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "BatchNativeTransferred",
+			"inputs": [
+				{"name":"amountEach","type":"uint128"},
+				{"name":"recipientCount","type":"uint16"},
+				{"name":"totalAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ShellConverted",
+			"inputs": [
+				{"name":"shellAmount","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "CodeUpgraded",
+			"inputs": [
+				{"name":"newVersion","type":"uint32"}
+			],
+			"outputs": [
+			]
+		}
+	],
+	"fields": [
+		{"init":true,"name":"_pubkey","type":"uint256"},
+		{"init":false,"name":"_timestamp","type":"uint64"},
+		{"init":false,"name":"_constructorFlag","type":"bool"},
+		{"init":true,"name":"_ownerPubkey","type":"uint256"},
+		{"init":true,"name":"_walletNameHash","type":"uint256"},
+		{"init":false,"name":"predictionMarket","type":"address"},
+		{"init":false,"name":"codeVersion","type":"uint32"}
+	]
+}

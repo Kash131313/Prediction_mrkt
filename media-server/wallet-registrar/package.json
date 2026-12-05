@@ -1,0 +1,1 @@
+{"name":"4all-wallet-registrar","private":true,"version":"0.1.0","engines":{"node":">=22.22.0 <23"},"scripts":{"start":"node main.cjs","operator":"node operator.cjs","test":"node --test test/*.cjs"}}

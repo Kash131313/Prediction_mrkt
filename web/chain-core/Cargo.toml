@@ -1,0 +1,32 @@
+[package]
+name = "fourall-web-chain"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.121"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+num-traits = "0.2"
+ed25519-dalek = "2"
+base64 = "0.22"
+hex = "0.4"
+sha2 = "0.10"
+num-bigint = "0.4"
+tvm_types = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+tvm_block = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an", default-features = false }
+tvm_abi = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+tvm_vm = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an", default-features = false, features = ["wasm_web"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

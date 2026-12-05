@@ -1,0 +1,2 @@
+export const APP_SETTINGS_COMMANDS=Object.freeze(['check_wallet_code_update','get_wallet_code_update_operations','recheck_wallet_code_update_operations','upgrade_wallet_code_with_password']);
+export function appSettingsError(error){const code=typeof error==='string'?error:error?.message;return code==='WALLET_DECRYPT_FAILED'?'PASSWORD_INVALID':/^(?:WALLET_UPDATE|APP|SESSION|TRANSFER)_[A-Z_]+$/.test(code||'')?code:'WALLET_UPDATE_READ';}

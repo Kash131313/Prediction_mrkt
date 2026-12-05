@@ -1,0 +1,12 @@
+
+
+export function walletAccessText(locale){return String(locale).startsWith('ru')?{
+ back:'Назад',seed:'Seed-фраза',unlock:'Пароль кошелька',hint:'Эти 12 слов восстанавливают доступ к кошельку. Запишите их и никому не передавайте.',password:'Пароль кошелька',show:'Показать фразу',continue:'Продолжить',copy:'Копировать',copied:'Seed-фраза скопирована',copyError:'Не удалось скопировать фразу. Попробуйте ещё раз.',open:'Открыть кошелёк',wrong:'Неверный пароль или повреждены данные кошелька.',read:'Не удалось проверить доступ. Вернитесь в кошелёк и попробуйте снова.',busy:'Проверяем…',preview:'Предпросмотр: вымышленные данные. Не используйте эту фразу для настоящих денег.'
+ }:{back:'Back',seed:'Seed phrase',unlock:'Wallet password',hint:'These 12 words restore access to your wallet. Write them down and keep them private.',password:'Wallet password',show:'Show phrase',continue:'Continue',copy:'Copy',copied:'Seed phrase copied',copyError:'Could not copy the phrase. Try again.',open:'Open Wallet',wrong:'Wrong password or damaged wallet data.',read:'Could not verify access. Return to Wallet and try again.',busy:'Checking…',preview:'Preview: sample data only. Never use this phrase for real funds.'};}
+export function walletAccessHtml(seed,locale){const c=walletAccessText(locale);return `<div class="screen-nav"><button id="accessBack" class="back-btn">← ${c.back}</button></div><div class="wallet-content wallet-access-content">
+ <h2 id="accessTitle" class="form-title">${seed?c.seed:c.unlock}</h2><p id="accessPreview" style="display:none;color:#ffcc66;">${c.preview}</p>
+ ${seed?`<section id="accessIntro" class="wallet-access-panel"><p>${c.hint}</p><button id="accessShow" class="btn-primary" disabled>${c.show}</button></section>`:''}
+ <section id="accessPasswordStage" class="wallet-access-panel" style="display:${seed?'none':'block'}"><label class="form-label" for="accessPassword">${c.password}</label><input id="accessPassword" class="form-input" type="password" autocomplete="current-password" data-wallet-password="true" data-password-biometric-confirm="#accessSubmit" /><button id="accessSubmit" class="btn-primary" disabled>${seed?c.continue:c.open}</button></section>
+ <p id="accessError" class="form-error" role="alert"></p>
+ ${seed?`<section id="accessReveal" class="wallet-access-panel" style="display:none"><div id="accessWords" class="wallet-seed-grid"></div><button id="accessCopy" class="btn-primary" disabled>${c.copy}</button><p id="accessCopyStatus" role="status"></p></section>`:''}</div>`;}
+

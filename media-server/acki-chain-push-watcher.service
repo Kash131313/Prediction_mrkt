@@ -1,0 +1,22 @@
+[Unit]
+Description=Acki Market blockchain push watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/srv/acki-chain-watcher
+ExecStart=/srv/acki-chain-watcher/target/release/acki-chain-push-watcher
+Restart=always
+RestartSec=10
+Environment=CHAIN_WATCHER_MODE=cursor
+Environment=CHAIN_WATCHER_SERVER_URL=http://127.0.0.1:3001
+Environment=CHAIN_WATCHER_SECRET_FILE=/srv/media/secrets/chain-watcher.secret
+Environment=CHAIN_WATCHER_STATE_FILE=/srv/media/push/chain-watcher-state.json
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

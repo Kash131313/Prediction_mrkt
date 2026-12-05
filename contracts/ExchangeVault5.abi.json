@@ -1,0 +1,442 @@
+{
+	"ABI version": 2,
+	"version": "2.4",
+	"header": ["pubkey", "time", "expire"],
+	"functions": [
+		{
+			"name": "constructor",
+			"inputs": [
+				{"name":"_predictionMarket","type":"address"},
+				{"name":"_revenueAddress","type":"address"},
+				{"name":"shellAmount","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "upgradeCode",
+			"inputs": [
+				{"name":"newcode","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getCodeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "getVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "getVersionName",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"string"}
+			]
+		},
+		{
+			"name": "setRevenueAddress",
+			"inputs": [
+				{"name":"newRevenueAddress","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setPaused",
+			"inputs": [
+				{"name":"value","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setVmshellRefill",
+			"inputs": [
+				{"name":"threshold","type":"uint64"},
+				{"name":"amount","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setRate",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"rateNum","type":"uint128"},
+				{"name":"rateDen","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setPairLimits",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"minAmount","type":"uint128"},
+				{"name":"maxAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setPairEnabled",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"enabled","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "deposit",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "syncExcessLiquidity",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "withdraw",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "exchange",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"amountIn","type":"uint128"},
+				{"name":"minAmountOut","type":"uint128"},
+				{"name":"recipient","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "estimateExchange",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"amountIn","type":"uint128"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getMaximumExchangeInput",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"maxAmountIn","type":"uint128"},
+				{"name":"availableAmountOut","type":"uint128"}
+			]
+		},
+		{
+			"name": "getExchangeAvailability",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"amountIn","type":"uint128"}
+			],
+			"outputs": [
+				{"name":"amountOut","type":"uint128"},
+				{"name":"maxAmountIn","type":"uint128"},
+				{"name":"availableAmountOut","type":"uint128"},
+				{"name":"canExchange","type":"bool"}
+			]
+		},
+		{
+			"name": "getPairConfig",
+			"inputs": [
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"enabled","type":"bool"},
+				{"name":"rateNum","type":"uint128"},
+				{"name":"rateDen","type":"uint128"},
+				{"name":"minAmount","type":"uint128"},
+				{"name":"maxAmount","type":"uint128"}
+			]
+		},
+		{
+			"name": "getPoolBalance",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getActualBalance",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateExchangeGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateActionCost",
+			"inputs": [
+				{"name":"gasUnits","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "setOwnerPubkey",
+			"inputs": [
+				{"name":"newOwnerPubkey","type":"uint256"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getOwnerPubkey",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint256"}
+			]
+		},
+		{
+			"name": "predictionMarket",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"predictionMarket","type":"address"}
+			]
+		},
+		{
+			"name": "revenueAddress",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"revenueAddress","type":"address"}
+			]
+		},
+		{
+			"name": "paused",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"paused","type":"bool"}
+			]
+		},
+		{
+			"name": "totalExchanges",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"totalExchanges","type":"uint64"}
+			]
+		},
+		{
+			"name": "vmshellRefillThreshold",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"vmshellRefillThreshold","type":"uint64"}
+			]
+		},
+		{
+			"name": "vmshellRefillAmount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"vmshellRefillAmount","type":"uint64"}
+			]
+		},
+		{
+			"name": "codeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"codeVersion","type":"uint32"}
+			]
+		},
+		{
+			"name": "pairConfigs",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"enabled","type":"bool"},{"name":"rateNum","type":"uint128"},{"name":"rateDen","type":"uint128"},{"name":"minAmount","type":"uint128"},{"name":"maxAmount","type":"uint128"}],"name":"pairConfigs","type":"map(uint32,tuple)"}
+			]
+		},
+		{
+			"name": "poolBalances",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"poolBalances","type":"map(uint32,uint128)"}
+			]
+		},
+		{
+			"name": "volumeInByToken",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"volumeInByToken","type":"map(uint32,uint128)"}
+			]
+		},
+		{
+			"name": "volumeOutByToken",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"volumeOutByToken","type":"map(uint32,uint128)"}
+			]
+		}
+	],
+	"events": [
+		{
+			"name": "ConfigChanged",
+			"inputs": [
+				{"name":"key","type":"uint32"},
+				{"name":"oldValue","type":"uint256"},
+				{"name":"newValue","type":"uint256"},
+				{"name":"changedBy","type":"uint256"},
+				{"name":"ts","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "LiquidityDeposited",
+			"inputs": [
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"},
+				{"name":"newBalance","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "LiquidityWithdrawn",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amount","type":"uint128"},
+				{"name":"newBalance","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "PairConfigured",
+			"inputs": [
+				{"name":"pairKey","type":"uint32"},
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"enabled","type":"bool"},
+				{"name":"rateNum","type":"uint128"},
+				{"name":"rateDen","type":"uint128"},
+				{"name":"minAmount","type":"uint128"},
+				{"name":"maxAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ExchangePerformed",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"recipient","type":"address"},
+				{"name":"fromToken","type":"uint32"},
+				{"name":"toToken","type":"uint32"},
+				{"name":"amountIn","type":"uint128"},
+				{"name":"amountOut","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "RevenueAddressChanged",
+			"inputs": [
+				{"name":"oldValue","type":"address"},
+				{"name":"newValue","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "PausedChanged",
+			"inputs": [
+				{"name":"oldValue","type":"bool"},
+				{"name":"newValue","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "CodeUpgraded",
+			"inputs": [
+				{"name":"newVersion","type":"uint32"}
+			],
+			"outputs": [
+			]
+		}
+	],
+	"fields": [
+		{"init":true,"name":"_pubkey","type":"uint256"},
+		{"init":false,"name":"_timestamp","type":"uint64"},
+		{"init":false,"name":"_constructorFlag","type":"bool"},
+		{"init":true,"name":"_ownerPubkey","type":"uint256"},
+		{"init":false,"name":"predictionMarket","type":"address"},
+		{"init":false,"name":"revenueAddress","type":"address"},
+		{"init":false,"name":"paused","type":"bool"},
+		{"init":false,"name":"totalExchanges","type":"uint64"},
+		{"init":false,"name":"vmshellRefillThreshold","type":"uint64"},
+		{"init":false,"name":"vmshellRefillAmount","type":"uint64"},
+		{"init":false,"name":"codeVersion","type":"uint32"},
+		{"components":[{"name":"enabled","type":"bool"},{"name":"rateNum","type":"uint128"},{"name":"rateDen","type":"uint128"},{"name":"minAmount","type":"uint128"},{"name":"maxAmount","type":"uint128"}],"init":false,"name":"pairConfigs","type":"map(uint32,tuple)"},
+		{"init":false,"name":"poolBalances","type":"map(uint32,uint128)"},
+		{"init":false,"name":"volumeInByToken","type":"map(uint32,uint128)"},
+		{"init":false,"name":"volumeOutByToken","type":"map(uint32,uint128)"}
+	]
+}

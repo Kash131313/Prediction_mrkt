@@ -1,0 +1,10 @@
+import {connectHomeStatus} from '../src/core/home-connection.js';
+import {createAppHomeView} from '../src/generated/native-home-view.js';
+import {t,setLang} from '../src/generated/app/utils/i18n.js';
+import css from '../src/generated/app/style.css?inline';
+import {CONFIG} from '../src/config.js';
+if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('LOCAL_ONLY');
+setLang('ru');const style=document.createElement('style');style.textContent=css;document.head.append(style);
+const root=document.querySelector('#app'),view=createAppHomeView({t,getLang:()=> 'ru',getLocale:()=> 'ru-RU',getUnreadNotificationCount:()=>0,getUnreadMessengerAttentionCount:()=>0,PTR_INDICATOR_HTML:''});
+root.innerHTML=view.html();const connection=connectHomeStatus({api:CONFIG.api,accept:{server:value=>view.server(value,root),network:value=>view.network(value,root)}});
+window.addEventListener('pagehide',()=>connection.close(),{once:true});

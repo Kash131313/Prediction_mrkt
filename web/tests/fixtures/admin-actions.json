@@ -1,0 +1,493 @@
+{
+  "ban": {
+    "hashToSign": "27cbd4f67e5e7c0363e066a0fa8434dc1dca733620d4d634e456a42971ed9000",
+    "prepared": {
+      "body": "te6ccgEBBAEA2gABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHh6uOjHNyiwygiGqsF8ycEA2G34vd25kLe3GXQghPOVfrcOTZwe0oXs603rjG6JG886iu8ZSO/lMckf4Dj+rtjAFDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHhKKqKSACAUuAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAaAMAKlN5bnRoZXRpYyB0ZXN0IHJlYXNvbg==",
+      "entry": {
+        "body_hash": "cd7a24e05b899ee55959957735624acdda81f9f7ab008b1c30e7b21ba2e9da7d",
+        "created_at": 1800000000,
+        "details": {
+          "intent": {
+            "clear": false,
+            "days": 3,
+            "permanent": false,
+            "reason_hash": "bdeab6fbd5dc615b06e5ca104dcf96bcfd3d90a0cdcef43999aac31cf84c2706",
+            "user": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "previous": {
+            "permanent": false,
+            "reason_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "temp_ban_until": 0
+          }
+        },
+        "expires_at": 1800000030,
+        "kind": "ban",
+        "message_id": "a33d8b6bb1c42f0353fda3d90e50eb7d56ce9ea4d72db58d2b2c269ea3431be9",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      }
+    },
+    "proof": {
+      "entry": {
+        "body_hash": "cd7a24e05b899ee55959957735624acdda81f9f7ab008b1c30e7b21ba2e9da7d",
+        "created_at": 1800000000,
+        "details": {
+          "intent": {
+            "clear": false,
+            "days": 3,
+            "permanent": false,
+            "reason_hash": "bdeab6fbd5dc615b06e5ca104dcf96bcfd3d90a0cdcef43999aac31cf84c2706",
+            "user": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "previous": {
+            "permanent": false,
+            "reason_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "temp_ban_until": 0
+          }
+        },
+        "expires_at": 1800000030,
+        "kind": "ban",
+        "message_id": "a33d8b6bb1c42f0353fda3d90e50eb7d56ce9ea4d72db58d2b2c269ea3431be9",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      },
+      "message": {
+        "boc": "te6ccgEBBAEA2gABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHh6uOjHNyiwygiGqsF8ycEA2G34vd25kLe3GXQghPOVfrcOTZwe0oXs603rjG6JG886iu8ZSO/lMckf4Dj+rtjAFDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHhKKqKSACAUuAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAaAMAKlN5bnRoZXRpYyB0ZXN0IHJlYXNvbg==",
+        "dst_transaction": {
+          "boc": "te6ccgECCwEAAjAAA694FXVDI6W51p0b4JodbdpiUa6P5xnya2+xl7hU/yiZmoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeAHBQEB3wYBr+AECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAAA6IwgHQAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqprTcaAQKAUWIAQKuqGR0tzrTo3wTQ627TEo10fzjPk1t9jL3Cp/lEzNQDAgB4erjoxzcosMoIhqrBfMnBANht+L3duZC3txl0IITzlX63Dk2cHtKF7OtN64xuiRvPOorvGUjv5THJH+A4/q7YwBQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4AAAGjGFxQe2tJ0h4SiqikgCQFLgBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAAGgKACpTeW50aGV0aWMgdGVzdCByZWFzb24=",
+          "id": "a731bade32ce2ca8b36fc73da5ef89fb6b1f5a961747a633b1d9f6e4cee7a7a3",
+          "status_name": "Finalized"
+        },
+        "id": "a33d8b6bb1c42f0353fda3d90e50eb7d56ce9ea4d72db58d2b2c269ea3431be9"
+      },
+      "messages": [
+        {
+          "boc": "te6ccgEBAgEAcgABr+AECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAAA6IwgHQAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqprTcaAQBACpTeW50aGV0aWMgdGVzdCByZWFzb24=",
+          "id": "c786b459c26b8035db0bb372ec17e81f2817168fe711082479babb49a1d1853f"
+        }
+      ]
+    },
+    "selection": {
+      "kind": "ban",
+      "request": {
+        "clear": false,
+        "days": 3,
+        "permanent": false,
+        "reason": "Synthetic test reason",
+        "user": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewed": {
+        "intent": {
+          "clear": false,
+          "days": 3,
+          "permanent": false,
+          "reason_hash": "bdeab6fbd5dc615b06e5ca104dcf96bcfd3d90a0cdcef43999aac31cf84c2706",
+          "user": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "previous": {
+          "permanent": false,
+          "reason_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "temp_ban_until": 0
+        },
+        "request": {
+          "clear": false,
+          "days": 3,
+          "permanent": false,
+          "reason": "Synthetic test reason",
+          "user": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    }
+  },
+  "config": {
+    "hashToSign": "9da6ca372e3984b4ada15356c00b8b4a35a7f3d8ad3115264404de1fd8bdaeb8",
+    "prepared": {
+      "body": "te6ccgEBAwEAwAABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHpqGcwYGQR75KLm4/LnJ9qKBoyD0yCgVUsHCzZset1tvOOpxF0HNZZ5YEYEM/JuTWL6qduqYnQQkYODQ+NVxzehNDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHiQrp74AAABAgAgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=",
+      "entry": {
+        "body_hash": "418cc8d04ed80f3f32d4d7e833617e883dc559a2c043ba4592bf86d816a7ab3f",
+        "created_at": 1800000000,
+        "details": {
+          "key": 64,
+          "new_value": "1",
+          "old_value": "0"
+        },
+        "expires_at": 1800000030,
+        "kind": "config",
+        "message_id": "66331f797b3cf3ee7caa21348deb7f26ad15249069a090bd319ea2576319add2",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      }
+    },
+    "proof": {
+      "entry": {
+        "body_hash": "418cc8d04ed80f3f32d4d7e833617e883dc559a2c043ba4592bf86d816a7ab3f",
+        "created_at": 1800000000,
+        "details": {
+          "key": 64,
+          "new_value": "1",
+          "old_value": "0"
+        },
+        "expires_at": 1800000030,
+        "kind": "config",
+        "message_id": "66331f797b3cf3ee7caa21348deb7f26ad15249069a090bd319ea2576319add2",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      },
+      "message": {
+        "boc": "te6ccgEBAwEAwAABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHpqGcwYGQR75KLm4/LnJ9qKBoyD0yCgVUsHCzZset1tvOOpxF0HNZZ5YEYEM/JuTWL6qduqYnQQkYODQ+NVxzehNDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHiQrp74AAABAgAgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=",
+        "dst_transaction": {
+          "boc": "te6ccgECCwEAAlsAA694FXVDI6W51p0b4JodbdpiUa6P5xnya2+xl7hU/yiZmoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeAIBQEB3wYBXeAECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAADABwDYbAx0sAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd5rSdIAAUWIAQKuqGR0tzrTo3wTQ627TEo10fzjPk1t9jL3Cp/lEzNQDAkB6ahnMGBkEe+Si5uPy5yfaigaMg9MgoFVLBws2bHrdbbzjqcRdBzWWeWBGBDPybk1i+qnbqmJ0EJGDg0PjVcc3oTQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4AAAGjGFxQe2tJ0h4kK6e+AAAAQIAoAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB",
+          "id": "6ec13c80dfe8aca24dfa4cab76d544e63a63565ca831f1593ce94d15071359cb",
+          "status_name": "Finalized"
+        },
+        "id": "66331f797b3cf3ee7caa21348deb7f26ad15249069a090bd319ea2576319add2"
+      },
+      "messages": [
+        {
+          "boc": "te6ccgEBAgEAoAABXeAECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAADAAQDYbAx0sAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd5rSdIA",
+          "id": "055e3347bdf50261e43c2236fed794d978f0665ddd9b1d5140c9c1463b0d7992"
+        }
+      ]
+    },
+    "selection": {
+      "kind": "config",
+      "request": {
+        "key": 64,
+        "value": "1"
+      },
+      "reviewed": {
+        "dependencies": [],
+        "key": 64,
+        "new_value": "1",
+        "old_value": "0",
+        "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de"
+      }
+    }
+  },
+  "exchange": {
+    "hashToSign": "fc1a6a4ca7e7ec9f88e000933f597fdaab709b06c60a1b0657067bf43ed4640a",
+    "prepared": {
+      "body": "te6ccgEBAwEApQABRYgBHyELwzWfQAskpG+5G1Un+vDc/fc8axG9rw067VG1mSgMAQHpka2gKsu10Qf7ZuPa9lrp6AhIa3yri6Jn4BDntQXcDJbrlelSQGJ5vrwiufJBmaO6Uf1ygsosWqJlEztJ9HZXB9DBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHkaupasAAAABgAgAJAAAAAsA=",
+      "entry": {
+        "body_hash": "cf358168c5556d99cc0b1637dfb7f803cb7781c25ceb42ad89f6d57bed81df0d",
+        "created_at": 1800000000,
+        "details": {
+          "before": [
+            "0",
+            "3",
+            "100",
+            "0",
+            "0"
+          ],
+          "code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+          "request": {
+            "enabled": true,
+            "from": 1,
+            "kind": "enabled",
+            "to": 2
+          }
+        },
+        "expires_at": 1800000030,
+        "kind": "exchange",
+        "message_id": "95d5a2f977ea6167b86a9ce82adb3bd446d42802f96c2458d7d3127f6582d226",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:8f9085e19acfa005925237dc8daa93fd786e7efb9e3588ded7869d76a8dacc94"
+      }
+    },
+    "proof": {
+      "entry": {
+        "body_hash": "cf358168c5556d99cc0b1637dfb7f803cb7781c25ceb42ad89f6d57bed81df0d",
+        "created_at": 1800000000,
+        "details": {
+          "before": [
+            "0",
+            "3",
+            "100",
+            "0",
+            "0"
+          ],
+          "code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+          "request": {
+            "enabled": true,
+            "from": 1,
+            "kind": "enabled",
+            "to": 2
+          }
+        },
+        "expires_at": 1800000030,
+        "kind": "exchange",
+        "message_id": "95d5a2f977ea6167b86a9ce82adb3bd446d42802f96c2458d7d3127f6582d226",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:8f9085e19acfa005925237dc8daa93fd786e7efb9e3588ded7869d76a8dacc94"
+      },
+      "message": {
+        "boc": "te6ccgEBAwEApQABRYgBHyELwzWfQAskpG+5G1Un+vDc/fc8axG9rw067VG1mSgMAQHpka2gKsu10Qf7ZuPa9lrp6AhIa3yri6Jn4BDntQXcDJbrlelSQGJ5vrwiufJBmaO6Uf1ygsosWqJlEztJ9HZXB9DBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHkaupasAAAABgAgAJAAAAAsA=",
+        "dst_transaction": {
+          "boc": "te6ccgECDgEAAsoAA694+QheGaz6AFklI33I2qk/14bn77njWI3teGnXao2syUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeALBQIB3QgGAQEgBwD94AR8hC8M1n0ALJKRvuRtVJ/rw3P33PGsRva8NOu1RtZkoAAAAAAAAAAAAAAAAAKwd/KAAAAzAAAAAIAAAAFAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAEBIAkBXeAEfIQvDNZ9ACySkb7kbVSf68Nz99zxrEb2vDTrtUbWZKAAAAAAAAAAAAAAAADACgDYbAx0sAAAJ3YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd5rSdIAAUWIAR8hC8M1n0ALJKRvuRtVJ/rw3P33PGsRva8NOu1RtZkoDAwB6ZGtoCrLtdEH+2bj2vZa6egISGt8q4uiZ+AQ57UF3AyW65XpUkBieb68IrnyQZmjulH9coLKLFqiZRM7SfR2VwfQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4AAAGjGFxQe2tJ0h5GrqWrAAAAAYA0ACQAAAALA",
+          "id": "c0f1c7aae44ef5d72ac87a142bd9ab0ae0f54db16910b85c214f244b7d3f214a",
+          "status_name": "Finalized"
+        },
+        "id": "95d5a2f977ea6167b86a9ce82adb3bd446d42802f96c2458d7d3127f6582d226"
+      },
+      "messages": [
+        {
+          "boc": "te6ccgEBAgEAoAABXeAEfIQvDNZ9ACySkb7kbVSf68Nz99zxrEb2vDTrtUbWZKAAAAAAAAAAAAAAAADAAQDYbAx0sAAAJ3YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd5rSdIA",
+          "id": "67654f973951ab3d492a7dec40ea761e8620413f5ff732b966b2bd703692dc6b"
+        },
+        {
+          "boc": "te6ccgEBAQEAgQAA/eAEfIQvDNZ9ACySkb7kbVSf68Nz99zxrEb2vDTrtUbWZKAAAAAAAAAAAAAAAAACsHfygAAAMwAAAACAAAABQAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA=",
+          "id": "691346923a6cd149581c0f5fbadb04747c611067da0022208b6b530608e65e25"
+        }
+      ]
+    },
+    "selection": {
+      "kind": "exchange",
+      "request": {
+        "enabled": true,
+        "from": 1,
+        "kind": "enabled",
+        "to": 2
+      },
+      "reviewed": {
+        "before": [
+          "0",
+          "3",
+          "100",
+          "0",
+          "0"
+        ],
+        "code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "request": {
+          "enabled": true,
+          "from": 1,
+          "kind": "enabled",
+          "to": 2
+        }
+      }
+    }
+  },
+  "resolution": {
+    "hashToSign": "87dbb5b1a3aaa68b930ba6ca082bc8e5fdae8ae3a998d0fab8cf5674953d46a8",
+    "prepared": {
+      "body": "te6ccgEBBAEAxAABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHh9tC0e7AgIa8slV92dLZs8hYuK+osSRWrWGQH2nJKi2pTwfrj+xadM+dY40M7UjE57V9mvC8YqQonipWoc9qOBVDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHhJl8yyACASYAAAAAAAAASQAQAAAAAAAAAAABAwAkU3ludGhldGljIGRlY2lzaW9u",
+      "entry": {
+        "body_hash": "aef0315abfbd154aef077a4ba65e4feec7b51a62b7d47ae87c2afb5362ebdf30",
+        "created_at": 1800000000,
+        "details": {
+          "comment_hash": "e5065f589b2f7f439479a1adc8ec222cbf5b24aa872266e4043316606d63e6e0",
+          "event_id": 73,
+          "freeze_payouts": true,
+          "pay_winners": false,
+          "refund_all": false,
+          "reviewed_status": 7,
+          "winner": 0
+        },
+        "expires_at": 1800000030,
+        "kind": "resolution",
+        "message_id": "f87d6ad3b748c70d256023f983c664461ba081726fc7f235acbc2f435bb64477",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      }
+    },
+    "proof": {
+      "entry": {
+        "body_hash": "aef0315abfbd154aef077a4ba65e4feec7b51a62b7d47ae87c2afb5362ebdf30",
+        "created_at": 1800000000,
+        "details": {
+          "comment_hash": "e5065f589b2f7f439479a1adc8ec222cbf5b24aa872266e4043316606d63e6e0",
+          "event_id": 73,
+          "freeze_payouts": true,
+          "pay_winners": false,
+          "refund_all": false,
+          "reviewed_status": 7,
+          "winner": 0
+        },
+        "expires_at": 1800000030,
+        "kind": "resolution",
+        "message_id": "f87d6ad3b748c70d256023f983c664461ba081726fc7f235acbc2f435bb64477",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:815754323a5b9d69d1be09a1d6dda6251ae8fe719f26b6fb197b854ff28999a8"
+      },
+      "message": {
+        "boc": "te6ccgEBBAEAxAABRYgBAq6oZHS3OtOjfBNDrbtMSjXR/OM+TW32MvcKn+UTM1AMAQHh9tC0e7AgIa8slV92dLZs8hYuK+osSRWrWGQH2nJKi2pTwfrj+xadM+dY40M7UjE57V9mvC8YqQonipWoc9qOBVDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHhJl8yyACASYAAAAAAAAASQAQAAAAAAAAAAABAwAkU3ludGhldGljIGRlY2lzaW9u",
+        "dst_transaction": {
+          "boc": "te6ccgECCwEAAf0AA694FXVDI6W51p0b4JodbdpiUa6P5xnya2+xl7hU/yiZmoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeAHBQEB3wYBdeAECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAAASi5wHAAAAAAAAACTACgFFiAECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAwIAeH20LR7sCAhryyVX3Z0tmzyFi4r6ixJFatYZAfackqLalPB+uP7Fp0z51jjQztSMTntX2a8LxipCieKlahz2o4FUMEa/5AkrPpSZTq2hXcwg2Kqge2WP05VOuODvuL3KXeAAABoxhcUHtrSdIeEmXzLIAkBJgAAAAAAAABJABAAAAAAAAAAAAEKACRTeW50aGV0aWMgZGVjaXNpb24=",
+          "id": "b0d1b81ecd73831f5a7fd13c4325c724e4126621652cf9ff3a141adc3d7f69c6",
+          "status_name": "Finalized"
+        },
+        "id": "f87d6ad3b748c70d256023f983c664461ba081726fc7f235acbc2f435bb64477"
+      },
+      "messages": [
+        {
+          "boc": "te6ccgEBAgEAUgABdeAECrqhkdLc606N8E0Otu0xKNdH84z5NbfYy9wqf5RMzUAAAAAAAAAAAAAAAAASi5wHAAAAAAAAACTAAQAkU3ludGhldGljIGRlY2lzaW9u",
+          "id": "3567bf202f8f03282ddd852c2a6a376c98c2bdebb56adff438ff4a4d42bc5dc5"
+        }
+      ]
+    },
+    "selection": {
+      "kind": "resolution",
+      "request": {
+        "comment": "Synthetic decision",
+        "confiscate_deposit": false,
+        "emit_warning": false,
+        "event_id": 73,
+        "freeze_payouts": true,
+        "pay_winners": false,
+        "permanent_ban": false,
+        "publication_fault": 0,
+        "rating_penalty": 0,
+        "refund_all": false,
+        "return_deposit": false,
+        "skip_rating_penalty": true,
+        "temp_ban_days": 0,
+        "winner": 0
+      },
+      "reviewed": {
+        "bet_token": 1,
+        "creator_deposit": "0",
+        "creator_publication_deposit": "0",
+        "end": 0,
+        "event_id": 73,
+        "opponent_publication_deposit": "0",
+        "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "status": 7,
+        "winning_pools": [
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "withdraw": {
+    "hashToSign": "493025ec13c955edc9084b12d3f689642f1a0a9395ed9a579d5149a87719319c",
+    "prepared": {
+      "body": "te6ccgEBBAEA0gABRYgB5ImYsqVDOo8R/geOnlIHe3tJoFwrrNm7vblnLjderwQMAQHhmQSY7evsGK/UTFLOKocPXb0CgJyv/Q3jINOnV7E3gEgY9nF/EGxd7Z+IMxJUV7pW4+BdYOpzPGvUagqxUirNBdDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHn4I/2WACAWWAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAL68IAAwDAAA=",
+      "entry": {
+        "body_hash": "62239bffcd2c3c599f97ef0eabd90455eb00456b046a35564ba14684f8b96294",
+        "created_at": 1800000000,
+        "details": {
+          "amount": "25000000",
+          "attached_native": "0",
+          "available": "1000000000",
+          "dest": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+          "recipient_code_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "source": "msig",
+          "source_code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "token": "VMSHELL"
+        },
+        "expires_at": 1800000030,
+        "kind": "withdraw",
+        "message_id": "8e1285a0b9391fe53d07d793b2b99e4d413187a258b8bf340ed0fad134cdcea9",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:f244cc5952a19d4788ff03c74f2903bdbda4d02e15d66cdddedcb3971baf5782"
+      }
+    },
+    "proof": {
+      "entry": {
+        "body_hash": "62239bffcd2c3c599f97ef0eabd90455eb00456b046a35564ba14684f8b96294",
+        "created_at": 1800000000,
+        "details": {
+          "amount": "25000000",
+          "attached_native": "0",
+          "available": "1000000000",
+          "dest": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+          "recipient_code_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "source": "msig",
+          "source_code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "token": "VMSHELL"
+        },
+        "expires_at": 1800000030,
+        "kind": "withdraw",
+        "message_id": "8e1285a0b9391fe53d07d793b2b99e4d413187a258b8bf340ed0fad134cdcea9",
+        "outcome": {
+          "state": "pending"
+        },
+        "signer": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "time_ms": 1800000000123,
+        "wallet": "0:f244cc5952a19d4788ff03c74f2903bdbda4d02e15d66cdddedcb3971baf5782"
+      },
+      "message": {
+        "boc": "te6ccgEBBAEA0gABRYgB5ImYsqVDOo8R/geOnlIHe3tJoFwrrNm7vblnLjderwQMAQHhmQSY7evsGK/UTFLOKocPXb0CgJyv/Q3jINOnV7E3gEgY9nF/EGxd7Z+IMxJUV7pW4+BdYOpzPGvUagqxUirNBdDBGv+QJKz6UmU6toV3MINiqoHtlj9OVTrjg77i9yl3gAAAaMYXFB7a0nSHn4I/2WACAWWAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAL68IAAwDAAA=",
+        "dst_transaction": {
+          "boc": "te6ccgECCwEAAiUAA69/JEzFlSoZ1HiP8Dx08pA729pNAuFdZs3d7cs5cbr1eCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeAHBQEB3wYAq0gB5ImYsqVDOo8R/geOnlIHe3tJoFwrrNm7vblnLjderwUAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqQBfXhAAAAAAAAAAAAAAAAAAAEAUWIAeSJmLKlQzqPEf4Hjp5SB3t7SaBcK6zZu725Zy43Xq8EDAgB4ZkEmO3r7Biv1ExSziqHD129AoCcr/0N4yDTp1exN4BIGPZxfxBsXe2fiDMSVFe6VuPgXWDqczxr1GoKsVIqzQXQwRr/kCSs+lJlOraFdzCDYqqB7ZY/TlU644O+4vcpd4AAAGjGFxQe2tJ0h5+CP9lgCQFlgBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAAAAAAAAAAAAAAC+vCAAMCgAA",
+          "id": "790a0bb17da1921e281f5b3f8e6e495043b7aa8cdb46be9927c6416f533f3d08",
+          "status_name": "Finalized"
+        },
+        "id": "8e1285a0b9391fe53d07d793b2b99e4d413187a258b8bf340ed0fad134cdcea9"
+      },
+      "messages": [
+        {
+          "boc": "te6ccgEBAQEAWAAAq0gB5ImYsqVDOo8R/geOnlIHe3tJoFwrrNm7vblnLjderwUAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqQBfXhAAAAAAAAAAAAAAAAAAAE",
+          "dst_transaction": {
+            "boc": "te6ccgECBgEAAU4AA696qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQIBAMBAQUBgBACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAaAFAKtIAeSJmLKlQzqPEf4Hjp5SB3t7SaBcK6zZu725Zy43Xq8FACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkAX14QAAAAAAAAAAAAAAAAAABA==",
+            "id": "eb37b33c01c56398c23f8e692778443ae16ea7ea4749eac21c7f1867a4abf580",
+            "status_name": "Finalized"
+          },
+          "id": "e6b02452803b1441876e1624aa4bad7ab85dbd9f7dafd5ad85f544497974aac7"
+        }
+      ]
+    },
+    "selection": {
+      "kind": "withdraw",
+      "request": {
+        "amount": "25000000",
+        "dest": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source": "msig",
+        "token": "VMSHELL"
+      },
+      "reviewed": {
+        "amount": "25000000",
+        "attached_native": "0",
+        "available": "1000000000",
+        "dest": "0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "owner_pubkey": "43046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de",
+        "recipient_code_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source": "msig",
+        "source_code_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "token": "VMSHELL"
+      }
+    }
+  }
+}

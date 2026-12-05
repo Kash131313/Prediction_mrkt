@@ -1,0 +1,2089 @@
+.fragment _loadFwdPrices_8a36dd22_internal, {
+	.loc PrivateNoteV3.sol, 237
+	PUSHINT 25
+	CONFIGOPTPARAM
+	.loc PrivateNoteV3.sol, 238
+	DUP
+	ISNULL
+	THROWIF 201
+	.loc PrivateNoteV3.sol, 239
+	DUP
+	ISNULL
+	THROWIF 63
+	CTOS
+	.loc PrivateNoteV3.sol, 240
+	LDU 8
+	NIP
+	.loc PrivateNoteV3.sol, 241
+	LDU 64
+	.loc PrivateNoteV3.sol, 242
+	LDU 64
+	.loc PrivateNoteV3.sol, 243
+	PLDU 64
+	.loc PrivateNoteV3.sol, 244
+	TRIPLE
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment _estimateFwdFee_044bb1d1_internal, {
+	.loc PrivateNoteV3.sol, 252
+	CALLREF {
+		.inline _loadFwdPrices_8a36dd22_internal
+	}
+	.loc PrivateNoteV3.sol, 253
+	OVER
+	PUSHPOW2 8
+	CDATASIZE
+	DROP
+	OVER
+	.loc PrivateNoteV3.sol, 254
+	GTINT 0
+	PUSHCONT {
+		.loc PrivateNoteV3.sol, 255
+		OVER
+		DEC
+		UFITS 256
+		POP S2
+		.loc PrivateNoteV3.sol, 256
+		PUSH S3
+		CTOS
+		SBITS
+		.loc PrivateNoteV3.sol, 257
+		DUP2
+		GREATER
+		ZEROSWAPIFNOT
+		PUSHCONT {
+			DUP2
+			SUB
+			UFITS 256
+		}
+		IF
+		BLKDROP2 2, 1
+		.loc PrivateNoteV3.sol, 0
+	}
+	IF
+	.loc PrivateNoteV3.sol, 259
+	SWAP
+	UFITS 128
+	PUSH S2
+	THIRD
+	MUL
+	UFITS 128
+	SWAP
+	UFITS 128
+	PUSH S2
+	SECOND
+	MUL
+	UFITS 128
+	ADD
+	UFITS 128
+	.loc PrivateNoteV3.sol, 262
+	SWAP
+	FIRST
+	SWAP
+	PUSHPOW2DEC 16
+	ADD
+	UFITS 128
+	RSHIFT 16
+	ADD
+	UFITS 128
+	NIP
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment _gasToNative_4335d70a_internal, {
+	.loc PrivateNoteV3.sol, 248
+	MULCONST 120
+	UFITS 128
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment batchTransferNative_2d05f9f5_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 155
+	OVER
+	FIRST
+	GTINT 0
+	PUSH S2
+	FIRST
+	PUSHPOW2DEC 16
+	LEQ
+	AND
+	THROWIFNOT 122
+	.loc PrivateNoteV3.sol, 156
+	DUP
+	GTINT 0
+	THROWIFNOT 123
+	.loc PrivateNoteV3.sol, 157
+	OVER
+	FIRST
+	UFITS 16
+	.loc PrivateNoteV3.sol, 158
+	DUP2
+	MUL
+	.loc PrivateNoteV3.sol, 159
+	DUP
+	PUSHINT 1
+	LSHIFT 128
+	DEC
+	UFITS 256
+	LEQ
+	THROWIFNOT 124
+	.loc PrivateNoteV3.sol, 160
+	UFITS 128
+	.loc PrivateNoteV3.sol, 161
+	OVER
+	PUSHREF {
+	}
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	MUL
+	.loc PrivateNoteV3.sol, 162
+	OVER
+	ADD
+	GETPARAM 7
+	FIRST
+	LESS
+	THROWIFNOT 125
+	.loc PrivateNoteV3.sol, 163
+	PUSHINT 0
+	PUSHCONT {
+		PUSH2 S0, S2
+		LESS
+	}
+	PUSHCONT {
+		.loc PrivateNoteV3.sol, 164
+		PUSH2 S0, S4
+		SECOND
+		PUSHINT 32
+		DICTUGET
+		THROWIFNOT 50
+		PUSHREFSLICE {
+			.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+		}
+		SDEQ
+		NOT
+		DUP
+		PUSHCONT {
+			DROP
+			PUSH2 S0, S4
+			SECOND
+			PUSHINT 32
+			DICTUGET
+			THROWIFNOT 50
+			MYADDR
+			SDEQ
+			NOT
+		}
+		IF
+		THROWIFNOT 126
+		.loc PrivateNoteV3.sol, 163
+		INC
+		UFITS 16
+		.loc PrivateNoteV3.sol, 0
+	}
+	WHILE
+	DROP
+	.loc PrivateNoteV3.sol, 167
+	ACCEPT
+	.loc PrivateNoteV3.sol, 168
+	PUSHINT 0
+	PUSHCONT {
+		PUSH2 S0, S2
+		LESS
+	}
+	PUSHCONT {
+		.loc PrivateNoteV3.sol, 169
+		PUSH S3
+		UFITS 120
+		PUSH2 S1, S5
+		SECOND
+		PUSHINT 32
+		DICTUGET
+		THROWIFNOT 50
+		NEWC
+		STSLICECONST x42_
+		STSLICE
+		SWAP
+		STGRAMS
+		PUSHINT 1
+		STUR 111
+		PUSHREF {
+		}
+		STREFR
+		ENDC
+		PUSHINT 1
+		SENDRAWMSG
+		.loc PrivateNoteV3.sol, 168
+		INC
+		UFITS 16
+		.loc PrivateNoteV3.sol, 0
+	}
+	WHILE
+	DROP
+	XCHG S2
+	.loc PrivateNoteV3.sol, 176
+	PUSHSLICE xc000000000000000000000000045bc14db
+	NEWC
+	STSLICE
+	STU 128
+	STU 16
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	DROP
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment c4_to_c7, {
+	PUSHROOT
+	CTOS
+	LDU 256 ; pubkey c4
+	LDU 64 ; pubkey timestamp c4
+	LDU 1 ; ctor flag
+	LDU 256
+	LDU 256
+	LDREF
+	ENDS
+	CTOS
+	LDMSGADDR
+	LDU 32
+	ENDS
+	SETGLOB 13
+	SETGLOB 12
+	SETGLOB 11
+	SETGLOB 10
+	SETGLOB 6
+	SETGLOB 3
+	SETGLOB 2
+}
+
+.fragment c7_to_c4, {
+	GETGLOB 13
+	GETGLOB 12
+	GETGLOB 11
+	GETGLOB 10
+	GETGLOB 3
+	GETGLOB 2
+	NEWC
+	STU 256
+	STU 64
+	STONE
+	STU 256
+	STU 256
+	ROTREV
+	NEWC
+	STSLICE
+	STU 32
+	STBREFR
+	ENDC
+	POPROOT
+}
+
+.fragment batchTransferNative, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 151
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDDICT
+		ROTREV
+		PAIR
+		SWAP
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+		LDDICT
+		ROTREV
+		PAIR
+		SWAP
+	}
+	IFELSE
+	LDU 128
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline batchTransferNative_2d05f9f5_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment batchWithdraw_6f23c1c1_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 130
+	PUSH S2
+	FIRST
+	GTINT 0
+	PUSH S3
+	FIRST
+	PUSHPOW2DEC 16
+	LEQ
+	AND
+	THROWIFNOT 116
+	.loc PrivateNoteV3.sol, 131
+	DUP
+	GTINT 0
+	THROWIFNOT 117
+	.loc PrivateNoteV3.sol, 132
+	OVER
+	EQINT 1
+	PUSH S2
+	EQINT 2
+	PUSH S3
+	EQINT 3
+	OR
+	OR
+	THROWIFNOT 118
+	.loc PrivateNoteV3.sol, 133
+	PUSH S2
+	FIRST
+	UFITS 16
+	.loc PrivateNoteV3.sol, 134
+	DUP2
+	MUL
+	.loc PrivateNoteV3.sol, 135
+	DUP
+	PUSHINT 1
+	LSHIFT 128
+	DEC
+	UFITS 256
+	LEQ
+	THROWIFNOT 119
+	.loc PrivateNoteV3.sol, 136
+	UFITS 128
+	.loc PrivateNoteV3.sol, 137
+	PUSH S3
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	OVER
+	GEQ
+	THROWIFNOT 120
+	.loc PrivateNoteV3.sol, 138
+	PUSHINT 0
+	PUSHCONT {
+		PUSH2 S0, S2
+		LESS
+	}
+	PUSHCONT {
+		.loc PrivateNoteV3.sol, 139
+		PUSH2 S0, S5
+		SECOND
+		PUSHINT 32
+		DICTUGET
+		THROWIFNOT 50
+		PUSHREFSLICE {
+			.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+		}
+		SDEQ
+		NOT
+		DUP
+		PUSHCONT {
+			DROP
+			PUSH2 S0, S5
+			SECOND
+			PUSHINT 32
+			DICTUGET
+			THROWIFNOT 50
+			MYADDR
+			SDEQ
+			NOT
+		}
+		IF
+		THROWIFNOT 121
+		.loc PrivateNoteV3.sol, 138
+		INC
+		UFITS 16
+		.loc PrivateNoteV3.sol, 0
+	}
+	WHILE
+	DROP
+	.loc PrivateNoteV3.sol, 142
+	ACCEPT
+	.loc PrivateNoteV3.sol, 143
+	PUSHINT 0
+	PUSHCONT {
+		PUSH2 S0, S2
+		LESS
+	}
+	PUSHCONT {
+		.loc PrivateNoteV3.sol, 145
+		PUSH S4
+		NULL
+		NEWC
+		PUSH S6
+		STVARUINT32
+		ROTREV
+		PUSHINT 32
+		DICTUSETB
+		.loc PrivateNoteV3.sol, 146
+		PUSH2 S1, S6
+		SECOND
+		PUSHINT 32
+		DICTUGET
+		THROWIFNOT 50
+		NEWC
+		STSLICECONST x42_
+		STSLICE
+		STSLICECONST x0
+		STDICT
+		PUSHINT 1
+		STUR 110
+		PUSHREF {
+		}
+		STREFR
+		ENDC
+		PUSHINT 1
+		SENDRAWMSG
+		.loc PrivateNoteV3.sol, 143
+		INC
+		UFITS 16
+		.loc PrivateNoteV3.sol, 0
+	}
+	WHILE
+	DROP
+	REVERSE 4, 0
+	.loc PrivateNoteV3.sol, 148
+	PUSHSLICE xc00000000000000000000000001c9d4d85
+	NEWC
+	STSLICE
+	STU 32
+	STU 128
+	STU 16
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	DROP
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment batchWithdraw, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 125
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDDICT
+		ROTREV
+		PAIR
+		SWAP
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+		LDDICT
+		ROTREV
+		PAIR
+		SWAP
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline batchWithdraw_6f23c1c1_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment codeVersion, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 13
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000a4eb7d50
+		NEWC
+		STSLICE
+		STU 32
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment constructor, {
+	DROP
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 6
+	THROWIF 51
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	LDU 64
+	LDREF
+	ENDS
+	.loc PrivateNoteV3.sol, 55
+	PUSH S2
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 101
+	.loc PrivateNoteV3.sol, 56
+	GETGLOB 9
+	PUSH S3
+	SDEQ
+	THROWIFNOT 106
+	.loc PrivateNoteV3.sol, 57
+	GETGLOB 10
+	THROWIFNOT 107
+	.loc PrivateNoteV3.sol, 58
+	GETGLOB 11
+	THROWIFNOT 108
+	.loc PrivateNoteV3.sol, 59
+	DUP
+	PUSHPOW2DEC 32
+	CDATASIZE
+	DROP
+	NIP
+	RSHIFT 3
+	GTINT 2
+	DUP
+	PUSHCONT {
+		DROP
+		DUP
+		PUSHPOW2DEC 32
+		CDATASIZE
+		DROP
+		NIP
+		RSHIFT 3
+		LESSINT 33
+	}
+	IF
+	THROWIFNOT 114
+	.loc PrivateNoteV3.sol, 60
+	CTOS
+	SHA256U
+	GETGLOB 11
+	EQUAL
+	THROWIFNOT 115
+	.loc PrivateNoteV3.sol, 61
+	CNVRTSHELLQ
+	.loc PrivateNoteV3.sol, 62
+	ACCEPT
+	.loc PrivateNoteV3.sol, 63
+	SETGLOB 12
+	.loc PrivateNoteV3.sol, 64
+	PUSHINT 1
+	SETGLOB 13
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment estimateBatchTransferGas_60610756_internal, {
+	.loc PrivateNoteV3.sol, 202
+	DUP
+	GTINT 0
+	THROWIFNOT 127
+	.loc PrivateNoteV3.sol, 203
+	PUSHINT 50000
+	OVER
+	PUSHINT 20000
+	MUL
+	UFITS 64
+	ADD
+	UFITS 64
+	.loc PrivateNoteV3.sol, 204
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	SWAP
+	PUSHREF {
+	}
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	MUL
+	UFITS 128
+	ADD
+	UFITS 128
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment upd_only_time_in_c4, {
+	PUSHROOT
+	CTOS
+	LDU 256
+	LDU 64
+	NIP
+	GETGLOB 3
+	ROT
+	NEWC
+	STU 256
+	STU 64
+	STSLICE
+	ENDC
+	POPROOT
+}
+
+.fragment estimateBatchTransferGas, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 201
+	LDU 16
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline estimateBatchTransferGas_60610756_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 2888679888
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateExchangeGas_182d349f_internal, {
+	.loc PrivateNoteV3.sol, 208
+	PUSHINT 50000
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment estimateExchangeGas, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 207
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline estimateExchangeGas_182d349f_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3840539998
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateExecuteGas_4b736242_internal, {
+	.loc PrivateNoteV3.sol, 188
+	PUSHINT 50000
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	.loc PrivateNoteV3.sol, 189
+	SWAP
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	.loc PrivateNoteV3.sol, 190
+	ADD
+	UFITS 128
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment estimateExecuteGas, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 187
+	LDREF
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline estimateExecuteGas_4b736242_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3826710595
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateForwardValue_5ca1e741_internal, {
+	.loc PrivateNoteV3.sol, 194
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment estimateForwardValue, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 193
+	LDREF
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline estimateForwardValue_5ca1e741_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 4009195126
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateWithdrawGas_80f3a86b_internal, {
+	.loc PrivateNoteV3.sol, 198
+	PUSHINT 50000
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	PUSHREF {
+	}
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	ADD
+	UFITS 128
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment estimateWithdrawGas, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 197
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline estimateWithdrawGas_80f3a86b_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3852274938
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment exchangeToken_53d168e3_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 180
+	DUP
+	GTINT 0
+	THROWIFNOT 105
+	.loc PrivateNoteV3.sol, 181
+	PUSHINT 2
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	OVER
+	GEQ
+	THROWIFNOT 112
+	.loc PrivateNoteV3.sol, 182
+	ACCEPT
+	.loc PrivateNoteV3.sol, 183
+	DUP
+	CNVRTSHELLQ
+	.loc PrivateNoteV3.sol, 184
+	PUSHSLICE xc000000000000000000000000032d4dec8
+	NEWC
+	STSLICE
+	STU 64
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment exchangeToken, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 179
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDU 64
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline exchangeToken_53d168e3_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment execute_63250cb6_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 95
+	PUSH S4
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 102
+	.loc PrivateNoteV3.sol, 96
+	PUSH S3
+	GTINT 0
+	PUSHCONT {
+		PUSH S3
+	}
+	PUSHCONT {
+		PUSH S2
+		CALLREF {
+			.inline _estimateFwdFee_044bb1d1_internal
+		}
+	}
+	IFELSE
+	.loc PrivateNoteV3.sol, 97
+	DUP
+	GETPARAM 7
+	FIRST
+	LESS
+	THROWIFNOT 109
+	.loc PrivateNoteV3.sol, 98
+	ACCEPT
+	.loc PrivateNoteV3.sol, 99
+	TUCK
+	UFITS 120
+	PUSH2 S6, S3
+	NEWC
+	STSLICECONST x6_
+	STI 1
+	STSLICECONST x1_
+	STSLICE
+	SWAP
+	STGRAMS
+	STDICT
+	PUSHINT 1
+	STUR 110
+	ROLL 3
+	STREFR
+	ENDC
+	PUSHINT 1
+	SENDRAWMSG
+	.loc PrivateNoteV3.sol, 106
+	ROLL 3
+	PUSHSLICE xc00000000000000000000000005effd04a
+	NEWC
+	STSLICE
+	STSLICE
+	STU 128
+	STI 1
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	DROP
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment execute, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 88
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	LDU 128
+	LDREF
+	LDI 1
+	LDDICT
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline execute_63250cb6_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment fallback, {
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+}
+
+.fragment getBalance_12065fe0_internal, {
+	.loc PrivateNoteV3.sol, 220
+	GETPARAM 7
+	FIRST
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getBalance, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 219
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getBalance_12065fe0_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 2787600497
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getCodeVersion_a029b096_internal, {
+	.loc PrivateNoteV3.sol, 85
+	GETGLOB 13
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getCodeVersion, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 84
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getCodeVersion_a029b096_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3121558440
+		STUR 130
+		STU 32
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getOwnerPubkey_425bf2dd_internal, {
+	.loc PrivateNoteV3.sol, 212
+	GETGLOB 10
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getOwnerPubkey, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 211
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getOwnerPubkey_425bf2dd_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3293941414
+		STUR 130
+		STU 256
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getPredictionMarket_0870ed37_internal, {
+	.loc PrivateNoteV3.sol, 229
+	GETGLOB 12
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getPredictionMarket, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 228
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getPredictionMarket_0870ed37_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 1
+		STUR 98
+		SWAP
+		NEWC
+		STSLICECONST xda7463c8
+		STSLICE
+		STBREFR
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getTokenBalance_a67ac322_internal, {
+	.loc PrivateNoteV3.sol, 224
+	DUP
+	EQINT 1
+	OVER
+	EQINT 2
+	PUSH S2
+	EQINT 3
+	OR
+	OR
+	THROWIFNOT 113
+	.loc PrivateNoteV3.sol, 225
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getTokenBalance, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 223
+	LDU 32
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getTokenBalance_a67ac322_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 2345917998
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getWalletNameHash_526d4d50_internal, {
+	.loc PrivateNoteV3.sol, 216
+	GETGLOB 11
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment getWalletNameHash, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 215
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline getWalletNameHash_526d4d50_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3635435659
+		STUR 130
+		STU 256
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment hasWalletName_47375870_internal, {
+	.loc PrivateNoteV3.sol, 233
+	CTOS
+	SHA256U
+	GETGLOB 11
+	EQUAL
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment hasWalletName, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 232
+	LDREF
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline hasWalletName_47375870_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3564909598
+		STUR 130
+		STI 1
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment predictionMarket, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 12
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000a5cf4e6e
+		NEWC
+		STSLICE
+		STSLICE
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment upgradeCode_395d8e14_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 77
+	ACCEPT
+	.loc PrivateNoteV3.sol, 78
+	DUP
+	SETCODE
+	.loc PrivateNoteV3.sol, 79
+	CTOS
+	DUP
+	PUSHSLICE x8adb35
+	SDEQ
+	PUSHCONT {
+		PLDREFIDX 1
+		CTOS
+	}
+	IF
+	LDREFRTOS
+	NIP
+	BLESS
+	POP C3
+	.loc PrivateNoteV3.sol, 80
+	GETGLOB 13
+	INC
+	UFITS 32
+	DUP
+	SETGLOB 13
+	.loc PrivateNoteV3.sol, 81
+	PUSHSLICE xc00000000000000000000000001bb0e551
+	NEWC
+	STSLICE
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment upgradeCode, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 76
+	LDREF
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline upgradeCode_395d8e14_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment withdraw_05952ee8_internal, {
+	.loc PrivateNoteV3.sol, 50
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc PrivateNoteV3.sol, 114
+	PUSH S2
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 103
+	.loc PrivateNoteV3.sol, 115
+	DUP
+	GTINT 0
+	THROWIFNOT 104
+	.loc PrivateNoteV3.sol, 116
+	OVER
+	EQINT 1
+	PUSH S2
+	EQINT 2
+	PUSH S3
+	EQINT 3
+	OR
+	OR
+	THROWIFNOT 110
+	.loc PrivateNoteV3.sol, 117
+	OVER
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	OVER
+	GEQ
+	THROWIFNOT 111
+	.loc PrivateNoteV3.sol, 118
+	ACCEPT
+	.loc PrivateNoteV3.sol, 120
+	OVER
+	NULL
+	NEWC
+	PUSH S3
+	STVARUINT32
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	.loc PrivateNoteV3.sol, 121
+	PUSH S3
+	NEWC
+	STSLICECONST x42_
+	STSLICE
+	STSLICECONST x0
+	STDICT
+	PUSHINT 1
+	STUR 110
+	PUSHREF {
+	}
+	STREFR
+	ENDC
+	PUSHINT 1
+	SENDRAWMSG
+	.loc PrivateNoteV3.sol, 122
+	XCHG S2
+	PUSHSLICE xc00000000000000000000000005184b55a
+	NEWC
+	STSLICE
+	STSLICE
+	STU 32
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc PrivateNoteV3.sol, 0
+}
+
+.fragment withdraw, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 109
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	LDU 32
+	LDU 128
+	ENDS
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline withdraw_05952ee8_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment public_function_selector, {
+	DUP
+	PUSHINT 974074792
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 594626833
+		LEQ
+		IFJMPREF {
+			DUP
+			EQINT 1
+			IFJMPREF {
+				.inline constructor
+			}
+			DUP
+			PUSHINT 198434350
+			EQUAL
+			IFJMPREF {
+				.inline getTokenBalance
+			}
+			DUP
+			PUSHINT 444052403
+			EQUAL
+			IFJMPREF {
+				.inline batchWithdraw
+			}
+			DUP
+			PUSHINT 594626833
+			EQUAL
+			IFJMPREF {
+				.inline batchTransferNative
+			}
+		}
+		DUP
+		PUSHINT 640116849
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 619412816
+			EQUAL
+			IFJMPREF {
+				.inline codeVersion
+			}
+			DUP
+			PUSHINT 634343022
+			EQUAL
+			IFJMPREF {
+				.inline predictionMarket
+			}
+			DUP
+			PUSHINT 640116849
+			EQUAL
+			IFJMPREF {
+				.inline getBalance
+			}
+		}
+		DUP
+		PUSHINT 741196240
+		EQUAL
+		IFJMPREF {
+			.inline estimateBatchTransferGas
+		}
+		DUP
+		PUSHINT 974074792
+		EQUAL
+		IFJMPREF {
+			.inline getCodeVersion
+		}
+	}
+	DUP
+	PUSHINT 1517577160
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1345299045
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1146457766
+			EQUAL
+			IFJMPREF {
+				.inline getOwnerPubkey
+			}
+			DUP
+			PUSHINT 1345299045
+			EQUAL
+			IFJMPREF {
+				.inline upgradeCode
+			}
+		}
+		DUP
+		PUSHINT 1417425950
+		EQUAL
+		IFJMPREF {
+			.inline hasWalletName
+		}
+		DUP
+		PUSHINT 1487952011
+		EQUAL
+		IFJMPREF {
+			.inline getWalletNameHash
+		}
+		DUP
+		PUSHINT 1517577160
+		EQUAL
+		IFJMPREF {
+			.inline getPredictionMarket
+		}
+	}
+	DUP
+	PUSHINT 1701212736
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1523944218
+		EQUAL
+		IFJMPREF {
+			.inline execute
+		}
+		DUP
+		PUSHINT 1679226947
+		EQUAL
+		IFJMPREF {
+			.inline estimateExecuteGas
+		}
+		DUP
+		PUSHINT 1693056350
+		EQUAL
+		IFJMPREF {
+			.inline estimateExchangeGas
+		}
+		DUP
+		PUSHINT 1701212736
+		EQUAL
+		IFJMPREF {
+			.inline withdraw
+		}
+	}
+	DUP
+	PUSHINT 2090498174
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1704791290
+		EQUAL
+		IFJMPREF {
+			.inline estimateWithdrawGas
+		}
+		DUP
+		PUSHINT 1861711478
+		EQUAL
+		IFJMPREF {
+			.inline estimateForwardValue
+		}
+		DUP
+		PUSHINT 2090498174
+		EQUAL
+		IFJMPREF {
+			.inline exchangeToken
+		}
+	}
+}
+
+.fragment main_external, {
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SETGLOB 9
+	OVER
+	CALLREF {
+		.inline c4_to_c7
+	}
+	LDU 1 ; haveSign msgSlice
+	SWAP
+	PUSHCONT {
+		PUSHPOW2 9
+		LDSLICEX
+		DUP
+		MYADDR
+		NEWC
+		STSLICE
+		STSLICE
+		ENDC
+		HASHCU
+		SWAP
+		LDU 1 ; signatureSlice hashMsgSlice hasPubkey msgSlice
+		SWAP
+		PUSHCONT {
+			LDU 256 ; signatureSlice hashMsgSlice pubkey msgSlice
+			XCHG2 S3, S3
+		}
+		PUSHCONT {
+			XCHG S2
+			GETGLOB 2
+		}
+		IFELSE
+		DUP
+		SETGLOB 5
+		CHKSIGNU
+		THROWIFNOT 40
+	}
+	PUSHCONT {
+		LDU 1 ; hasPubkey msgSlice
+		SWAP
+		THROWIF 58
+	}
+	IFELSE
+	LDU 64 ; timestamp msgSlice
+	SWAP
+	.inline __replayProtection
+	LDU 32 ; expireAt msgSlice
+	SWAP
+	NOW ; msgSlice expireAt now
+	GREATER ; msgSlice expireAt>now
+	THROWIFNOT 57
+	LDU 32 ; funcId body
+	SWAP
+	CALLREF {
+		.inline public_function_selector
+	}
+	DROP2
+	CALLREF {
+		.inline fallback
+	}
+}
+
+.fragment main_internal, {
+	PUSHROOT
+	CTOS
+	PUSHINT 320
+	SDSKIPFIRST
+	PLDI 1
+	SETGLOB 6
+	PUSH S2
+	CTOS
+	LDU 4 ; bounced tail
+	LDMSGADDR ; bounced src tail
+	DROP
+	SETGLOB 9
+	MODPOW2 1
+	IFRET
+	OVER
+	SEMPTY ; isEmpty
+	IFJMPREF {
+		GETGLOB 6
+		THROWIFNOT 76
+	}
+	OVER
+	LDUQ 32  ; [funcId] body' ok
+	PUSHCONT {
+		DROP
+		CALLREF {
+			.inline fallback
+		}
+		THROW 0
+	}
+	IFNOT
+	OVER
+	IFNOTJMPREF {
+		GETGLOB 6
+		THROWIFNOT 76
+	}
+	SWAP
+	CALLREF {
+		.inline public_function_selector
+	}
+	DROP2
+	CALLREF {
+		.inline fallback
+	}
+}
+
+.fragment receive, {
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc PrivateNoteV3.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+}
+
+.fragment default_data_cell, {
+	PUSHINT 0
+	PUSHSLICE x2_
+	NEWC
+	PUSHINT 833
+	STZEROES
+	ROTREV
+	NEWC
+	STSLICE
+	STU 32
+	STBREFR
+	ENDC
+}
+
+.fragment onTickTock, {
+}
+
+; The code below forms a value of the StateInit type.
+.blob x4_ ; split_depth = nothing
+.blob x4_ ; special = nothing
+.blob xc_ ; code = just
+.cell { ; code cell
+	PUSHREFCONT {
+		DICTPUSHCONST 32
+		DICTUGETJMPZ
+		THROW 78
+		.code-dict-cell 32, {
+		}
+		.cell { ; version
+			.blob x736f6c20302e37392e33 ; sol 0.79.3
+		}
+	}
+	POPCTR c3
+	DUP
+	IFNOTJMPREF {
+		.inline main_internal
+	}
+	DUP
+	EQINT -1
+	IFJMPREF {
+		.inline main_external
+	}
+	DUP
+	EQINT -2
+	IFJMPREF {
+		.inline onTickTock
+	}
+	THROW 11
+}
+.blob xc_ ; data = just
+.cell { 
+	.inline-computed-cell default_data_cell, 0
+}
+.blob x4_ ; library = hme_empty

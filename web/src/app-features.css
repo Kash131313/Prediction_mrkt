@@ -1,0 +1,21 @@
+/* Browser-only layout layer; original app styles stay unchanged and isolated. */
+html,body{margin:0;min-width:280px;width:100%;min-height:100%;background:#0b1216;color:#edf2f4}
+body{overflow-x:hidden}#app{width:100%;max-width:100%;min-height:100vh;margin:0}
+#app-connection,#app-banner{padding:12px 18px;margin:0;background:#15252b;line-height:1.5;font-size:14px}
+#app-banner[hidden],#app-connection[hidden]{display:none}
+.settings-container,.market-page,.rules-container{width:100%;max-width:100%;min-height:100vh}
+.settings-group button{width:100%}.settings-row{white-space:normal;text-align:start;min-width:0}
+.ai-manager-page{min-height:100vh;height:100vh;width:100%;max-width:100%}
+.ai-manager-header{gap:8px;flex-wrap:wrap}.ai-manager-title{font-size:clamp(18px,4vw,26px)}
+.ai-manager-style{flex-wrap:wrap}.ai-manager-compose textarea{min-width:0}
+.screen-settings .bio-setup-hint{overflow-wrap:anywhere}
+@media(max-width:600px){.ai-manager-header{display:grid;grid-template-columns:auto 1fr;gap:8px}.ai-manager-header>.ai-manager-title{grid-column:1/-1;grid-row:1;text-align:center;margin:0}.ai-manager-header>.back-btn{grid-column:1;grid-row:2}.ai-manager-header>.ai-manager-reset-btn{grid-column:2;grid-row:2;justify-self:end}}
+
+#app-root{width:100%;height:100dvh;min-height:0;}
+
+/* Shared #4ALL background requested for Settings. Cards retain original contrast. */
+#app.screen-settings>.settings-container{
+ background:linear-gradient(rgba(3,10,8,.55),rgba(3,10,8,.72)),url('/brand/wallet-background.jpg') center/cover no-repeat;
+}
+#app.screen-settings .settings-header{background:rgba(7,16,14,.88)}
+#app.screen-settings .settings-group{background:rgba(18,28,35,.94)}

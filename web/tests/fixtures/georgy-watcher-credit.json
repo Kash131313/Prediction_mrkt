@@ -1,0 +1,23 @@
+{
+  "id": "4d5b44d3c89183524eb6082a12807aa5017852f829a4f397fdb5cf8559026142",
+  "account_addr": "0:0124de720c3e299f54698e2fbdc0d80465ab7958272dd36f3846e81499753b1c",
+  "boc": "te6ccgECBwEAATIAA69wEk3nIMPimfVGmOL73A2ARlq3lYJy3TbzhG6BSZdTscAAAAAQ6dQ38HXWRX7+dCeaqCHdBIqfiat4uS5cGw0rAi3Hqg/arIWQAAAAEOj1XFatiJSQABQIAwIBAQcMCCkgBgCCcs1pGDYYcjpw2eiZiYUqVkhOmBQWY1w1MAGDWVVacJBvk/MhcvcKzFzFITcFrAFZoepyamaN92vpqP9y2MpPbtkBAaAEAulIAA9pQxaKyp/oHq+V2CT2jOVdpDCDEoixN5Z9uofeArYBAABJN5yDD4pn1Rpji+9wNgEZat5WCct0284RugUmXU7HAgYZ+xgAAAACHTqGztWxEpOBV1QyOludadG+CaHW3aYlGuj+cZ8mtvsZe4VP8omZqAwGBQAAABOgAAAAASHc1lAE",
+  "status_name": "Finalized",
+  "in_msg": "dcbac34cf4f5bdd3be581f73a600823e2f06ca50d7e9a38d9af25ce347635a83",
+  "out_msgs": [],
+  "in_message": {
+    "id": "dcbac34cf4f5bdd3be581f73a600823e2f06ca50d7e9a38d9af25ce347635a83",
+    "boc": "te6ccgEBAwEAhwAC6UgAD2lDForKn+ger5XYJPaM5V2kMIMSiLE3ln26h94CtgEAAEk3nIMPimfVGmOL73A2ARlq3lYJy3TbzhG6BSZdTscCBhn7GAAAAAIdOobO1bESk4FXVDI6W51p0b4JodbdpiUa6P5xnya2+xl7hU/yiZmoDAIBAAAAE6AAAAABIdzWUAQ=",
+    "created_at": 1792575817,
+    "src": "0:07b4a18b45654ff40f57caec127b4672aed218418944589bcb3edd43ef015b00",
+    "dst": "0:0124de720c3e299f54698e2fbdc0d80465ab7958272dd36f3846e81499753b1c",
+    "msg_type": 0,
+    "value": "0x0",
+    "value_other": [
+      {
+        "currency": 1.0,
+        "value": "0x3b9aca00"
+      }
+    ]
+  }
+}

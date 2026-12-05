@@ -1,0 +1,39 @@
+# Owner material and runtime state
+_private/
+.env
+.env.*
+!.env.example
+*.keys.json
+*.deploy.json
+*.key
+*.pem
+*.jks
+*.keystore
+*-firebase-adminsdk-*.json
+firebase-service-account.json
+New_datafiles.md
+.mcp.json
+*.sqlite
+*.sqlite-*
+*.db
+media-server/wallet-registrar/data/
+media-server/wallet-registrar/config.json
+media-server/wallet-registrar/*.hex
+
+# Dependencies and build outputs
+node_modules/
+target/
+web/dist/
+web/.tools/
+web/public/sdk/
+web/public/engine/
+web/src/generated/engine.json
+web/release/
+web/artifacts/*
+!web/artifacts/public-market-snapshot.json
+
+# Local files
+.DS_Store
+__pycache__/
+*.py[cod]
+*.bak

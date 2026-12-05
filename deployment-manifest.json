@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "verifiedOn": "2026-12-05",
+  "network": "Acki Nacki Mainnet",
+  "marketCodeVersion": 13,
+  "marketCodeCellHash": "2d6ba363fafaf8863e5b83a56a649fbc5513cdd01f78c24e0a98b2052decc144",
+  "files": {
+    "contracts/PredictionMarketV5.sol": "887143b6d97e137f5d2a0080af1209d905f439202a8c155cf1df09629cda2f42",
+    "contracts/PredictionMarketV5.tvc": "1f8939290b7b16032ac88a1269f9107e2ec1ced8e0f20d7ebe34213fe8faff44",
+    "contracts/PredictionMarketV5.code": "dfcfe2ba93ad7446398aec67d69252b2cd696f99f4b01ae53b57f8bd9ac17414",
+    "tools/sold": "d52aefeb44068ecf26c8fed5c34bbeb85f96aa37b38e5f7ac147117fb16676ae"
+  }
+}

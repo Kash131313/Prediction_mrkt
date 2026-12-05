@@ -1,0 +1,4086 @@
+.fragment _availableLiquidity_f326b2f8_internal, {
+	.loc ExchangeVault5.sol, 474
+	DUP
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	.loc ExchangeVault5.sol, 475
+	SWAP
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc ExchangeVault5.sol, 476
+	DUP2
+	LESS
+	ROTREV
+	CONDSEL
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _estimateAmountOut_2ce40fde_internal, {
+	.loc ExchangeVault5.sol, 468
+	OVER
+	SECOND
+	MUL
+	SWAP
+	THIRD
+	DIV
+	.loc ExchangeVault5.sol, 469
+	DUP
+	PUSHINT 1
+	LSHIFT 128
+	DEC
+	UFITS 256
+	LEQ
+	THROWIFNOT 155
+	.loc ExchangeVault5.sol, 470
+	UFITS 128
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _loadFwdPrices_8a36dd22_internal, {
+	.loc ExchangeVault5.sol, 510
+	PUSHINT 25
+	CONFIGOPTPARAM
+	.loc ExchangeVault5.sol, 511
+	DUP
+	ISNULL
+	THROWIF 148
+	.loc ExchangeVault5.sol, 512
+	DUP
+	ISNULL
+	THROWIF 63
+	CTOS
+	.loc ExchangeVault5.sol, 513
+	LDU 8
+	NIP
+	.loc ExchangeVault5.sol, 514
+	LDU 64
+	.loc ExchangeVault5.sol, 515
+	LDU 64
+	.loc ExchangeVault5.sol, 516
+	PLDU 64
+	.loc ExchangeVault5.sol, 517
+	TRIPLE
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _estimateFwdFee_044bb1d1_internal, {
+	.loc ExchangeVault5.sol, 525
+	CALLREF {
+		.inline _loadFwdPrices_8a36dd22_internal
+	}
+	.loc ExchangeVault5.sol, 526
+	OVER
+	PUSHPOW2 8
+	CDATASIZE
+	DROP
+	OVER
+	.loc ExchangeVault5.sol, 527
+	GTINT 0
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 528
+		OVER
+		DEC
+		UFITS 256
+		POP S2
+		.loc ExchangeVault5.sol, 529
+		PUSH S3
+		CTOS
+		SBITS
+		.loc ExchangeVault5.sol, 530
+		DUP2
+		GREATER
+		ZEROSWAPIFNOT
+		PUSHCONT {
+			DUP2
+			SUB
+			UFITS 256
+		}
+		IF
+		BLKDROP2 2, 1
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 532
+	SWAP
+	UFITS 128
+	PUSH S2
+	THIRD
+	MUL
+	UFITS 128
+	SWAP
+	UFITS 128
+	PUSH S2
+	SECOND
+	MUL
+	UFITS 128
+	ADD
+	UFITS 128
+	.loc ExchangeVault5.sol, 535
+	SWAP
+	FIRST
+	SWAP
+	PUSHPOW2DEC 16
+	ADD
+	UFITS 128
+	RSHIFT 16
+	ADD
+	UFITS 128
+	NIP
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _gasToNative_4335d70a_internal, {
+	.loc ExchangeVault5.sol, 521
+	MULCONST 120
+	UFITS 128
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _hasUnexpectedCurrencies_dfb48f89_internal, {
+	.loc ExchangeVault5.sol, 547
+	DUP
+	NEQINT 1
+	DUP
+	PUSHCONT {
+		DROP
+		PUSHINT 1
+		CALLREF {
+			DEPTH
+			ADDCONST -5
+			PICK
+			PUSHCONT {
+				NULL
+			}
+			PUSHCONT {
+				DEPTH
+				ADDCONST -3
+				PICK
+				CTOS
+				LDU 4
+				LDMSGADDR
+				LDMSGADDR
+				LDGRAMS
+				PLDDICT
+				BLKDROP2 4, 1
+			}
+			IFELSE
+		}
+		PUSHINT 32
+		DICTUGET
+		ZEROSWAPIFNOT
+		PUSHCONT {
+			LDVARUINT32
+			DROP
+		}
+		IF
+		UFITS 128
+		GTINT 0
+	}
+	IF
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 548
+		DROP
+		TRUE
+		.loc ExchangeVault5.sol, 0
+	}
+	IFJMP
+	.loc ExchangeVault5.sol, 550
+	NEQINT 3
+	DUP
+	PUSHCONT {
+		DROP
+		PUSHINT 3
+		CALLREF {
+			DEPTH
+			ADDCONST -5
+			PICK
+			PUSHCONT {
+				NULL
+			}
+			PUSHCONT {
+				DEPTH
+				ADDCONST -3
+				PICK
+				CTOS
+				LDU 4
+				LDMSGADDR
+				LDMSGADDR
+				LDGRAMS
+				PLDDICT
+				BLKDROP2 4, 1
+			}
+			IFELSE
+		}
+		PUSHINT 32
+		DICTUGET
+		ZEROSWAPIFNOT
+		PUSHCONT {
+			LDVARUINT32
+			DROP
+		}
+		IF
+		UFITS 128
+		GTINT 0
+	}
+	IF
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 551
+		TRUE
+		.loc ExchangeVault5.sol, 0
+	}
+	IFJMP
+	.loc ExchangeVault5.sol, 553
+	FALSE
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _isSupportedToken_7563f819_internal, {
+	.loc ExchangeVault5.sol, 543
+	DUP
+	EQINT 1
+	OVER
+	EQINT 2
+	ROT
+	EQINT 3
+	OR
+	OR
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _maxInputForLiquidity_2b6b94f2_internal, {
+	.loc ExchangeVault5.sol, 483
+	DUP
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 484
+		DROP2
+		PUSHINT 0
+		.loc ExchangeVault5.sol, 0
+	}
+	IFNOTJMP
+	.loc ExchangeVault5.sol, 486
+	INC
+	OVER
+	THIRD
+	MUL
+	DEC
+	UFITS 256
+	SWAP
+	SECOND
+	DIV
+	.loc ExchangeVault5.sol, 489
+	PUSHINT 1
+	LSHIFT 128
+	DEC
+	UFITS 256
+	.loc ExchangeVault5.sol, 490
+	DUP2
+	GREATER
+	PUSHCONT {
+		DUP
+		UFITS 128
+	}
+	PUSHCONT {
+		OVER
+		UFITS 128
+	}
+	IFELSE
+	BLKDROP2 2, 1
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _pairKey_902139da_internal, {
+	.loc ExchangeVault5.sol, 539
+	SWAP
+	MULCONST 100
+	UFITS 32
+	ADD
+	UFITS 32
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment _sendShell_918b6198_internal, {
+	.loc ExchangeVault5.sol, 501
+	DUP
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 502
+		DROP2
+		.loc ExchangeVault5.sol, 0
+	}
+	IFNOTJMP
+	.loc ExchangeVault5.sol, 505
+	PUSHINT 2
+	NULL
+	NEWC
+	ROLL 3
+	STVARUINT32
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	.loc ExchangeVault5.sol, 506
+	SWAP
+	NEWC
+	STSLICECONST x42_
+	STSLICE
+	STSLICECONST x0
+	STDICT
+	PUSHINT 1
+	STUR 110
+	PUSHREF {
+	}
+	STREFR
+	ENDC
+	PUSHINT 1
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment c4_to_c7, {
+	PUSHROOT
+	CTOS
+	LDU 256 ; pubkey c4
+	LDU 64 ; pubkey timestamp c4
+	LDU 1 ; ctor flag
+	LDU 256
+	LDREF
+	ENDS
+	CTOS
+	LDMSGADDR
+	LDREF
+	ENDS
+	CTOS
+	LDMSGADDR
+	LDI 1
+	LDU 64
+	LDU 64
+	LDU 64
+	LDU 32
+	LDDICT
+	LDDICT
+	LDDICT
+	LDDICT
+	ENDS
+	SETGLOB 21
+	SETGLOB 20
+	SETGLOB 19
+	SETGLOB 18
+	SETGLOB 17
+	SETGLOB 16
+	SETGLOB 15
+	SETGLOB 14
+	SETGLOB 13
+	SETGLOB 12
+	SETGLOB 11
+	SETGLOB 10
+	SETGLOB 6
+	SETGLOB 3
+	SETGLOB 2
+}
+
+.fragment c7_to_c4, {
+	GETGLOB 21
+	GETGLOB 20
+	GETGLOB 19
+	GETGLOB 18
+	GETGLOB 17
+	GETGLOB 16
+	GETGLOB 15
+	GETGLOB 14
+	GETGLOB 13
+	GETGLOB 12
+	GETGLOB 11
+	GETGLOB 10
+	GETGLOB 3
+	GETGLOB 2
+	NEWC
+	STU 256
+	STU 64
+	STONE
+	STU 256
+	ROLLREV 11
+	NEWC
+	STSLICE
+	ROLLREV 10
+	NEWC
+	STSLICE
+	STI 1
+	STU 64
+	STU 64
+	STU 64
+	STU 32
+	STDICT
+	STDICT
+	STDICT
+	STDICT
+	STBREFR
+	STBREFR
+	ENDC
+	POPROOT
+}
+
+.fragment codeVersion, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 17
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000a4eb7d50
+		NEWC
+		STSLICE
+		STU 32
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment constructor, {
+	DROP
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 6
+	THROWIF 51
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	LDREF
+	ENDS
+	CTOS
+	LDMSGADDR
+	LDU 64
+	ENDS
+	.loc ExchangeVault5.sol, 117
+	CNVRTSHELLQ
+	.loc ExchangeVault5.sol, 118
+	OVER
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 131
+	.loc ExchangeVault5.sol, 119
+	DUP
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 101
+	.loc ExchangeVault5.sol, 120
+	GETGLOB 9
+	PUSH S2
+	SDEQ
+	THROWIFNOT 132
+	.loc ExchangeVault5.sol, 121
+	GETGLOB 10
+	THROWIFNOT 133
+	.loc ExchangeVault5.sol, 122
+	ACCEPT
+	.loc ExchangeVault5.sol, 123
+	SWAP
+	SETGLOB 11
+	.loc ExchangeVault5.sol, 124
+	SETGLOB 12
+	.loc ExchangeVault5.sol, 125
+	PUSHINT 5000000000
+	SETGLOB 15
+	.loc ExchangeVault5.sol, 126
+	PUSHINT 20000000000
+	SETGLOB 16
+	.loc ExchangeVault5.sol, 127
+	PUSHINT 1
+	SETGLOB 17
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment deposit_2fd38e23_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 264
+	OVER
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	THROWIFNOT 111
+	.loc ExchangeVault5.sol, 265
+	DUP
+	GTINT 0
+	THROWIFNOT 112
+	.loc ExchangeVault5.sol, 266
+	ACCEPT
+	.loc ExchangeVault5.sol, 267
+	OVER
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc ExchangeVault5.sol, 268
+	PUSH S2
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	PUSH S2
+	ADD
+	UFITS 128
+	GEQ
+	THROWIFNOT 113
+	.loc ExchangeVault5.sol, 269
+	PUSH2 S0, S1
+	GETGLOB 19
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	ADD
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 19
+	.loc ExchangeVault5.sol, 270
+	OVER
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	XCHG S2
+	PUSHSLICE xc0000000000000000000000000795eb671
+	NEWC
+	STSLICE
+	STU 32
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment deposit, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 263
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline deposit_2fd38e23_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment estimateActionCost_fa6c013f_internal, {
+	.loc ExchangeVault5.sol, 464
+	SWAP
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	SWAP
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	ADD
+	UFITS 128
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment upd_only_time_in_c4, {
+	PUSHROOT
+	CTOS
+	LDU 256
+	LDU 64
+	NIP
+	GETGLOB 3
+	ROT
+	NEWC
+	STU 256
+	STU 64
+	STSLICE
+	ENDC
+	POPROOT
+}
+
+.fragment estimateActionCost, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	.loc ExchangeVault5.sol, 463
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDU 64
+	LDREF
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline estimateActionCost_fa6c013f_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3859935283
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateExchange_9c688182_internal, {
+	.loc ExchangeVault5.sol, 370
+	ROTREV
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 371
+	DUP
+	FIRST
+	NOT
+	OVER
+	SECOND
+	EQINT 0
+	PUSH S2
+	THIRD
+	EQINT 0
+	OR
+	OR
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 372
+		DROP2
+		PUSHINT 0
+		.loc ExchangeVault5.sol, 0
+	}
+	IFJMP
+	.loc ExchangeVault5.sol, 374
+	SWAP
+	CALLREF {
+		.inline _estimateAmountOut_2ce40fde_internal
+	}
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment estimateExchange, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 365
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline estimateExchange_9c688182_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3613263830
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment estimateExchangeGas_e4881539_internal, {
+	.loc ExchangeVault5.sol, 459
+	PUSHINT 1200000
+	CALLREF {
+		.inline _gasToNative_4335d70a_internal
+	}
+	SWAP
+	CALLREF {
+		.inline _estimateFwdFee_044bb1d1_internal
+	}
+	ADD
+	UFITS 128
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment estimateExchangeGas, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	.loc ExchangeVault5.sol, 458
+	LDREF
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline estimateExchangeGas_e4881539_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3620532090
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getTokens_aa6ca808_internal, {
+	.loc ExchangeVault5.sol, 494
+	GETPARAM 7
+	FIRST
+	GETGLOB 15
+	GEQ
+	IFRET
+	.loc ExchangeVault5.sol, 497
+	GETGLOB 16
+	MINTSHELL
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment exchange_59fa2822_internal, {
+	.loc ExchangeVault5.sol, 308
+	GETGLOB 13
+	THROWIF 118
+	.loc ExchangeVault5.sol, 309
+	DUP
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	NOT
+	OVER
+	MYADDR
+	SDEQ
+	NOT
+	AND
+	THROWIFNOT 119
+	.loc ExchangeVault5.sol, 310
+	PUSH S4
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		PUSH S3
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 120
+	.loc ExchangeVault5.sol, 311
+	BLKPUSH 2, 4
+	NEQ
+	THROWIFNOT 121
+	.loc ExchangeVault5.sol, 312
+	PUSH S2
+	GTINT 0
+	THROWIFNOT 122
+	.loc ExchangeVault5.sol, 313
+	PUSH S4
+	CALLREF {
+		.inline _hasUnexpectedCurrencies_dfb48f89_internal
+	}
+	THROWIF 149
+	.loc ExchangeVault5.sol, 315
+	BLKPUSH 2, 4
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	.loc ExchangeVault5.sol, 316
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 317
+	DUP
+	FIRST
+	THROWIFNOT 123
+	.loc ExchangeVault5.sol, 318
+	DUP
+	SECOND
+	GTINT 0
+	OVER
+	THIRD
+	GTINT 0
+	AND
+	THROWIFNOT 124
+	.loc ExchangeVault5.sol, 319
+	PUSH2 S3, S0
+	INDEX 3
+	GEQ
+	THROWIFNOT 125
+	.loc ExchangeVault5.sol, 320
+	DUP
+	INDEX 4
+	EQINT 0
+	PUSH2 S4, S1
+	INDEX 4
+	LEQ
+	OR
+	THROWIFNOT 126
+	.loc ExchangeVault5.sol, 322
+	PUSH S5
+	CALLREF {
+		DEPTH
+		ADDCONST -5
+		PICK
+		PUSHCONT {
+			NULL
+		}
+		PUSHCONT {
+			DEPTH
+			ADDCONST -3
+			PICK
+			CTOS
+			LDU 4
+			LDMSGADDR
+			LDMSGADDR
+			LDGRAMS
+			PLDDICT
+			BLKDROP2 4, 1
+		}
+		IFELSE
+	}
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc ExchangeVault5.sol, 323
+	PUSH S6
+	EQINT 2
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 324
+		PUSH2 S0, S4
+		GEQ
+	}
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 326
+		PUSH2 S0, S4
+		EQUAL
+	}
+	IFELSE
+	THROWIFNOT 127
+	.loc ExchangeVault5.sol, 329
+	XCPU S1, S4
+	CALLREF {
+		.inline _estimateAmountOut_2ce40fde_internal
+	}
+	.loc ExchangeVault5.sol, 330
+	DUP
+	GTINT 0
+	THROWIFNOT 128
+	.loc ExchangeVault5.sol, 331
+	DUP
+	ROLL 4
+	GEQ
+	THROWIFNOT 129
+	.loc ExchangeVault5.sol, 332
+	PUSH S4
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	OVER
+	GEQ
+	THROWIFNOT 130
+	.loc ExchangeVault5.sol, 333
+	PUSH S4
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	OVER
+	GEQ
+	THROWIFNOT 150
+	.loc ExchangeVault5.sol, 335
+	ACCEPT
+	.loc ExchangeVault5.sol, 337
+	PUSH2 S3, S5
+	GETGLOB 19
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	ADD
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 19
+	.loc ExchangeVault5.sol, 338
+	PUSH2 S0, S4
+	GETGLOB 19
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	SUB
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 19
+	.loc ExchangeVault5.sol, 339
+	PUSH2 S3, S5
+	GETGLOB 20
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	ADD
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 20
+	.loc ExchangeVault5.sol, 340
+	PUSH2 S0, S4
+	GETGLOB 21
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	ADD
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 21
+	.loc ExchangeVault5.sol, 341
+	GETGLOB 14
+	INC
+	UFITS 64
+	SETGLOB 14
+	.loc ExchangeVault5.sol, 344
+	PUSH S4
+	NULL
+	NEWC
+	PUSH S3
+	STVARUINT32
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	.loc ExchangeVault5.sol, 345
+	PUSH S3
+	NEWC
+	STSLICECONST x42_
+	STSLICE
+	STSLICECONST x0
+	STDICT
+	PUSHINT 1
+	STUR 110
+	PUSHREF {
+	}
+	STREFR
+	ENDC
+	PUSHINT 1
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 351
+	PUSH S5
+	EQINT 2
+	PUSH2 S2, S4
+	GREATER
+	AND
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 352
+		GETGLOB 9
+		PUSH2 S2, S4
+		SUB
+		UFITS 128
+		CALLREF {
+			.inline _sendShell_918b6198_internal
+		}
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 354
+	PUSH S5
+	NEQINT 2
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 355
+		PUSHINT 2
+		CALLREF {
+			DEPTH
+			ADDCONST -5
+			PICK
+			PUSHCONT {
+				NULL
+			}
+			PUSHCONT {
+				DEPTH
+				ADDCONST -3
+				PICK
+				CTOS
+				LDU 4
+				LDMSGADDR
+				LDMSGADDR
+				LDGRAMS
+				PLDDICT
+				BLKDROP2 4, 1
+			}
+			IFELSE
+		}
+		PUSHINT 32
+		DICTUGET
+		ZEROSWAPIFNOT
+		PUSHCONT {
+			LDVARUINT32
+			DROP
+		}
+		IF
+		UFITS 128
+		.loc ExchangeVault5.sol, 356
+		DUP
+		GTINT 0
+		PUSHCONT {
+			.loc ExchangeVault5.sol, 357
+			GETGLOB 9
+			OVER
+			CALLREF {
+				.inline _sendShell_918b6198_internal
+			}
+			.loc ExchangeVault5.sol, 0
+		}
+		IF
+		.loc ExchangeVault5.sol, 0
+		DROP
+	}
+	IF
+	.loc ExchangeVault5.sol, 361
+	XCHG3 S4, S5, S4
+	GETGLOB 9
+	PUSHSLICE xc0000000000000000000000001
+	NEWC
+	STSLICE
+	ROLLREV 6
+	NEWC
+	STSLICECONST x02f7e71a
+	STSLICE
+	ROLLREV 5
+	NEWC
+	STSLICE
+	STU 32
+	STU 32
+	STU 128
+	STU 128
+	STBREFR
+	STBREFR
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 362
+	DROP
+	CALLREF {
+		.inline getTokens_aa6ca808_internal
+	}
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment exchange, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 301
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	LDU 128
+	LDMSGADDR
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline exchange_59fa2822_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment fallback, {
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+}
+
+.fragment getActualBalance_33f31803_internal, {
+	.loc ExchangeVault5.sol, 451
+	DUP
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	THROWIFNOT 145
+	.loc ExchangeVault5.sol, 452
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getActualBalance, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 450
+	LDU 32
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getActualBalance_33f31803_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 2284479509
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getCodeVersion_a029b096_internal, {
+	.loc ExchangeVault5.sol, 148
+	GETGLOB 17
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getCodeVersion, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 147
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getCodeVersion_a029b096_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3121558440
+		STUR 130
+		STU 32
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getExchangeAvailability_58d0abf7_internal, {
+	.loc ExchangeVault5.sol, 408
+	PUSH S2
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		OVER
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 153
+	.loc ExchangeVault5.sol, 409
+	BLKPUSH 2, 2
+	NEQ
+	THROWIFNOT 154
+	.loc ExchangeVault5.sol, 410
+	XC2PU S0, S2, S2
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 411
+	DUP
+	FIRST
+	NOT
+	OVER
+	SECOND
+	EQINT 0
+	PUSH S2
+	THIRD
+	EQINT 0
+	GETGLOB 13
+	OR
+	OR
+	OR
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 412
+		BLKDROP 3
+		PUSHINT 0
+		BLKPUSH 3, 0
+		.loc ExchangeVault5.sol, 0
+	}
+	IFJMP
+	.loc ExchangeVault5.sol, 415
+	ROT
+	CALLREF {
+		.inline _availableLiquidity_f326b2f8_internal
+	}
+	XCPU2 S1, S0, S1
+	.loc ExchangeVault5.sol, 416
+	CALLREF {
+		.inline _maxInputForLiquidity_2b6b94f2_internal
+	}
+	XC2PU S2, S2, S0
+	.loc ExchangeVault5.sol, 417
+	INDEX 4
+	GTINT 0
+	PUSH2 S3, S1
+	INDEX 4
+	GREATER
+	AND
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 418
+		DUP
+		INDEX 4
+		POP S3
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 420
+	PUSH2 S2, S0
+	INDEX 3
+	LESS
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 421
+		PUSHINT 0
+		POP S3
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 424
+	PUSH2 S0, S3
+	CALLREF {
+		.inline _estimateAmountOut_2ce40fde_internal
+	}
+	ROLLREV 3
+	.loc ExchangeVault5.sol, 425
+	PUSH S4
+	GTINT 0
+	PUXC S5, S1
+	INDEX 3
+	GEQ
+	PUSH S3
+	GTINT 0
+	ROLL 6
+	PUSH S5
+	LEQ
+	PUSH S6
+	GTINT 0
+	PUSH2 S7, S5
+	LEQ
+	AND
+	AND
+	AND
+	AND
+	AND
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getExchangeAvailability, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 398
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getExchangeAvailability_58d0abf7_internal
+	}
+	PUSH S4
+	PUSHCONT {
+		PUSH S6
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 1
+		STUR 98
+		REVERSE 5, 0
+		NEWC
+		STSLICECONST xad52e15f
+		STU 128
+		STU 128
+		STU 128
+		STI 1
+		STBREFR
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		BLKDROP 4
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getMaximumExchangeInput_1931c9f6_internal, {
+	.loc ExchangeVault5.sol, 381
+	OVER
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		DUP
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 151
+	.loc ExchangeVault5.sol, 382
+	DUP2
+	NEQ
+	THROWIFNOT 152
+	.loc ExchangeVault5.sol, 383
+	TUCK
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 384
+	DUP
+	FIRST
+	NOT
+	OVER
+	SECOND
+	EQINT 0
+	PUSH S2
+	THIRD
+	EQINT 0
+	GETGLOB 13
+	OR
+	OR
+	OR
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 385
+		DROP2
+		PUSHINT 0
+		DUP
+		.loc ExchangeVault5.sol, 0
+	}
+	IFJMP
+	.loc ExchangeVault5.sol, 388
+	SWAP
+	CALLREF {
+		.inline _availableLiquidity_f326b2f8_internal
+	}
+	XCPU2 S1, S0, S1
+	.loc ExchangeVault5.sol, 389
+	CALLREF {
+		.inline _maxInputForLiquidity_2b6b94f2_internal
+	}
+	XC2PU S2, S2, S0
+	.loc ExchangeVault5.sol, 390
+	INDEX 4
+	GTINT 0
+	PUSH2 S3, S1
+	INDEX 4
+	GREATER
+	AND
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 391
+		DUP
+		INDEX 4
+		POP S3
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 393
+	PUXC S2, S-1
+	INDEX 3
+	LESS
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 394
+		PUSHINT 0
+		POP S2
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getMaximumExchangeInput, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 377
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getMaximumExchangeInput_1931c9f6_internal
+	}
+	PUSH S2
+	PUSHCONT {
+		PUSH S4
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 98
+		STZEROES
+		XCHG S1, S2
+		STSLICECONST xe2d597b2
+		STU 128
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP2
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getOwnerPubkey_425bf2dd_internal, {
+	.loc ExchangeVault5.sol, 568
+	GETGLOB 10
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getOwnerPubkey, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 567
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getOwnerPubkey_425bf2dd_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3293941414
+		STUR 130
+		STU 256
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getPairConfig_0924230f_internal, {
+	.loc ExchangeVault5.sol, 441
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 442
+	DUP
+	FIRST
+	OVER
+	SECOND
+	PUSH S2
+	THIRD
+	PUSH S3
+	INDEX 3
+	ROLL 4
+	INDEX 4
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getPairConfig, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 430
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getPairConfig_0924230f_internal
+	}
+	PUSH S5
+	PUSHCONT {
+		PUSH S7
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 1
+		STUR 98
+		REVERSE 6, 0
+		NEWC
+		STSLICECONST xce4d3313
+		STI 1
+		STU 128
+		STU 128
+		STU 128
+		STU 128
+		STBREFR
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		BLKDROP 5
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getPoolBalance_eb40c545_internal, {
+	.loc ExchangeVault5.sol, 446
+	DUP
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	THROWIFNOT 144
+	.loc ExchangeVault5.sol, 447
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getPoolBalance, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 445
+	LDU 32
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getPoolBalance_eb40c545_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3230917769
+		STUR 130
+		STU 128
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getVersion_0d8e6e2c_internal, {
+	.loc ExchangeVault5.sol, 152
+	PUSHINT 5
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getVersion, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	.loc ExchangeVault5.sol, 151
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getVersion_0d8e6e2c_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 3807766600
+		STUR 130
+		STU 32
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment getVersionName_66b2d019_internal, {
+	.loc ExchangeVault5.sol, 156
+	PUSHREF {
+		.blob x45786368616e67655661756c7435
+	}
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment getVersionName, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	.loc ExchangeVault5.sol, 155
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline getVersionName_66b2d019_internal
+	}
+	OVER
+	PUSHCONT {
+		PUSH S3
+		CTOS
+		LDU 2
+		LDMSGADDR
+		DROP
+		NIP
+		NEWC
+		STSLICECONST xc
+		STSLICE
+		PUSHINT 4112575094
+		STUR 130
+		STREF
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	PUSHCONT {
+		DROP
+	}
+	IFELSE
+	IFREF {
+		.inline upd_only_time_in_c4
+	}
+	THROW 0
+}
+
+.fragment pairConfigs, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 18
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000f7bb0dff
+		NEWC
+		STSLICE
+		STDICT
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment paused, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 13
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000b08d66d1
+		NEWC
+		STSLICE
+		STI 1
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment poolBalances, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 19
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000a6002c2f
+		NEWC
+		STSLICE
+		STDICT
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment predictionMarket, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 11
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000a5cf4e6e
+		NEWC
+		STSLICE
+		STSLICE
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment revenueAddress, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 12
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000e27d2aec
+		NEWC
+		STSLICE
+		STSLICE
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment setOwnerPubkey_23b4a94f_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 560
+	DUP
+	THROWIFNOT 156
+	.loc ExchangeVault5.sol, 561
+	ACCEPT
+	.loc ExchangeVault5.sol, 562
+	GETGLOB 10
+	.loc ExchangeVault5.sol, 563
+	OVER
+	SETGLOB 10
+	.loc ExchangeVault5.sol, 564
+	NOW
+	GETGLOB 2
+	SWAP2
+	PUSHSLICE xc00000000000000000000000006c0c74b000000000
+	NEWC
+	STSLICE
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setOwnerPubkey, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 559
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDU 256
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setOwnerPubkey_23b4a94f_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setPairEnabled_2cbb6f5b_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 242
+	PUSH S2
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		OVER
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 109
+	.loc ExchangeVault5.sol, 243
+	BLKPUSH 2, 2
+	NEQ
+	THROWIFNOT 110
+	.loc ExchangeVault5.sol, 244
+	ACCEPT
+	.loc ExchangeVault5.sol, 245
+	BLKPUSH 2, 2
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	.loc ExchangeVault5.sol, 246
+	DUP
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 247
+	PUSH S2
+	PUSHCONT {
+		.loc ExchangeVault5.sol, 248
+		DUP
+		SECOND
+		GTINT 0
+		OVER
+		THIRD
+		GTINT 0
+		AND
+		THROWIFNOT 140
+		.loc ExchangeVault5.sol, 0
+	}
+	IF
+	.loc ExchangeVault5.sol, 250
+	DUP
+	FIRST
+	.loc ExchangeVault5.sol, 251
+	PUSH2 S1, S3
+	SETINDEX 0
+	POP S2
+	.loc ExchangeVault5.sol, 252
+	PUSH S2
+	GETGLOB 18
+	PUSH S3
+	CALLREF {
+		UNTUPLE 5
+		REVERSE 5, 0
+		NEWC
+		STI 1
+		STU 128
+		STU 128
+		STU 128
+		STU 128
+	}
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 18
+	.loc ExchangeVault5.sol, 253
+	OVER
+	INDEX 4
+	PUSH S2
+	INDEX 3
+	PUSH S3
+	THIRD
+	PUSH S4
+	SECOND
+	ROLL 5
+	FIRST
+	BLKSWAP 2, 8
+	XCPU S1, S8
+	PUSHSLICE xc00000000000000000000000000560efe5
+	NEWC
+	STSLICE
+	STU 32
+	STU 32
+	STU 32
+	STI 1
+	STU 128
+	STU 128
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 254
+	NOW
+	GETGLOB 2
+	ROLL 4
+	PUSHINT 1
+	PUSHINT 0
+	CONDSEL
+	ROLL 3
+	PUSHINT 1
+	PUSHINT 0
+	CONDSEL
+	PUSHINT 10000
+	ROLL 5
+	ADD
+	UFITS 32
+	PUSHREFSLICE {
+		.blob xc00000000000000000000000006c0c74b0
+	}
+	NEWC
+	STSLICE
+	STU 32
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setPairEnabled, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 237
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDI 1
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setPairEnabled_2cbb6f5b_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setPairLimits_48aaef14_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 221
+	PUSH S3
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		PUSH S2
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 106
+	.loc ExchangeVault5.sol, 222
+	OVER2
+	NEQ
+	THROWIFNOT 107
+	.loc ExchangeVault5.sol, 223
+	DUP
+	EQINT 0
+	PUSH2 S1, S2
+	GEQ
+	OR
+	THROWIFNOT 108
+	.loc ExchangeVault5.sol, 224
+	ACCEPT
+	.loc ExchangeVault5.sol, 225
+	OVER2
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	.loc ExchangeVault5.sol, 226
+	DUP
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 227
+	DUP
+	INDEX 3
+	.loc ExchangeVault5.sol, 228
+	OVER
+	INDEX 4
+	.loc ExchangeVault5.sol, 229
+	PUSH2 S2, S5
+	SETINDEX 3
+	PUSH S5
+	.loc ExchangeVault5.sol, 230
+	SETINDEX 4
+	POP S3
+	.loc ExchangeVault5.sol, 231
+	PUSH S3
+	GETGLOB 18
+	PUSH S4
+	CALLREF {
+		UNTUPLE 5
+		REVERSE 5, 0
+		NEWC
+		STI 1
+		STU 128
+		STU 128
+		STU 128
+		STU 128
+	}
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 18
+	.loc ExchangeVault5.sol, 232
+	PUSH S2
+	INDEX 4
+	PUSH S3
+	INDEX 3
+	PUSH S4
+	THIRD
+	PUSH S5
+	SECOND
+	ROLL 6
+	FIRST
+	BLKSWAP 2, 10
+	XCPU S1, S9
+	PUSHSLICE xc00000000000000000000000000560efe5
+	NEWC
+	STSLICE
+	STU 32
+	STU 32
+	STU 32
+	STI 1
+	STU 128
+	STU 128
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 233
+	NOW
+	GETGLOB 2
+	ROLL 6
+	ROLL 4
+	PUSHINT 20000
+	PUSH S6
+	ADD
+	UFITS 32
+	PUSHREFSLICE {
+		.blob xc00000000000000000000000006c0c74b0
+	}
+	NEWC
+	STSLICE
+	STU 32
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 234
+	NOW
+	GETGLOB 2
+	SWAP2
+	XCHG S1, S4
+	PUSHINT 30000
+	ROLL 5
+	ADD
+	UFITS 32
+	PUSHREFSLICE {
+		.blob xc00000000000000000000000006c0c74b0
+	}
+	NEWC
+	STSLICE
+	STU 32
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setPairLimits, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 215
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setPairLimits_48aaef14_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setPaused_16c38b3c_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 168
+	ACCEPT
+	.loc ExchangeVault5.sol, 169
+	GETGLOB 13
+	.loc ExchangeVault5.sol, 170
+	OVER
+	SETGLOB 13
+	.loc ExchangeVault5.sol, 171
+	DUP2
+	PUSHSLICE xc000000000000000000000000049b5fd87
+	NEWC
+	STSLICE
+	STI 1
+	STI 1
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 172
+	NOW
+	GETGLOB 2
+	ROLL 3
+	PUSHINT 1
+	PUSHINT 0
+	CONDSEL
+	ROLL 3
+	PUSHINT 1
+	PUSHINT 0
+	CONDSEL
+	PUSHSLICE xc00000000000000000000000006c0c74b000000001
+	NEWC
+	STSLICE
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setPaused, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 167
+	LDI 1
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setPaused_16c38b3c_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setRate_62214133_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 199
+	PUSH S3
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	DUP
+	PUSHCONT {
+		DROP
+		PUSH S2
+		CALLREF {
+			.inline _isSupportedToken_7563f819_internal
+		}
+	}
+	IF
+	THROWIFNOT 103
+	.loc ExchangeVault5.sol, 200
+	OVER2
+	NEQ
+	THROWIFNOT 104
+	.loc ExchangeVault5.sol, 201
+	OVER
+	GTINT 0
+	OVER
+	GTINT 0
+	AND
+	THROWIFNOT 105
+	.loc ExchangeVault5.sol, 202
+	ACCEPT
+	.loc ExchangeVault5.sol, 203
+	OVER2
+	CALLREF {
+		.inline _pairKey_902139da_internal
+	}
+	.loc ExchangeVault5.sol, 204
+	DUP
+	GETGLOB 18
+	PUSHINT 32
+	DICTUGET
+	IFREFELSEREF
+	{
+		LDI 1
+		LDU 128
+		LDU 128
+		LDU 128
+		LDU 128
+		ENDS
+		TUPLE 5
+	}
+	{
+		PUSHINT 0
+		BLKPUSH 4, 0
+		TUPLE 5
+	}
+	.loc ExchangeVault5.sol, 205
+	DUP
+	SECOND
+	.loc ExchangeVault5.sol, 206
+	OVER
+	THIRD
+	.loc ExchangeVault5.sol, 207
+	PUSH2 S2, S5
+	SETINDEX 1
+	PUSH S5
+	.loc ExchangeVault5.sol, 208
+	SETINDEX 2
+	POP S3
+	.loc ExchangeVault5.sol, 209
+	PUSH S3
+	GETGLOB 18
+	PUSH S4
+	CALLREF {
+		UNTUPLE 5
+		REVERSE 5, 0
+		NEWC
+		STI 1
+		STU 128
+		STU 128
+		STU 128
+		STU 128
+	}
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 18
+	.loc ExchangeVault5.sol, 210
+	PUSH S2
+	INDEX 4
+	PUSH S3
+	INDEX 3
+	PUSH S4
+	THIRD
+	PUSH S5
+	SECOND
+	ROLL 6
+	FIRST
+	BLKSWAP 2, 10
+	XCPU S1, S9
+	PUSHSLICE xc00000000000000000000000000560efe5
+	NEWC
+	STSLICE
+	STU 32
+	STU 32
+	STU 32
+	STI 1
+	STU 128
+	STU 128
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 211
+	NOW
+	GETGLOB 2
+	ROLL 6
+	ROLL 4
+	PUSHINT 40000
+	PUSH S6
+	ADD
+	UFITS 32
+	PUSHREFSLICE {
+		.blob xc00000000000000000000000006c0c74b0
+	}
+	NEWC
+	STSLICE
+	STU 32
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 212
+	NOW
+	GETGLOB 2
+	SWAP2
+	XCHG S1, S4
+	PUSHINT 50000
+	ROLL 5
+	ADD
+	UFITS 32
+	PUSHREFSLICE {
+		.blob xc00000000000000000000000006c0c74b0
+	}
+	NEWC
+	STSLICE
+	STU 32
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setRate, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 193
+	OVER
+	PUSHCONT {
+		LDU 32
+		LDREF
+		ENDS
+		CTOS
+	}
+	PUSHCONT {
+		LDU 32
+	}
+	IFELSE
+	LDU 32
+	LDU 128
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setRate_62214133_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setRevenueAddress_45338d63_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 160
+	DUP
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 102
+	.loc ExchangeVault5.sol, 161
+	ACCEPT
+	.loc ExchangeVault5.sol, 162
+	GETGLOB 12
+	.loc ExchangeVault5.sol, 163
+	OVER
+	SETGLOB 12
+	.loc ExchangeVault5.sol, 164
+	PUSHSLICE xc0000000000000000000000001
+	NEWC
+	STSLICE
+	ROTREV
+	NEWC
+	STSLICECONST x680b7d8d
+	STSLICE
+	SWAP
+	NEWC
+	STSLICE
+	STBREFR
+	STBREFR
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setRevenueAddress, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 159
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setRevenueAddress_45338d63_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment setVmshellRefill_5fe2555a_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 182
+	OVER
+	GTINT 0
+	OVER
+	GTINT 0
+	AND
+	THROWIFNOT 138
+	.loc ExchangeVault5.sol, 183
+	OVER
+	PUSHINT 1000000000000
+	LEQ
+	OVER
+	PUSHINT 1000000000000
+	LEQ
+	AND
+	THROWIFNOT 139
+	.loc ExchangeVault5.sol, 184
+	ACCEPT
+	.loc ExchangeVault5.sol, 185
+	GETGLOB 15
+	.loc ExchangeVault5.sol, 186
+	GETGLOB 16
+	.loc ExchangeVault5.sol, 187
+	PUSH S3
+	SETGLOB 15
+	.loc ExchangeVault5.sol, 188
+	PUSH S2
+	SETGLOB 16
+	.loc ExchangeVault5.sol, 189
+	NOW
+	GETGLOB 2
+	BLKSWAP 2, 3
+	XCHG S1, S5
+	PUSHSLICE xc00000000000000000000000006c0c74b000000005
+	NEWC
+	STSLICE
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 190
+	NOW
+	GETGLOB 2
+	SWAP2
+	PUSHSLICE xc00000000000000000000000006c0c74b000000006
+	NEWC
+	STSLICE
+	STU 256
+	STU 256
+	STU 256
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment setVmshellRefill, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 181
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDU 64
+	LDU 64
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline setVmshellRefill_5fe2555a_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment syncExcessLiquidity_6804fb8e_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 274
+	DUP
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	THROWIFNOT 141
+	.loc ExchangeVault5.sol, 275
+	ACCEPT
+	.loc ExchangeVault5.sol, 276
+	DUP
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	.loc ExchangeVault5.sol, 277
+	PUSH2 S0, S1
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	GREATER
+	THROWIFNOT 142
+	.loc ExchangeVault5.sol, 278
+	PUSH2 S0, S1
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	SUB
+	UFITS 128
+	.loc ExchangeVault5.sol, 279
+	PUSH S2
+	GETGLOB 19
+	PUSH S3
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 19
+	.loc ExchangeVault5.sol, 280
+	ROT
+	PUSHSLICE xc0000000000000000000000000795eb671
+	NEWC
+	STSLICE
+	STU 32
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment syncExcessLiquidity, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 273
+	LDU 32
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline syncExcessLiquidity_6804fb8e_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment totalExchanges, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 14
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000e22c27a7
+		NEWC
+		STSLICE
+		STU 64
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment upgradeCode_395d8e14_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 140
+	ACCEPT
+	.loc ExchangeVault5.sol, 141
+	DUP
+	SETCODE
+	.loc ExchangeVault5.sol, 142
+	CTOS
+	DUP
+	PUSHSLICE x8adb35
+	SDEQ
+	PUSHCONT {
+		PLDREFIDX 1
+		CTOS
+	}
+	IF
+	LDREFRTOS
+	NIP
+	BLESS
+	POP C3
+	.loc ExchangeVault5.sol, 143
+	GETGLOB 17
+	INC
+	UFITS 32
+	DUP
+	SETGLOB 17
+	.loc ExchangeVault5.sol, 144
+	PUSHSLICE xc00000000000000000000000001bb0e551
+	NEWC
+	STSLICE
+	STU 32
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment upgradeCode, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 139
+	LDREF
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline upgradeCode_395d8e14_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment vmshellRefillAmount, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 16
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000afee355b
+		NEWC
+		STSLICE
+		STU 64
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment vmshellRefillThreshold, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 15
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000e9e54032
+		NEWC
+		STSLICE
+		STU 64
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment volumeInByToken, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 20
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000e9f518d3
+		NEWC
+		STSLICE
+		STDICT
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment volumeOutByToken, {
+	DROP
+	ENDS
+	CALLREF {
+		.inline c4_to_c7
+	}
+	GETGLOB 21
+	OVER
+	PUSHCONT {
+		PUSHSLICE xc0000000000000000000000000dfdf70bd
+		NEWC
+		STSLICE
+		STDICT
+		ENDC
+		PUSHINT 0
+		SENDRAWMSG
+	}
+	IF
+	THROW 0
+}
+
+.fragment withdraw_05952ee8_internal, {
+	.loc ExchangeVault5.sol, 112
+	GETGLOB 5
+	DUP
+	ISNULL
+	PUSHCONT {
+		DROP
+		PUSHINT 0
+	}
+	IF
+	GETGLOB 10
+	EQUAL
+	THROWIFNOT 100
+	.loc ExchangeVault5.sol, 288
+	PUSH S2
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SDEQ
+	THROWIF 114
+	.loc ExchangeVault5.sol, 289
+	OVER
+	CALLREF {
+		.inline _isSupportedToken_7563f819_internal
+	}
+	THROWIFNOT 115
+	.loc ExchangeVault5.sol, 290
+	DUP
+	GTINT 0
+	THROWIFNOT 116
+	.loc ExchangeVault5.sol, 291
+	OVER
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	OVER
+	GEQ
+	THROWIFNOT 117
+	.loc ExchangeVault5.sol, 292
+	OVER
+	GETPARAM 7
+	SECOND
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		LDVARUINT32
+		DROP
+	}
+	IF
+	UFITS 128
+	OVER
+	GEQ
+	THROWIFNOT 143
+	.loc ExchangeVault5.sol, 293
+	ACCEPT
+	.loc ExchangeVault5.sol, 294
+	PUSH2 S0, S1
+	GETGLOB 19
+	DUP2
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	ROLL 3
+	SUB
+	UFITS 128
+	NEWC
+	STU 128
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	SETGLOB 19
+	.loc ExchangeVault5.sol, 296
+	OVER
+	NULL
+	NEWC
+	PUSH S3
+	STVARUINT32
+	ROTREV
+	PUSHINT 32
+	DICTUSETB
+	.loc ExchangeVault5.sol, 297
+	PUSH S3
+	NEWC
+	STSLICECONST x42_
+	STSLICE
+	STSLICECONST x0
+	STDICT
+	PUSHINT 1
+	STUR 110
+	PUSHREF {
+	}
+	STREFR
+	ENDC
+	PUSHINT 1
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 298
+	OVER
+	GETGLOB 19
+	PUSHINT 32
+	DICTUGET
+	ZEROSWAPIFNOT
+	PUSHCONT {
+		PLDU 128
+	}
+	IF
+	REVERSE 4, 0
+	PUSHSLICE xc000000000000000000000000001d24db1
+	NEWC
+	STSLICE
+	STSLICE
+	STU 32
+	STU 128
+	STU 128
+	ENDC
+	PUSHINT 0
+	SENDRAWMSG
+	.loc ExchangeVault5.sol, 0
+}
+
+.fragment withdraw, {
+	DROP
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 283
+	OVER
+	PUSHCONT {
+		LDREF
+		ENDS
+		CTOS
+	}
+	IF
+	LDMSGADDR
+	LDU 32
+	LDU 128
+	ENDS
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline withdraw_05952ee8_internal
+	}
+	CALLREF {
+		.inline c7_to_c4
+	}
+	THROW 0
+}
+
+.fragment public_function_selector, {
+	DUP
+	PUSHINT 974074792
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 224066674
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 24780115
+			LEQ
+			IFJMPREF {
+				DUP
+				EQINT 1
+				IFJMPREF {
+					.inline constructor
+				}
+				DUP
+				PUSHINT 24780115
+				EQUAL
+				IFJMPREF {
+					.inline setPairLimits
+				}
+			}
+			DUP
+			PUSHINT 83348142
+			EQUAL
+			IFJMPREF {
+				.inline exchange
+			}
+			DUP
+			PUSHINT 136995861
+			EQUAL
+			IFJMPREF {
+				.inline getActualBalance
+			}
+			DUP
+			PUSHINT 224066674
+			EQUAL
+			IFJMPREF {
+				.inline setPaused
+			}
+		}
+		DUP
+		PUSHINT 634343022
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 357107724
+			EQUAL
+			IFJMPREF {
+				.inline setRevenueAddress
+			}
+			DUP
+			PUSHINT 587437574
+			EQUAL
+			IFJMPREF {
+				.inline deposit
+			}
+			DUP
+			PUSHINT 619412816
+			EQUAL
+			IFJMPREF {
+				.inline codeVersion
+			}
+			DUP
+			PUSHINT 634343022
+			EQUAL
+			IFJMPREF {
+				.inline predictionMarket
+			}
+		}
+		DUP
+		PUSHINT 804140379
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 637545519
+			EQUAL
+			IFJMPREF {
+				.inline poolBalances
+			}
+			DUP
+			PUSHINT 760406367
+			EQUAL
+			IFJMPREF {
+				.inline getExchangeAvailability
+			}
+			DUP
+			PUSHINT 804140379
+			EQUAL
+			IFJMPREF {
+				.inline vmshellRefillAmount
+			}
+		}
+		DUP
+		PUSHINT 974074792
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 814573265
+			EQUAL
+			IFJMPREF {
+				.inline paused
+			}
+			DUP
+			PUSHINT 974074792
+			EQUAL
+			IFJMPREF {
+				.inline getCodeVersion
+			}
+		}
+	}
+	DUP
+	PUSHINT 1647060903
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1185850795
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1083434121
+			EQUAL
+			IFJMPREF {
+				.inline getPoolBalance
+			}
+			DUP
+			PUSHINT 1089421231
+			EQUAL
+			IFJMPREF {
+				.inline setVmshellRefill
+			}
+			DUP
+			PUSHINT 1146457766
+			EQUAL
+			IFJMPREF {
+				.inline getOwnerPubkey
+			}
+			DUP
+			PUSHINT 1185850795
+			EQUAL
+			IFJMPREF {
+				.inline setPairEnabled
+			}
+		}
+		DUP
+		PUSHINT 1465780182
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1313682195
+			EQUAL
+			IFJMPREF {
+				.inline getPairConfig
+			}
+			DUP
+			PUSHINT 1345299045
+			EQUAL
+			IFJMPREF {
+				.inline upgradeCode
+			}
+			DUP
+			PUSHINT 1465780182
+			EQUAL
+			IFJMPREF {
+				.inline estimateExchange
+			}
+		}
+		DUP
+		PUSHINT 1608478909
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1473048442
+			EQUAL
+			IFJMPREF {
+				.inline estimateExchangeGas
+			}
+			DUP
+			PUSHINT 1608478909
+			EQUAL
+			IFJMPREF {
+				.inline volumeOutByToken
+			}
+		}
+		DUP
+		PUSHINT 1647060903
+		EQUAL
+		IFJMPREF {
+			.inline totalExchanges
+		}
+	}
+	DUP
+	PUSHINT 1777670355
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1660282952
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1652370156
+			EQUAL
+			IFJMPREF {
+				.inline revenueAddress
+			}
+			DUP
+			PUSHINT 1658165170
+			EQUAL
+			IFJMPREF {
+				.inline getMaximumExchangeInput
+			}
+			DUP
+			PUSHINT 1660282952
+			EQUAL
+			IFJMPREF {
+				.inline getVersion
+			}
+		}
+		DUP
+		PUSHINT 1712451635
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1701212736
+			EQUAL
+			IFJMPREF {
+				.inline withdraw
+			}
+			DUP
+			PUSHINT 1712451635
+			EQUAL
+			IFJMPREF {
+				.inline estimateActionCost
+			}
+		}
+		DUP
+		PUSHINT 1776631858
+		EQUAL
+		IFJMPREF {
+			.inline vmshellRefillThreshold
+		}
+		DUP
+		PUSHINT 1777670355
+		EQUAL
+		IFJMPREF {
+			.inline volumeInByToken
+		}
+	}
+	DUP
+	PUSHINT 2126144565
+	LEQ
+	IFJMPREF {
+		DUP
+		PUSHINT 1867782605
+		LEQ
+		IFJMPREF {
+			DUP
+			PUSHINT 1850879534
+			EQUAL
+			IFJMPREF {
+				.inline syncExcessLiquidity
+			}
+			DUP
+			PUSHINT 1867782605
+			EQUAL
+			IFJMPREF {
+				.inline setOwnerPubkey
+			}
+		}
+		DUP
+		PUSHINT 1965091446
+		EQUAL
+		IFJMPREF {
+			.inline getVersionName
+		}
+		DUP
+		PUSHINT 2008747519
+		EQUAL
+		IFJMPREF {
+			.inline pairConfigs
+		}
+		DUP
+		PUSHINT 2126144565
+		EQUAL
+		IFJMPREF {
+			.inline setRate
+		}
+	}
+}
+
+.fragment main_external, {
+	PUSHREFSLICE {
+		.blob x8000000000000000000000000000000000000000000000000000000000000000001_
+	}
+	SETGLOB 9
+	OVER
+	CALLREF {
+		.inline c4_to_c7
+	}
+	LDU 1 ; haveSign msgSlice
+	SWAP
+	PUSHCONT {
+		PUSHPOW2 9
+		LDSLICEX
+		DUP
+		MYADDR
+		NEWC
+		STSLICE
+		STSLICE
+		ENDC
+		HASHCU
+		SWAP
+		LDU 1 ; signatureSlice hashMsgSlice hasPubkey msgSlice
+		SWAP
+		PUSHCONT {
+			LDU 256 ; signatureSlice hashMsgSlice pubkey msgSlice
+			XCHG2 S3, S3
+		}
+		PUSHCONT {
+			XCHG S2
+			GETGLOB 2
+		}
+		IFELSE
+		DUP
+		SETGLOB 5
+		CHKSIGNU
+		THROWIFNOT 40
+	}
+	PUSHCONT {
+		LDU 1 ; hasPubkey msgSlice
+		SWAP
+		THROWIF 58
+	}
+	IFELSE
+	LDU 64 ; timestamp msgSlice
+	SWAP
+	.inline __replayProtection
+	LDU 32 ; expireAt msgSlice
+	SWAP
+	NOW ; msgSlice expireAt now
+	GREATER ; msgSlice expireAt>now
+	THROWIFNOT 57
+	LDU 32 ; funcId body
+	SWAP
+	CALLREF {
+		.inline public_function_selector
+	}
+	DROP2
+	CALLREF {
+		.inline fallback
+	}
+}
+
+.fragment main_internal, {
+	PUSHROOT
+	CTOS
+	PUSHINT 320
+	SDSKIPFIRST
+	PLDI 1
+	SETGLOB 6
+	PUSH S2
+	CTOS
+	LDU 4 ; bounced tail
+	LDMSGADDR ; bounced src tail
+	DROP
+	SETGLOB 9
+	MODPOW2 1
+	IFRET
+	OVER
+	SEMPTY ; isEmpty
+	IFJMPREF {
+		GETGLOB 6
+		THROWIFNOT 76
+	}
+	OVER
+	LDUQ 32  ; [funcId] body' ok
+	PUSHCONT {
+		DROP
+		CALLREF {
+			.inline fallback
+		}
+		THROW 0
+	}
+	IFNOT
+	OVER
+	IFNOTJMPREF {
+		GETGLOB 6
+		THROWIFNOT 76
+	}
+	SWAP
+	CALLREF {
+		.inline public_function_selector
+	}
+	DROP2
+	CALLREF {
+		.inline fallback
+	}
+}
+
+.fragment receive, {
+	GETGLOB 6
+	THROWIFNOT 76
+	GETGLOB 2
+	ISNULL
+	IFREF {
+		.inline c4_to_c7
+	}
+	.loc ExchangeVault5.sol, 0
+	CALLREF {
+		.inline c7_to_c4
+	}
+}
+
+.fragment default_data_cell, {
+	NULL
+	BLKPUSH 3, 0
+	PUSHINT 0
+	BLKPUSH 4, 0
+	PUSHSLICE x2_
+	DUP
+	NEWC
+	PUSHINT 577
+	STZEROES
+	ROLLREV 11
+	NEWC
+	STSLICE
+	ROLLREV 10
+	NEWC
+	STSLICE
+	STI 1
+	STU 64
+	STU 64
+	STU 64
+	STU 32
+	STDICT
+	STDICT
+	STDICT
+	STDICT
+	STBREFR
+	STBREFR
+	ENDC
+}
+
+.fragment onTickTock, {
+}
+
+; The code below forms a value of the StateInit type.
+.blob x4_ ; split_depth = nothing
+.blob x4_ ; special = nothing
+.blob xc_ ; code = just
+.cell { ; code cell
+	PUSHREFCONT {
+		DICTPUSHCONST 32
+		DICTUGETJMPZ
+		THROW 78
+		.code-dict-cell 32, {
+		}
+		.cell { ; version
+			.blob x736f6c20302e37392e33 ; sol 0.79.3
+		}
+	}
+	POPCTR c3
+	DUP
+	IFNOTJMPREF {
+		.inline main_internal
+	}
+	DUP
+	EQINT -1
+	IFJMPREF {
+		.inline main_external
+	}
+	DUP
+	EQINT -2
+	IFJMPREF {
+		.inline onTickTock
+	}
+	THROW 11
+}
+.blob xc_ ; data = just
+.cell { 
+	.inline-computed-cell default_data_cell, 0
+}
+.blob x4_ ; library = hme_empty

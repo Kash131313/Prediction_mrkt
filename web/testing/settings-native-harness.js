@@ -1,0 +1,23 @@
+import '../src/style.css';
+import {ChainWorker,fetchAccount,marketSnapshot} from '../src/core/chain.js';
+import {CONFIG} from '../src/config.js';
+import contracts from '../src/generated/contracts.json';
+import {canonicalAddress} from '../src/core/bytes.js';
+import {walletReader} from '../src/core/wallet-identity.js';
+import {WalletUpgrade} from '../src/core/wallet-upgrade.js';
+import {AppSettingsService} from '../src/core/app-settings-service.js';
+import {AppFeatureService} from '../src/core/app-feature-service.js';
+import {openAppFeatures} from '../src/app-features-ui.js';
+if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('LOCAL_ONLY');
+const status=document.querySelector('#status'),button=document.querySelector('#open');let opened;
+button.onclick=async()=>{if(opened?.open)return;button.disabled=true;status.textContent='Читаем публичные данные Test13…';try{
+ const chain=new ChainWorker(),signal=new AbortController().signal,pm=await fetchAccount(CONFIG.market,{signal}),snapshot=marketSnapshot(chain,pm,signal);
+ const address=canonicalAddress((await snapshot.get('getAddressByWalletName',{walletName:'Test13'})).value0,CONFIG.dapp),account=await fetchAccount(address,{signal}),info=await chain.call({op:'account',account,address,abi:JSON.stringify(contracts.wallet)},{signal});
+ const publicKey=BigInt(info.fields._pubkey).toString(16).padStart(64,'0'),session={identity:{name:'Test13',publicKey,binding:{address,codeHash:info.codeHash,kind:'existing'}},actionSignal:signal,withSecret(){throw Error('TEST_NO_SIGNING');}};
+ const reader=walletReader({chain,fetchAccount,marketSnapshot,contracts,config:CONFIG}),vault={operationState:async()=>({records:[],blocked:false})};
+ const settings=new AppSettingsService({session,vault,upgrades:new WalletUpgrade({session,vault,reader,chain})});
+ const values=new Map(),store={async update(wallet,name,fn){const key=wallet+':'+name,next=fn(structuredClone(values.get(key)??null));values.set(key,structuredClone(next));return structuredClone(next);},close(){values.clear();}};let language='ru';
+ const base=new AppFeatureService({session,settings,store,language:()=>language,setLanguage:value=>{language=value;}});
+ const service={invoke(command,args,options){if(command==='upgrade_wallet_code_with_password'||command==='verify_admin_key')throw Error('TEST_NO_SIGNING');return base.invoke(command,args,options);},close(){base.close();chain.close();}};
+ opened=openAppFeatures({session,service,route:'settings',language,appShell:true,onBack:()=>{},onNavigate:name=>{status.textContent='Переход: '+name+'; действия в стенде запрещены.';}});status.textContent='Публичные данные Test13. Паролей и отправки нет.';
+ }catch(e){status.textContent='Не удалось открыть стенд: '+e.message;}finally{button.disabled=false;}};

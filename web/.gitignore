@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+artifacts/
+public/sdk/
+public/engine/
+src/generated/engine.json
+.tools/
+chain-core/target/
+release/

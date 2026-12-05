@@ -1,0 +1,31 @@
+import {withReferenceClaim} from './settlement-reference.js';
+import {openMarketSettlement} from '../src/market-settlement-ui.js';
+import {readMarketSettlement} from '../src/core/market-settlement.js';
+if(!['localhost','127.0.0.1'].includes(location.hostname))throw new Error('LOCAL_ONLY');
+const A='0:'+'a'.repeat(64),Z='0:'+'0'.repeat(64),now=Math.floor(Date.now()/1000);
+let reads=0,access=new AbortController();const session={identity:{name:'Demo',binding:{address:A}},get actionSignal(){return access.signal;}};
+const service={async settlement(eventId,{signal}){
+ signal.throwIfAborted();const mode=document.querySelector('#demo-scenario').value;
+ if(mode==='failed'||mode==='later-failed'&&reads++>0)throw new Error('ARTIFICIAL_NETWORK_ERROR');
+ const empty=mode==='empty',frozen=mode==='frozen';
+ const e={creator:A,opponent:Z,isPrivate:false,isPublished:false,inviteAccepted:false,status:empty?'1':'5',outcomeCount:'2',deadline:String(now-10),resolveBy:String(now+3600),coolingEnd:String(now-1),disputeExpiresAt:'0',winner:empty?'255':'1',totalPool:empty?'0':'1000001',privatePool:'0',publicPool:'1000001',creatorFeePercent:'0',refundMode:'0',payWinnersEnabled:!frozen,refundPublicPool:false};
+ const snapshot={async get(name,input={}){
+  signal.throwIfAborted();
+  if(name==='events')return {events:{[eventId]:e}};
+  if(name==='eventConfigs')return {eventConfigs:{[eventId]:{platformPercent:'0'}}};
+  if(name==='getEventText')return {title:'Тестовое событие / Demo event',conditions:'Synthetic only',sources:'https://example.com'};
+  if(name==='getEventToken')return {value0:'3'};
+  if(name==='getOutcomeName')return {value0:input.outcomeIndex==='1'?'Yes':'No'};
+  if(name==='getAutoSettlementState')return {nextBetIndex:'0',totalBetCount:empty?'0':'1',paidPositions:'0',completed:empty};
+  if(name==='getConfig')return {value0:'8'};
+  if(name==='getOutcomePools')return {privatePool:'0',publicPool:'1000001'};
+  if(name==='getUserEventBetCount')return {value0:'2'};
+  if(name==='getUserEventBetIdAt')return {value0:'10'};
+  if(name==='getPosition')return {eventId,owner:A,claimed:false,amount:'1000001',outcome:'1',poolKind:'2'};
+  throw new Error('UNEXPECTED_GETTER_'+name);
+ }};
+ withReferenceClaim(snapshot);
+ return readMarketSettlement(snapshot,A,eventId,now,{signal});
+}};
+document.querySelector('#demo-open').onclick=()=>{reads=0;if(access.signal.aborted)access=new AbortController();openMarketSettlement({service,session,eventId:'73',language:document.querySelector('#demo-language').value});};
+document.querySelector('#demo-lock').onclick=()=>access.abort();

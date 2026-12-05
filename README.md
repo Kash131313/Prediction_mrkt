@@ -1,0 +1,56 @@
+# #4ALL PreMarket
+
+A community prediction market on Acki Nacki, with a browser wallet, public events,
+private bets, a secondary position market, token exchange and notifications.
+
+**The deployed website uses Mainnet and real funds.** The current interface does
+not yet make this clear enough. Opening a local development build also retains
+Mainnet configuration. Use source review and offline tests before interacting.
+
+Website: https://app.4all.website/
+
+## Review snapshot
+
+This repository starts with a clean public history of the current web project.
+The deployed website is version **1.0.41**. PM5 was upgraded to **codeVersion 13**
+on 30 November 2026. The public documentation and application map were prepared
+for source review on 5 December 2026. Documentation preparation does not deploy
+changes to the website, server or contracts.
+
+The contract sources, ABI files and compiled contract artifacts are included.
+UI translations and existing source comments retain their original languages.
+The public contributor documentation is in English.
+
+## Start here
+
+- [Build and test](docs/BUILD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Contract behavior and administrator powers](docs/CONTRACTS.md)
+- [Deployment identity and code hashes](docs/DEPLOYMENT.md)
+- [Application map](docs/APP_MAP.md)
+- [Status and known limitations](docs/STATUS.md)
+- [Security and publication boundaries](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| `web/` | Vite application, browser Rust/WASM chain core, shared Node workers and tests |
+| `contracts/` | TVM Solidity sources, ABI files and compiled artifacts |
+| `media-server/` | API server, notification delivery, archive, registrar and Rust services |
+| `scripts/` | Offline contract checks and fixture preparation |
+| `tools/sold` | Exact macOS Apple Silicon compiler used for PM5, see build notes |
+| `docs/` | English review documentation |
+
+`web/src/generated/` is maintained application source despite its directory name.
+There is no checked-in production configuration, wallet secret, server database
+or operator access credential. Historical chain fixtures contain public addresses,
+public keys and transaction/state data. Synthetic test credentials are public
+fixtures and must never be funded or reused.
+
+## Licensing
+
+A repository-wide license has not yet been selected. Existing source notices,
+module license declarations and third-party dependency licenses still apply.
+Public source availability alone does not grant a blanket reuse license.

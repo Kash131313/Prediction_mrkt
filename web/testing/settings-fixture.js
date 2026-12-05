@@ -1,0 +1,20 @@
+import '../src/style.css';
+import {ChainWorker,fetchAccount,marketSnapshot} from '../src/core/chain.js';
+import {CONFIG} from '../src/config.js';
+import contracts from '../src/generated/contracts.json';
+import {canonicalAddress} from '../src/core/bytes.js';
+import {walletReader} from '../src/core/wallet-identity.js';
+import {WalletUpgrade} from '../src/core/wallet-upgrade.js';
+import {AppSettingsService} from '../src/core/app-settings-service.js';
+import {AppFeatureService} from '../src/core/app-feature-service.js';
+import {openAppFeatures} from '../src/app-features-ui.js';
+if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('LOCAL_ONLY');
+const status=document.querySelector('#status'),button=document.querySelector('#open');let opened;
+button.onclick=async()=>{if(opened?.open)return;button.disabled=true;status.textContent='Подготавливаем изолированный интерфейс…';try{
+ const chain={close(){}},address='0:'+'a'.repeat(64),publicKey='b'.repeat(64),signal=new AbortController().signal,session={identity:{name:'Synthetic_1',publicKey,binding:{address}},actionSignal:signal,withSecret(){throw Error('TEST_NO_SIGNING');}};
+ const vault={operationState:async()=>({records:[],blocked:false})},settings=new AppSettingsService({session,vault,upgrades:{status:async()=>({needsUpdate:false,onchainCodeHash:'c'.repeat(64),targetCodeHash:'c'.repeat(64)}),submit(){throw Error('TEST_NO_SIGNING');},recheck(){throw Error('TEST_NO_SIGNING');}}});
+ const values=new Map(),store={async update(wallet,name,fn){const key=wallet+':'+name,next=fn(structuredClone(values.get(key)??null));values.set(key,structuredClone(next));return structuredClone(next);},close(){values.clear();}};let language='ru';
+ const base=new AppFeatureService({session,settings,store,language:()=>language,setLanguage:value=>{language=value;}});
+ const service={invoke(command,args,options){if(command==='upgrade_wallet_code_with_password'||command==='verify_admin_key')throw Error('TEST_NO_SIGNING');return base.invoke(command,args,options);},close(){base.close();chain.close();}};
+ opened=openAppFeatures({session,service,route:'settings',language,appShell:true,onBack:()=>{},onNavigate:name=>{status.textContent='Переход: '+name+'; действия в стенде запрещены.';}});status.textContent='Искусственные данные. Проверка интерфейса без сети, паролей и отправки.';
+ }catch(e){status.textContent='Не удалось открыть стенд: '+e.message;}finally{button.disabled=false;}};

@@ -1,0 +1,74 @@
+[package]
+name = "acki-chain-push-watcher"
+version = "0.1.0"
+edition = "2021"
+autolib = false
+
+[[bin]]
+name = "acki-chain-push-watcher"
+path = "src/app/bin/chain_push_watcher.rs"
+
+# Audit adapters reuse the app modules; their tests run in the main binary.
+[[bin]]
+name = "market_read_audit"
+path = "src/bin/market_read_audit.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "market_test13_audit"
+path = "src/bin/market_test13_audit.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "push_identity"
+path = "src/bin/push_identity.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "server_readiness"
+path = "src/bin/server_readiness.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "financial_archive"
+path = "src/bin/financial_archive.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ed25519-dalek = "2"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+zeroize = { version = "1", features = ["derive"] }
+num-bigint = "0.4"
+num-traits = "0.2"
+tvm_types = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+tvm_block = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+tvm_abi = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+tvm_vm = { git = "https://github.com/tvmlabs/tvm-sdk", tag = "v3.0.2.an" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+tokio = { version = "1", features = ["rt", "macros", "fs", "time", "sync"] }
+
+[dev-dependencies]
+aes-gcm = "0.10"
+hkdf = "0.12"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+bip39 = "2"
+pbkdf2 = { version = "0.12", features = ["hmac"] }
+rand = "0.8"
+
+[profile.test]
+opt-level = 1
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

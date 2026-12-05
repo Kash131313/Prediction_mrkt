@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#4ALL — проверка пакета событий</title><link rel="stylesheet" href="/src/style.css"></head>
+<body><main class="layout"><h1>Проверка пакета событий</h1><p class="message">Искусственный стенд без настоящего кошелька, сети, подписи и переводов. Пароль Demo1234 — только тестовый текст.</p>
+<label for="locale">Язык</label><select id="locale"><option value="ru">RU</option><option value="en">EN</option></select>
+<label for="scenario">Сценарий</label><select id="scenario" style="max-width:100%"><option value="success">Все созданы</option><option value="partial">Средняя валюта возвращена</option><option value="pending">Средняя валюта ожидает подтверждения</option><option value="changed">Условия изменились после первой валюты</option></select>
+<button id="create-batch">Создать события</button><button id="restore-batch">Сохранённый пакет без отправок</button><p id="counts" role="status">Отправок: 0; проверок: 0</p></main><script type="module" src="./creation-batch-preview.js"></script></body></html>

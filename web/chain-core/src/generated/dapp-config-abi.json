@@ -1,0 +1,79 @@
+{
+	"ABI version": 2,
+	"version": "2.4",
+	"header": ["pubkey", "time", "expire"],
+	"functions": [
+		{
+			"name": "constructor",
+			"inputs": [
+				{"name":"dapp_id","type":"uint256"},
+				{"components":[{"name":"is_unlimit","type":"bool"},{"name":"available_balance","type":"int128"}],"name":"data","type":"tuple"},
+				{"name":"authorityAddress","type":"optional(address)"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "appendPubkey",
+			"inputs": [
+				{"name":"pubkey","type":"uint256"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setNewConfig",
+			"id": "0x5",
+			"inputs": [
+				{"name":"value","type":"int128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setNewUnlimit",
+			"inputs": [
+				{"name":"is_unlimit","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getDetails",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"dapp_id","type":"uint256"},
+				{"components":[{"name":"is_unlimit","type":"bool"},{"name":"available_balance","type":"int128"}],"name":"data","type":"tuple"}
+			]
+		},
+		{
+			"name": "_authorityAddress",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"_authorityAddress","type":"optional(address)"}
+			]
+		},
+		{
+			"name": "_keys",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"_keys","type":"uint256[]"}
+			]
+		}
+	],
+	"events": [
+	],
+	"fields": [
+		{"init":true,"name":"_pubkey","type":"uint256"},
+		{"init":false,"name":"_timestamp","type":"uint64"},
+		{"init":false,"name":"_constructorFlag","type":"bool"},
+		{"components":[{"name":"is_unlimit","type":"bool"},{"name":"available_balance","type":"int128"}],"init":false,"name":"_data","type":"tuple"},
+		{"init":false,"name":"_owner","type":"address"},
+		{"init":false,"name":"_dapp_id","type":"uint256"},
+		{"init":false,"name":"_authorityAddress","type":"optional(address)"},
+		{"init":false,"name":"_keys","type":"uint256[]"}
+	]
+}
