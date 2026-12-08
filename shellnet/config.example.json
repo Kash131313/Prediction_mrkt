@@ -4,10 +4,10 @@
   "webOrigin": "http://127.0.0.1:5182",
   "apiOrigin": "http://127.0.0.1:5183",
   "contracts": {
-    "predictionMarket": null,
-    "exchangeVault": null,
-    "walletTemplate": null,
-    "dappConfig": null
+    "predictionMarket": "0:ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+    "exchangeVault": "0:dba0ec98b9d28a5714b47fb3934a3a07ed7cf507f06badf0dd21024f904e879f",
+    "walletTemplate": "0b218b9d98faf7575cc5fa5fa9e1c1bd5e55501211545247792076bb44db9d19",
+    "dappConfig": "0:31835614b3d35b6197d6373a03e7f7625cde0ec7aa1430cdbc2fabd4da3ac15a"
   },
-  "deploymentStatus": "pending-compatibility-check"
+  "deploymentStatus": "v2-live-2026-12-08"
 }

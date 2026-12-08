@@ -1,0 +1,36 @@
+{
+  "network": "shellnet",
+  "walletName": "kash",
+  "address": "0:3cc4094c3020e7ef490ad1eef4068d52c2c7165b748658d54a1a50faf051bfbe",
+  "sdkAddress": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f::3cc4094c3020e7ef490ad1eef4068d52c2c7165b748658d54a1a50faf051bfbe",
+  "beforeNano": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "afterNano": {
+    "1": 10000000000000,
+    "2": 10000000000000,
+    "3": 10000000000
+  },
+  "displayBalances": {
+    "NACKL": "10000",
+    "SHELL": "10000",
+    "USDC": "10000"
+  },
+  "transaction": {
+    "message_hash": "d15f17de866fe74f38c85b1e53961ffd14e094ff5e35b48f194522d950025524",
+    "block_hash": "8f232bc0529a43cf8d25376413f7466e28b973534a5e538296809118573ec11e",
+    "tx_hash": "47da96efd37312be53d7a0a1b8074b5c2bfdc3ab2bb679be863204cd1d843ad5",
+    "return_value": null,
+    "aborted": false,
+    "exit_code": 0,
+    "thread_id": "00000000000000000000000000000000000000000000000000000000000000000000",
+    "producers": [
+      "shellnet-2.testbk.ackinacki.org"
+    ],
+    "current_time": "1796724741250",
+    "account_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "dapp_id": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

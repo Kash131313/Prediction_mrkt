@@ -1,5 +1,10 @@
 # Application map
 
+This map describes shared source with Mainnet defaults. The independent
+[Shellnet build](../shellnet/README.md) substitutes network identifiers in copied
+source, including the browser WASM engine. Screens and commands remain shared;
+contracts, service state and data are separate.
+
 This map is generated from the application source. Screen and command identifiers remain as code identifiers for review.
 
 ## Screens covered by the source map

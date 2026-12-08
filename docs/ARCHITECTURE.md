@@ -1,5 +1,9 @@
 # Architecture
 
+The diagrams below describe the shared application with Mainnet identifiers.
+Shellnet uses separate contracts, WASM, services and storage through the
+[isolated build](../shellnet/README.md); Mainnet source is read without modification.
+
 ```mermaid
 flowchart LR
     User[User] --> Web[Browser application]

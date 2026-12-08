@@ -51,7 +51,15 @@ to a separate deployment. Starting a keeper or registrar can submit transactions
 
 ## Shellnet
 
-An isolated Shellnet instance is not supplied in this source publication.
-It requires separate contract deployments, DApp configuration, wallets, service
-storage and website endpoints. The same Mainnet settings must not be used as a
-testnet configuration.
+Independent deployment https://shellnet.4all.website/ uses release
+`20261208-shellnet-v2` from 8 December 2026. It has separate contracts, DApp
+configuration, wallets, persistent service state and website/API endpoints.
+See the [Shellnet deployment manifest](../shellnet/deployment-manifest.json)
+for addresses, DApp IDs, code-cell hashes and artifact digests, and the
+[build instructions](../shellnet/README.md). The existing root manifest remains
+the Mainnet identity; do not substitute its addresses into a testnet installation.
+
+The testnet uses `4all-shellnet-media`, `4all-shellnet-registrar`,
+`4all-shellnet-watcher` and `4all-shellnet-keeper`. The operator keeps separate
+configuration and storage. Private deployment records, live secrets, databases
+and machine-specific automation are excluded from this public source.

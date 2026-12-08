@@ -1,5 +1,10 @@
 # Contracts and authority
 
+Addresses and upgrade history below describe Mainnet. The independent Shellnet
+uses PM5-S with a bootstrap `createDappConfig` method and the same business rules.
+See [testnet identities](../shellnet/deployment-manifest.json) and
+[verification evidence](../shellnet/IMPLEMENTATION_STATE.md).
+
 The sources and compiled artifacts are under `contracts/`. ABI files describe
 call inputs and outputs. The deployed market is PredictionMarketV5, codeVersion
 13, on Mainnet. Exact identifiers are in [DEPLOYMENT.md](DEPLOYMENT.md).

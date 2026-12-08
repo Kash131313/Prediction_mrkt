@@ -1,0 +1,41 @@
+{
+  "network": "shellnet",
+  "site": "https://shellnet.4all.website",
+  "release": "20261208-shellnet-v2",
+  "checks": {
+    "twoProtocolRegistrations": true,
+    "publicBrowserCreation": true,
+    "publicBrowserRecovery": true,
+    "threeTokenTransfers": true,
+    "sixExchangeDirections": true,
+    "secondarySale": true,
+    "eventCreationAndTwoBets": true,
+    "cancellationAndExactDepositRefund": true,
+    "resultAndDispute": true,
+    "adminDecisionAndExactPayout": true,
+    "restartWithoutDuplicatePayments": true,
+    "assistantActualResponse": true
+  },
+  "lastCompleteParityReport": "parity-v2-20261208.json",
+  "finalParityRetry": "parity-v2-final-20261208.json",
+  "limits": [
+    "Последняя полная сверка настроек совпала. Повторная сверка остановилась из-за HTTP 502 Mainnet-ноды; Mainnet не менялся.",
+    "Доставка системного Web Push на реальное пользовательское устройство не проверена. Конфигурация и серверный канал включены."
+  ],
+  "proofs": [
+    "registration-v2-20261208.json",
+    "browser-v2-20261208.json",
+    "contracts-v2-20261208.json",
+    "settlement-v2-20261208.json",
+    "restart-v2-20261208.json"
+  ],
+  "unitChecks": {
+    "passed": 78,
+    "failed": 0
+  },
+  "readiness": {
+    "webPushConfigured": true,
+    "agentStorageConfigured": true,
+    "runtimePresent": true
+  }
+}

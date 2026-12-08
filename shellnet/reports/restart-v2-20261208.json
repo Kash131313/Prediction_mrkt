@@ -1,0 +1,17 @@
+{
+  "restartPassed": true,
+  "mainnetUnchanged": true,
+  "noDuplicateTokenPayments": true,
+  "balances": {
+    "alice": {
+      "1": "1327686666000",
+      "2": "1086030000000",
+      "3": "996507500"
+    },
+    "bob": {
+      "1": "1003880000000",
+      "2": "1002000000000",
+      "3": "1001500000"
+    }
+  }
+}

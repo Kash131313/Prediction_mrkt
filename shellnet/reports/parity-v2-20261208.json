@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-08T09:22:55.687Z",
+  "readOnly": true,
+  "configurationDifferences": [],
+  "exchangeDifferences": [],
+  "registrars": {
+    "mainnet": {
+      "registrarPubkey": "0x9950d83b493a60c7e9dfe1d0898deb9b8ddcb616eb2dc0a6ec96d23ad453b605",
+      "walletCodeHash": "0x0b218b9d98faf7575cc5fa5fa9e1c1bd5e55501211545247792076bb44db9d19",
+      "dailyLimit": "0",
+      "initialBalance": "1200000000",
+      "quotaDay": "20795",
+      "usedToday": "0",
+      "state_timestamp": 1796721776177
+    },
+    "shellnet": {
+      "registrarPubkey": "0x5973e4c8c8de46dd04e6ce46de4d8e48a38646e5960681cfc71899fd693df322",
+      "walletCodeHash": "0x0b218b9d98faf7575cc5fa5fa9e1c1bd5e55501211545247792076bb44db9d19",
+      "dailyLimit": "0",
+      "initialBalance": "1200000000",
+      "quotaDay": "20795",
+      "usedToday": "0",
+      "state_timestamp": 1796721777860
+    }
+  },
+  "errors": []
+}

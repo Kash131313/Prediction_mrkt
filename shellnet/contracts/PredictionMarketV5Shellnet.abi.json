@@ -1,0 +1,1837 @@
+{
+	"ABI version": 2,
+	"version": "2.4",
+	"header": ["pubkey", "time", "expire"],
+	"functions": [
+		{
+			"name": "constructor",
+			"inputs": [
+				{"name":"_revenueAddress","type":"address"},
+				{"name":"value","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "prefundNote",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"shellAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "configureWalletRegistrar",
+			"inputs": [
+				{"name":"registrarPubkey","type":"uint256"},
+				{"name":"walletCode","type":"cell"},
+				{"name":"dailyLimit","type":"uint32"},
+				{"name":"initialBalance","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getWalletRegistrar",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"registrarPubkey","type":"uint256"},
+				{"name":"walletCodeHash","type":"uint256"},
+				{"name":"dailyLimit","type":"uint32"},
+				{"name":"initialBalance","type":"uint128"},
+				{"name":"quotaDay","type":"uint32"},
+				{"name":"usedToday","type":"uint64"}
+			]
+		},
+		{
+			"name": "activateNamedWallet",
+			"inputs": [
+				{"name":"ownerPubkey","type":"uint256"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "deployNewContract",
+			"inputs": [
+				{"name":"stateInit","type":"cell"},
+				{"name":"initialBalance","type":"uint128"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "deployNamedWallet",
+			"inputs": [
+				{"name":"stateInit","type":"cell"},
+				{"name":"initialBalance","type":"uint128"},
+				{"name":"payload","type":"cell"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "deployNamedWalletWithDefaultBalance",
+			"inputs": [
+				{"name":"stateInit","type":"cell"},
+				{"name":"payload","type":"cell"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "retryNamedWalletActivation",
+			"inputs": [
+				{"name":"ownerPubkey","type":"uint256"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "exchangeToken",
+			"inputs": [
+				{"name":"value","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "createDappConfig",
+			"inputs": [
+				{"name":"shellAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "sendMessage",
+			"inputs": [
+				{"name":"dest","type":"address"},
+				{"name":"value","type":"uint128"},
+				{"name":"cc","type":"map(uint32,varuint32)"},
+				{"name":"bounce","type":"bool"},
+				{"name":"flags","type":"uint8"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "sendBatch",
+			"inputs": [
+				{"name":"recipients","type":"address[]"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amountEach","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "distributeIncomingBatch",
+			"inputs": [
+				{"name":"recipients","type":"address[]"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amountEach","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setRevenueAddress",
+			"inputs": [
+				{"name":"newRevenueAddress","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setMarketBan",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"tempBanDays","type":"uint32"},
+				{"name":"permanentBan","type":"bool"},
+				{"name":"reason","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "clearMarketBan",
+			"inputs": [
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "setConfig",
+			"inputs": [
+				{"name":"key","type":"uint32"},
+				{"name":"value","type":"uint256"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getConfig",
+			"inputs": [
+				{"name":"key","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint256"}
+			]
+		},
+		{
+			"name": "upgradeCode",
+			"inputs": [
+				{"name":"newcode","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "upgradeCodeWithMigration",
+			"inputs": [
+				{"name":"newcode","type":"cell"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getCodeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "getVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "getVersionName",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"string"}
+			]
+		},
+		{
+			"name": "getMarketBanPolicyVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"policyVersion","type":"uint8"}
+			]
+		},
+		{
+			"name": "getConfigs",
+			"inputs": [
+				{"name":"keys","type":"uint32[]"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint256[]"}
+			]
+		},
+		{
+			"name": "estimateForwardFee",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateOwnerMessageValue",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateDeploymentValue",
+			"inputs": [
+				{"name":"stateInit","type":"cell"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateDeploymentCost",
+			"inputs": [
+				{"name":"gasUnits","type":"uint64"},
+				{"name":"stateInit","type":"cell"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"gasCost","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateCreateEventGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateActionCost",
+			"inputs": [
+				{"name":"gasUnits","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateAcceptInvitationGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateRejectInvitationGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateRequestPublicationGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimatePlaceBetGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateResolveEventGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateProposePrivateResultGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateConfirmPrivateResultGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateDisputePrivateResultGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateFinalizeEventGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateOpenDisputeGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateTriggerTimeoutGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateCancelEventGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateClaimPositionGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateListBetForSaleGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateEditListingGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateCancelListingGas",
+			"inputs": [
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateCleanupListingGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateBuyBetGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateSyncEventGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateClaimWinningsGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"claimant","type":"address"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "estimateContinueAutoSettlementGas",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"payload","type":"cell"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getAddressByWalletName",
+			"inputs": [
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+				{"name":"value0","type":"address"}
+			]
+		},
+		{
+			"name": "isWalletNameAvailable",
+			"inputs": [
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+				{"name":"available","type":"bool"},
+				{"name":"owner","type":"address"},
+				{"name":"reason","type":"uint16"}
+			]
+		},
+		{
+			"name": "setMessengerKey",
+			"inputs": [
+				{"name":"pubKey","type":"uint256"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getMessengerKey",
+			"inputs": [
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"pubKey","type":"uint256"},
+				{"name":"updatedAt","type":"uint32"}
+			]
+		},
+		{
+			"name": "createEvent",
+			"inputs": [
+				{"name":"title","type":"string"},
+				{"name":"outcome1","type":"string"},
+				{"name":"outcome2","type":"string"},
+				{"name":"category","type":"string"},
+				{"name":"sources","type":"string"},
+				{"name":"conditions","type":"string"},
+				{"name":"deadline","type":"uint32"},
+				{"name":"wantsFee","type":"bool"},
+				{"name":"isPrivate","type":"bool"},
+				{"name":"opponent","type":"address"},
+				{"name":"creatorOutcome","type":"uint8"},
+				{"name":"betToken","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "createEventWithBettingDeadline",
+			"inputs": [
+				{"name":"title","type":"string"},
+				{"name":"outcome1","type":"string"},
+				{"name":"outcome2","type":"string"},
+				{"name":"category","type":"string"},
+				{"name":"sources","type":"string"},
+				{"name":"conditions","type":"string"},
+				{"name":"bettingDeadline","type":"uint32"},
+				{"name":"deadline","type":"uint32"},
+				{"name":"wantsFee","type":"bool"},
+				{"name":"isPrivate","type":"bool"},
+				{"name":"opponent","type":"address"},
+				{"name":"creatorOutcome","type":"uint8"},
+				{"name":"betToken","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "acceptInvitation",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "rejectInvitation",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "requestPublication",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "placeBet",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"outcomeIndex","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "resolveEvent",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "proposePrivateResult",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "confirmPrivateResult",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "disputePrivateResult",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "finalizeEvent",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "openDispute",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"comment","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "triggerTimeout",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "cancelEvent",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "adminResolve",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"refundAll","type":"bool"},
+				{"name":"returnDeposit","type":"bool"},
+				{"name":"confiscateDeposit","type":"bool"},
+				{"name":"publicationFault","type":"uint8"},
+				{"name":"skipRatingPenalty","type":"bool"},
+				{"name":"ratingPenalty","type":"uint32"},
+				{"name":"payWinners","type":"bool"},
+				{"name":"winner","type":"uint8"},
+				{"name":"tempBanDays","type":"uint32"},
+				{"name":"emitWarning","type":"bool"},
+				{"name":"permanentBan","type":"bool"},
+				{"name":"freezePayouts","type":"bool"},
+				{"name":"comment","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "claimWinnings",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "continueAutoSettlement",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "claimPosition",
+			"inputs": [
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "listBetForSale",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"betId","type":"uint64"},
+				{"name":"price","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "editListing",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"betId","type":"uint64"},
+				{"name":"newPrice","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "cancelListing",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "cleanupListing",
+			"inputs": [
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "buyBet",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "syncEvent",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "getEventMeta",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"creator","type":"address"},
+				{"name":"opponent","type":"address"},
+				{"name":"createdAt","type":"uint32"},
+				{"name":"deadline","type":"uint32"},
+				{"name":"status","type":"uint8"},
+				{"name":"outcomeCount","type":"uint8"},
+				{"name":"winner","type":"uint8"},
+				{"name":"isPrivate","type":"bool"},
+				{"name":"inviteAccepted","type":"bool"},
+				{"name":"isPublished","type":"bool"},
+				{"name":"totalPool","type":"uint128"},
+				{"name":"privatePool","type":"uint128"},
+				{"name":"publicPool","type":"uint128"},
+				{"name":"creatorDeposit","type":"uint128"},
+				{"name":"creatorFeePercent","type":"uint8"}
+			]
+		},
+		{
+			"name": "getEventToken",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint32"}
+			]
+		},
+		{
+			"name": "getEventText",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"title","type":"string"},
+				{"name":"category","type":"string"},
+				{"name":"sources","type":"string"},
+				{"name":"conditions","type":"string"}
+			]
+		},
+		{
+			"name": "getEventAccounting",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"totalPool","type":"uint128"},
+				{"name":"privatePool","type":"uint128"},
+				{"name":"publicPool","type":"uint128"},
+				{"name":"totalPaid","type":"uint128"},
+				{"name":"platformRevenuePaid","type":"uint128"},
+				{"name":"creatorRevenuePaid","type":"uint128"},
+				{"name":"depositsHeld","type":"uint128"},
+				{"name":"depositsReturned","type":"uint128"},
+				{"name":"depositsConfiscated","type":"uint128"}
+			]
+		},
+		{
+			"name": "getOutcomeName",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"outcomeIndex","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"value0","type":"string"}
+			]
+		},
+		{
+			"name": "getOutcomePools",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"outcomeIndex","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"privatePool","type":"uint128"},
+				{"name":"publicPool","type":"uint128"},
+				{"name":"privateBets","type":"uint64"},
+				{"name":"publicBets","type":"uint64"}
+			]
+		},
+		{
+			"name": "getEventTiming",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"resolveBy","type":"uint32"},
+				{"name":"coolingEnd","type":"uint32"},
+				{"name":"disputeExpiresAt","type":"uint32"},
+				{"name":"configSnapshotVersion","type":"uint64"}
+			]
+		},
+		{
+			"name": "getEventTimingV2",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"bettingDeadline","type":"uint32"},
+				{"name":"eventDeadline","type":"uint32"},
+				{"name":"resolveBy","type":"uint32"},
+				{"name":"coolingEnd","type":"uint32"},
+				{"name":"disputeExpiresAt","type":"uint32"},
+				{"name":"configSnapshotVersion","type":"uint64"}
+			]
+		},
+		{
+			"name": "getCreatorTimeoutReward",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"rewardPool","type":"uint128"}
+			]
+		},
+		{
+			"name": "getPrivateBetMeta",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"creatorOutcome","type":"uint8"},
+				{"name":"opponentOutcome","type":"uint8"},
+				{"name":"pendingWinner","type":"uint8"},
+				{"name":"resultProposer","type":"address"},
+				{"name":"creatorPublicationApproved","type":"bool"},
+				{"name":"opponentPublicationApproved","type":"bool"},
+				{"name":"requiredPublicDeposit","type":"uint128"},
+				{"name":"creatorPublicationDeposit","type":"uint128"},
+				{"name":"opponentPublicationDeposit","type":"uint128"}
+			]
+		},
+		{
+			"name": "getAutoSettlementState",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"nextBetIndex","type":"uint64"},
+				{"name":"totalBetCount","type":"uint64"},
+				{"name":"paidPositions","type":"uint64"},
+				{"name":"totalAutoPaid","type":"uint128"},
+				{"name":"completed","type":"bool"},
+				{"name":"updatedAt","type":"uint32"}
+			]
+		},
+		{
+			"name": "getUserClaimableAmount",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint128"}
+			]
+		},
+		{
+			"name": "getPosition",
+			"inputs": [
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"owner","type":"address"},
+				{"name":"outcome","type":"uint8"},
+				{"name":"poolKind","type":"uint8"},
+				{"name":"claimed","type":"bool"},
+				{"name":"listed","type":"bool"},
+				{"name":"amount","type":"uint128"},
+				{"name":"askPrice","type":"uint128"}
+			]
+		},
+		{
+			"name": "getCreatorStats",
+			"inputs": [
+				{"name":"creator","type":"address"}
+			],
+			"outputs": [
+				{"name":"eventsTotal","type":"uint32"},
+				{"name":"eventsResolved","type":"uint32"},
+				{"name":"eventsCancelled","type":"uint32"},
+				{"name":"eventsTimedOut","type":"uint32"},
+				{"name":"eventsDisputed","type":"uint32"},
+				{"name":"warnings","type":"uint32"},
+				{"name":"reputation","type":"uint32"},
+				{"name":"tempBanUntil","type":"uint32"},
+				{"name":"permanentBan","type":"bool"}
+			]
+		},
+		{
+			"name": "getDispute",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"opened","type":"bool"},
+				{"name":"resolved","type":"bool"},
+				{"name":"openedBy","type":"address"},
+				{"name":"openedAt","type":"uint32"},
+				{"name":"expiresAt","type":"uint32"},
+				{"name":"comment","type":"string"}
+			]
+		},
+		{
+			"name": "getInvitationCount",
+			"inputs": [
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getInvitationAt",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getCreatedEventCount",
+			"inputs": [
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getCreatedEventAt",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getEventBetCount",
+			"inputs": [
+				{"name":"eventId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getEventBetIdAt",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getUserEventBetCount",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getUserEventBetIdAt",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"user","type":"address"},
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getUserBetCount",
+			"inputs": [
+				{"name":"user","type":"address"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getUserBetIdAt",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getUserPositionsPage",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"offset","type":"uint64"},
+				{"name":"limit","type":"uint8"}
+			],
+			"outputs": [
+				{"components":[{"name":"betId","type":"uint64"},{"name":"eventId","type":"uint64"},{"name":"owner","type":"address"},{"name":"outcome","type":"uint8"},{"name":"amount","type":"uint128"}],"name":"value0","type":"tuple[]"}
+			]
+		},
+		{
+			"name": "getListing",
+			"inputs": [
+				{"name":"betId","type":"uint64"}
+			],
+			"outputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"seller","type":"address"},
+				{"name":"price","type":"uint128"},
+				{"name":"active","type":"bool"},
+				{"name":"createdAt","type":"uint32"}
+			]
+		},
+		{
+			"name": "getActiveListingCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getActiveListingIdAt",
+			"inputs": [
+				{"name":"index","type":"uint32"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getTotalEvents",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64"}
+			]
+		},
+		{
+			"name": "getEventIdsPage",
+			"inputs": [
+				{"name":"offset","type":"uint64"},
+				{"name":"limit","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64[]"}
+			]
+		},
+		{
+			"name": "getCreatedEventIdsPage",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"offset","type":"uint64"},
+				{"name":"limit","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64[]"}
+			]
+		},
+		{
+			"name": "getInvitationIdsPage",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"offset","type":"uint64"},
+				{"name":"limit","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64[]"}
+			]
+		},
+		{
+			"name": "getActiveListingIdsPage",
+			"inputs": [
+				{"name":"offset","type":"uint64"},
+				{"name":"limit","type":"uint8"}
+			],
+			"outputs": [
+				{"name":"value0","type":"uint64[]"}
+			]
+		},
+		{
+			"name": "revenueAddress",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"revenueAddress","type":"address"}
+			]
+		},
+		{
+			"name": "nextEventId",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"nextEventId","type":"uint64"}
+			]
+		},
+		{
+			"name": "nextBetId",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"nextBetId","type":"uint64"}
+			]
+		},
+		{
+			"name": "configVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"configVersion","type":"uint64"}
+			]
+		},
+		{
+			"name": "activeListingCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"activeListingCount","type":"uint64"}
+			]
+		},
+		{
+			"name": "events",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"id","type":"uint64"},{"name":"creator","type":"address"},{"name":"opponent","type":"address"},{"name":"createdAt","type":"uint32"},{"name":"deadline","type":"uint32"},{"name":"resolveBy","type":"uint32"},{"name":"coolingEnd","type":"uint32"},{"name":"disputeExpiresAt","type":"uint32"},{"name":"status","type":"uint8"},{"name":"outcomeCount","type":"uint8"},{"name":"winner","type":"uint8"},{"name":"pendingWinner","type":"uint8"},{"name":"creatorOutcome","type":"uint8"},{"name":"opponentOutcome","type":"uint8"},{"name":"creatorFeePercent","type":"uint8"},{"name":"refundMode","type":"uint8"},{"name":"isPrivate","type":"bool"},{"name":"inviteAccepted","type":"bool"},{"name":"isPublished","type":"bool"},{"name":"payWinnersEnabled","type":"bool"},{"name":"creatorPublicationApproved","type":"bool"},{"name":"opponentPublicationApproved","type":"bool"},{"name":"creatorPrivateResultApproved","type":"bool"},{"name":"opponentPrivateResultApproved","type":"bool"},{"name":"feesSettled","type":"bool"},{"name":"refundPublicPool","type":"bool"},{"name":"privateResultProposer","type":"address"},{"name":"firstBetId","type":"uint64"},{"name":"lastBetId","type":"uint64"},{"name":"createdConfigVersion","type":"uint64"},{"name":"participantCount","type":"uint64"},{"name":"betCount","type":"uint64"},{"name":"totalPool","type":"uint128"},{"name":"publicPool","type":"uint128"},{"name":"privatePool","type":"uint128"},{"name":"creatorDeposit","type":"uint128"},{"name":"requiredPublicDeposit","type":"uint128"},{"name":"creatorPublicationDeposit","type":"uint128"},{"name":"opponentPublicationDeposit","type":"uint128"},{"name":"totalPaid","type":"uint128"},{"name":"platformRevenuePaid","type":"uint128"},{"name":"creatorRevenuePaid","type":"uint128"},{"name":"depositsReturned","type":"uint128"},{"name":"depositsConfiscated","type":"uint128"},{"name":"title","type":"string"},{"name":"category","type":"string"},{"name":"sources","type":"string"},{"name":"conditions","type":"string"}],"name":"events","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "eventConfigs",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"eventCreationFee","type":"uint128"},{"name":"privateBetCreationFee","type":"uint128"},{"name":"minBet","type":"uint128"},{"name":"maxBet","type":"uint128"},{"name":"depositLow","type":"uint128"},{"name":"depositMid","type":"uint128"},{"name":"depositHigh","type":"uint128"},{"name":"platformPercent","type":"uint8"},{"name":"maxCreatorPercent","type":"uint8"},{"name":"timeoutPeriod","type":"uint32"},{"name":"coolingPeriod","type":"uint32"},{"name":"disputeWindow","type":"uint32"},{"name":"ratingBonusHonest","type":"uint32"},{"name":"ratingPenaltyResolve","type":"uint32"},{"name":"ratingPenaltyRefund","type":"uint32"},{"name":"ratingPenaltyMild","type":"uint32"},{"name":"ratingPenaltyFraud","type":"uint32"},{"name":"ratingPenaltyTimeout","type":"uint32"},{"name":"ratingMinCreate","type":"uint32"},{"name":"maxActiveEvents","type":"uint8"},{"name":"secondaryListingFee","type":"uint128"},{"name":"secondarySalePercent","type":"uint8"}],"name":"eventConfigs","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "outcomeNames",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"outcomeNames","type":"map(uint64,map(uint8,string))"}
+			]
+		},
+		{
+			"name": "privateOutcomePools",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"privateOutcomePools","type":"map(uint64,map(uint8,uint128))"}
+			]
+		},
+		{
+			"name": "publicOutcomePools",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"publicOutcomePools","type":"map(uint64,map(uint8,uint128))"}
+			]
+		},
+		{
+			"name": "publicOutcomeBetCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"publicOutcomeBetCount","type":"map(uint64,map(uint8,uint64))"}
+			]
+		},
+		{
+			"name": "privateOutcomeBetCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"privateOutcomeBetCount","type":"map(uint64,map(uint8,uint64))"}
+			]
+		},
+		{
+			"name": "betPositions",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"betId","type":"uint64"},{"name":"eventId","type":"uint64"},{"name":"owner","type":"address"},{"name":"outcome","type":"uint8"},{"name":"poolKind","type":"uint8"},{"name":"claimed","type":"bool"},{"name":"listed","type":"bool"},{"name":"amount","type":"uint128"},{"name":"askPrice","type":"uint128"},{"name":"createdAt","type":"uint32"}],"name":"betPositions","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "eventBetIds",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"eventBetIds","type":"map(uint64,uint64[])"}
+			]
+		},
+		{
+			"name": "eventUserBetIds",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"eventUserBetIds","type":"map(uint64,map(address,uint64[]))"}
+			]
+		},
+		{
+			"name": "userBetIds",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"userBetIds","type":"map(address,uint64[])"}
+			]
+		},
+		{
+			"name": "createdEventIds",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"createdEventIds","type":"map(address,uint64[])"}
+			]
+		},
+		{
+			"name": "invitationIds",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"invitationIds","type":"map(address,uint64[])"}
+			]
+		},
+		{
+			"name": "ownedPositionCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"ownedPositionCount","type":"map(uint64,map(address,uint64))"}
+			]
+		},
+		{
+			"name": "disputes",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"opened","type":"bool"},{"name":"resolved","type":"bool"},{"name":"openedBy","type":"address"},{"name":"openedAt","type":"uint32"},{"name":"expiresAt","type":"uint32"},{"name":"comment","type":"string"}],"name":"disputes","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "adminDecisionComments",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"adminDecisionComments","type":"map(uint64,string)"}
+			]
+		},
+		{
+			"name": "listings",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"betId","type":"uint64"},{"name":"eventId","type":"uint64"},{"name":"seller","type":"address"},{"name":"price","type":"uint128"},{"name":"active","type":"bool"},{"name":"createdAt","type":"uint32"}],"name":"listings","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "listingExists",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"listingExists","type":"map(uint64,bool)"}
+			]
+		},
+		{
+			"name": "activeListingByIndex",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"activeListingByIndex","type":"map(uint64,uint64)"}
+			]
+		},
+		{
+			"name": "activeListingIndex",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"activeListingIndex","type":"map(uint64,uint64)"}
+			]
+		},
+		{
+			"name": "autoSettlementStates",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"nextBetIndex","type":"uint64"},{"name":"paidPositions","type":"uint64"},{"name":"totalAutoPaid","type":"uint128"},{"name":"completed","type":"bool"},{"name":"updatedAt","type":"uint32"}],"name":"autoSettlementStates","type":"map(uint64,tuple)"}
+			]
+		},
+		{
+			"name": "creatorStats",
+			"inputs": [
+			],
+			"outputs": [
+				{"components":[{"name":"eventsTotal","type":"uint32"},{"name":"eventsResolved","type":"uint32"},{"name":"eventsCancelled","type":"uint32"},{"name":"eventsTimedOut","type":"uint32"},{"name":"eventsDisputed","type":"uint32"},{"name":"warnings","type":"uint32"},{"name":"reputation","type":"uint32"},{"name":"tempBanUntil","type":"uint32"},{"name":"permanentBan","type":"bool"}],"name":"creatorStats","type":"map(address,tuple)"}
+			]
+		},
+		{
+			"name": "activeEventCount",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"activeEventCount","type":"map(address,uint8)"}
+			]
+		},
+		{
+			"name": "hasParticipated",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"hasParticipated","type":"map(uint64,map(address,bool))"}
+			]
+		},
+		{
+			"name": "lastUserActionAt",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"lastUserActionAt","type":"map(address,uint32)"}
+			]
+		},
+		{
+			"name": "marketBanReasons",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"marketBanReasons","type":"map(address,string)"}
+			]
+		},
+		{
+			"name": "walletNamesByAddress",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"walletNamesByAddress","type":"map(address,string)"}
+			]
+		},
+		{
+			"name": "walletNameOwner",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"walletNameOwner","type":"map(uint256,address)"}
+			]
+		},
+		{
+			"name": "messengerPubKeys",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"messengerPubKeys","type":"map(address,uint256)"}
+			]
+		},
+		{
+			"name": "messengerKeyUpdatedAt",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"messengerKeyUpdatedAt","type":"map(address,uint32)"}
+			]
+		},
+		{
+			"name": "config",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"config","type":"map(uint32,uint256)"}
+			]
+		},
+		{
+			"name": "codeVersion",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"codeVersion","type":"uint32"}
+			]
+		},
+		{
+			"name": "eventToken",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"eventToken","type":"map(uint64,uint32)"}
+			]
+		},
+		{
+			"name": "extSlots",
+			"inputs": [
+			],
+			"outputs": [
+				{"name":"extSlots","type":"map(uint32,cell)"}
+			]
+		}
+	],
+	"events": [
+		{
+			"name": "MarketPaymentsV1",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"tokenId","type":"uint32"},
+				{"components":[{"name":"kind","type":"uint8"},{"name":"refundMode","type":"uint8"},{"name":"betId","type":"uint64"},{"name":"recipient","type":"address"},{"name":"amount","type":"uint128"}],"name":"payments","type":"tuple[]"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "EventCreated",
+			"inputs": [
+				{"name":"id","type":"uint64"},
+				{"name":"creator","type":"address"},
+				{"name":"isPrivate","type":"bool"},
+				{"name":"deadline","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "InvitationAccepted",
+			"inputs": [
+				{"name":"id","type":"uint64"},
+				{"name":"opponent","type":"address"},
+				{"name":"stake","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "InvitationRejected",
+			"inputs": [
+				{"name":"id","type":"uint64"},
+				{"name":"opponent","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "PrivateBetPublished",
+			"inputs": [
+				{"name":"id","type":"uint64"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "BetPlaced",
+			"inputs": [
+				{"name":"betId","type":"uint64"},
+				{"name":"eventId","type":"uint64"},
+				{"name":"owner","type":"address"},
+				{"name":"outcome","type":"uint8"},
+				{"name":"amount","type":"uint128"},
+				{"name":"poolKind","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ListingCreated",
+			"inputs": [
+				{"name":"betId","type":"uint64"},
+				{"name":"eventId","type":"uint64"},
+				{"name":"seller","type":"address"},
+				{"name":"price","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ListingCancelled",
+			"inputs": [
+				{"name":"betId","type":"uint64"},
+				{"name":"eventId","type":"uint64"},
+				{"name":"seller","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ListingBought",
+			"inputs": [
+				{"name":"betId","type":"uint64"},
+				{"name":"eventId","type":"uint64"},
+				{"name":"seller","type":"address"},
+				{"name":"buyer","type":"address"},
+				{"name":"price","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ResultProposed",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"actor","type":"address"},
+				{"name":"winner","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ResultAnnounced",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"},
+				{"name":"coolingEnd","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "EventResolved",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"},
+				{"name":"payWinners","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "EventCancelled",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"refundMode","type":"uint8"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "DisputeOpened",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"openedBy","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "AdminResolved",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"winner","type":"uint8"},
+				{"name":"refundAll","type":"bool"},
+				{"name":"payWinners","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "AdminDecisionRecorded",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"comment","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "PublicationDepositsResolved",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"fault","type":"uint8"},
+				{"name":"returnedAmount","type":"uint128"},
+				{"name":"confiscatedAmount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "WinningsClaimed",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"claimant","type":"address"},
+				{"name":"amount","type":"uint128"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "WalletNameRegistered",
+			"inputs": [
+				{"name":"wallet","type":"address"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "WalletActivationRolledBack",
+			"inputs": [
+				{"name":"wallet","type":"address"},
+				{"name":"walletName","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "MessengerKeyUpdated",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"pubKey","type":"uint256"},
+				{"name":"updatedAt","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ConfigChanged",
+			"inputs": [
+				{"name":"key","type":"uint32"},
+				{"name":"oldValue","type":"uint256"},
+				{"name":"newValue","type":"uint256"},
+				{"name":"changedBy","type":"uint256"},
+				{"name":"ts","type":"uint32"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "RevenueAddressChanged",
+			"inputs": [
+				{"name":"oldValue","type":"address"},
+				{"name":"newValue","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "MarketBanChanged",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"tempBanUntil","type":"uint32"},
+				{"name":"permanentBan","type":"bool"},
+				{"name":"reason","type":"string"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "ContractDeployed",
+			"inputs": [
+				{"name":"addr","type":"address"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "OperationRejected",
+			"inputs": [
+				{"name":"user","type":"address"},
+				{"name":"reason","type":"uint16"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "AutoSettlementProgress",
+			"inputs": [
+				{"name":"eventId","type":"uint64"},
+				{"name":"nextBetIndex","type":"uint64"},
+				{"name":"totalBetCount","type":"uint64"},
+				{"name":"paidPositions","type":"uint64"},
+				{"name":"totalAutoPaid","type":"uint128"},
+				{"name":"completed","type":"bool"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "BatchTransferExecuted",
+			"inputs": [
+				{"name":"actor","type":"address"},
+				{"name":"tokenId","type":"uint32"},
+				{"name":"amountEach","type":"uint128"},
+				{"name":"recipientCount","type":"uint16"}
+			],
+			"outputs": [
+			]
+		},
+		{
+			"name": "CodeUpgraded",
+			"inputs": [
+				{"name":"newVersion","type":"uint32"}
+			],
+			"outputs": [
+			]
+		}
+	],
+	"fields": [
+		{"init":true,"name":"_pubkey","type":"uint256"},
+		{"init":false,"name":"_timestamp","type":"uint64"},
+		{"init":false,"name":"_constructorFlag","type":"bool"},
+		{"init":false,"name":"revenueAddress","type":"address"},
+		{"init":false,"name":"nextEventId","type":"uint64"},
+		{"init":false,"name":"nextBetId","type":"uint64"},
+		{"init":false,"name":"configVersion","type":"uint64"},
+		{"init":false,"name":"activeListingCount","type":"uint64"},
+		{"components":[{"name":"id","type":"uint64"},{"name":"creator","type":"address"},{"name":"opponent","type":"address"},{"name":"createdAt","type":"uint32"},{"name":"deadline","type":"uint32"},{"name":"resolveBy","type":"uint32"},{"name":"coolingEnd","type":"uint32"},{"name":"disputeExpiresAt","type":"uint32"},{"name":"status","type":"uint8"},{"name":"outcomeCount","type":"uint8"},{"name":"winner","type":"uint8"},{"name":"pendingWinner","type":"uint8"},{"name":"creatorOutcome","type":"uint8"},{"name":"opponentOutcome","type":"uint8"},{"name":"creatorFeePercent","type":"uint8"},{"name":"refundMode","type":"uint8"},{"name":"isPrivate","type":"bool"},{"name":"inviteAccepted","type":"bool"},{"name":"isPublished","type":"bool"},{"name":"payWinnersEnabled","type":"bool"},{"name":"creatorPublicationApproved","type":"bool"},{"name":"opponentPublicationApproved","type":"bool"},{"name":"creatorPrivateResultApproved","type":"bool"},{"name":"opponentPrivateResultApproved","type":"bool"},{"name":"feesSettled","type":"bool"},{"name":"refundPublicPool","type":"bool"},{"name":"privateResultProposer","type":"address"},{"name":"firstBetId","type":"uint64"},{"name":"lastBetId","type":"uint64"},{"name":"createdConfigVersion","type":"uint64"},{"name":"participantCount","type":"uint64"},{"name":"betCount","type":"uint64"},{"name":"totalPool","type":"uint128"},{"name":"publicPool","type":"uint128"},{"name":"privatePool","type":"uint128"},{"name":"creatorDeposit","type":"uint128"},{"name":"requiredPublicDeposit","type":"uint128"},{"name":"creatorPublicationDeposit","type":"uint128"},{"name":"opponentPublicationDeposit","type":"uint128"},{"name":"totalPaid","type":"uint128"},{"name":"platformRevenuePaid","type":"uint128"},{"name":"creatorRevenuePaid","type":"uint128"},{"name":"depositsReturned","type":"uint128"},{"name":"depositsConfiscated","type":"uint128"},{"name":"title","type":"string"},{"name":"category","type":"string"},{"name":"sources","type":"string"},{"name":"conditions","type":"string"}],"init":false,"name":"events","type":"map(uint64,tuple)"},
+		{"components":[{"name":"eventCreationFee","type":"uint128"},{"name":"privateBetCreationFee","type":"uint128"},{"name":"minBet","type":"uint128"},{"name":"maxBet","type":"uint128"},{"name":"depositLow","type":"uint128"},{"name":"depositMid","type":"uint128"},{"name":"depositHigh","type":"uint128"},{"name":"platformPercent","type":"uint8"},{"name":"maxCreatorPercent","type":"uint8"},{"name":"timeoutPeriod","type":"uint32"},{"name":"coolingPeriod","type":"uint32"},{"name":"disputeWindow","type":"uint32"},{"name":"ratingBonusHonest","type":"uint32"},{"name":"ratingPenaltyResolve","type":"uint32"},{"name":"ratingPenaltyRefund","type":"uint32"},{"name":"ratingPenaltyMild","type":"uint32"},{"name":"ratingPenaltyFraud","type":"uint32"},{"name":"ratingPenaltyTimeout","type":"uint32"},{"name":"ratingMinCreate","type":"uint32"},{"name":"maxActiveEvents","type":"uint8"},{"name":"secondaryListingFee","type":"uint128"},{"name":"secondarySalePercent","type":"uint8"}],"init":false,"name":"eventConfigs","type":"map(uint64,tuple)"},
+		{"init":false,"name":"outcomeNames","type":"map(uint64,map(uint8,string))"},
+		{"init":false,"name":"privateOutcomePools","type":"map(uint64,map(uint8,uint128))"},
+		{"init":false,"name":"publicOutcomePools","type":"map(uint64,map(uint8,uint128))"},
+		{"init":false,"name":"publicOutcomeBetCount","type":"map(uint64,map(uint8,uint64))"},
+		{"init":false,"name":"privateOutcomeBetCount","type":"map(uint64,map(uint8,uint64))"},
+		{"components":[{"name":"betId","type":"uint64"},{"name":"eventId","type":"uint64"},{"name":"owner","type":"address"},{"name":"outcome","type":"uint8"},{"name":"poolKind","type":"uint8"},{"name":"claimed","type":"bool"},{"name":"listed","type":"bool"},{"name":"amount","type":"uint128"},{"name":"askPrice","type":"uint128"},{"name":"createdAt","type":"uint32"}],"init":false,"name":"betPositions","type":"map(uint64,tuple)"},
+		{"init":false,"name":"eventBetIds","type":"map(uint64,uint64[])"},
+		{"init":false,"name":"eventUserBetIds","type":"map(uint64,map(address,uint64[]))"},
+		{"init":false,"name":"userBetIds","type":"map(address,uint64[])"},
+		{"init":false,"name":"createdEventIds","type":"map(address,uint64[])"},
+		{"init":false,"name":"invitationIds","type":"map(address,uint64[])"},
+		{"init":false,"name":"ownedPositionCount","type":"map(uint64,map(address,uint64))"},
+		{"components":[{"name":"opened","type":"bool"},{"name":"resolved","type":"bool"},{"name":"openedBy","type":"address"},{"name":"openedAt","type":"uint32"},{"name":"expiresAt","type":"uint32"},{"name":"comment","type":"string"}],"init":false,"name":"disputes","type":"map(uint64,tuple)"},
+		{"init":false,"name":"adminDecisionComments","type":"map(uint64,string)"},
+		{"components":[{"name":"betId","type":"uint64"},{"name":"eventId","type":"uint64"},{"name":"seller","type":"address"},{"name":"price","type":"uint128"},{"name":"active","type":"bool"},{"name":"createdAt","type":"uint32"}],"init":false,"name":"listings","type":"map(uint64,tuple)"},
+		{"init":false,"name":"listingExists","type":"map(uint64,bool)"},
+		{"init":false,"name":"activeListingByIndex","type":"map(uint64,uint64)"},
+		{"init":false,"name":"activeListingIndex","type":"map(uint64,uint64)"},
+		{"components":[{"name":"nextBetIndex","type":"uint64"},{"name":"paidPositions","type":"uint64"},{"name":"totalAutoPaid","type":"uint128"},{"name":"completed","type":"bool"},{"name":"updatedAt","type":"uint32"}],"init":false,"name":"autoSettlementStates","type":"map(uint64,tuple)"},
+		{"components":[{"name":"eventsTotal","type":"uint32"},{"name":"eventsResolved","type":"uint32"},{"name":"eventsCancelled","type":"uint32"},{"name":"eventsTimedOut","type":"uint32"},{"name":"eventsDisputed","type":"uint32"},{"name":"warnings","type":"uint32"},{"name":"reputation","type":"uint32"},{"name":"tempBanUntil","type":"uint32"},{"name":"permanentBan","type":"bool"}],"init":false,"name":"creatorStats","type":"map(address,tuple)"},
+		{"init":false,"name":"activeEventCount","type":"map(address,uint8)"},
+		{"init":false,"name":"hasParticipated","type":"map(uint64,map(address,bool))"},
+		{"init":false,"name":"lastUserActionAt","type":"map(address,uint32)"},
+		{"init":false,"name":"marketBanReasons","type":"map(address,string)"},
+		{"init":false,"name":"walletNamesByAddress","type":"map(address,string)"},
+		{"init":false,"name":"walletNameOwner","type":"map(uint256,address)"},
+		{"init":false,"name":"messengerPubKeys","type":"map(address,uint256)"},
+		{"init":false,"name":"messengerKeyUpdatedAt","type":"map(address,uint32)"},
+		{"init":false,"name":"config","type":"map(uint32,uint256)"},
+		{"init":false,"name":"codeVersion","type":"uint32"},
+		{"init":false,"name":"eventToken","type":"map(uint64,uint32)"},
+		{"init":false,"name":"extSlots","type":"map(uint32,cell)"}
+	]
+}

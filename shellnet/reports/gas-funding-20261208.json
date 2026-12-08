@@ -1,0 +1,60 @@
+{
+  "network": "shellnet",
+  "targetNativeNano": "10000000000000",
+  "contracts": {
+    "market": {
+      "address": "0:ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "sdkAddress": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f::ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "beforeNano": "973495020000",
+      "afterNano": "10000009000000",
+      "vmshell": "10000.009",
+      "codeHash": "cb8e18cf95c749c0745099074d6b36a18c654645fff6d34ffef320b3a7dc2249"
+    },
+    "multisig": {
+      "address": "0:2e79ba2232b0fda0b39b2b2e18e60214656cbba3a6ac67b3eff9d02de67a77b9",
+      "sdkAddress": "2e79ba2232b0fda0b39b2b2e18e60214656cbba3a6ac67b3eff9d02de67a77b9::2e79ba2232b0fda0b39b2b2e18e60214656cbba3a6ac67b3eff9d02de67a77b9",
+      "beforeNano": "10000009000000",
+      "afterNano": "10000009000000",
+      "vmshell": "10000.009",
+      "codeHash": "3a7a53248ff39fde936a4274eab143b5fac94feac0d8e2e2748aac5e74538d5f"
+    },
+    "dappConfig": {
+      "address": "0:31835614b3d35b6197d6373a03e7f7625cde0ec7aa1430cdbc2fabd4da3ac15a",
+      "sdkAddress": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f::31835614b3d35b6197d6373a03e7f7625cde0ec7aa1430cdbc2fabd4da3ac15a",
+      "beforeNano": "9037307234708",
+      "afterNano": "10000208000000",
+      "vmshell": "10000.208",
+      "codeHash": "b01fe34f99b5847e4402f6179436fd663690a856405fb9649a2cb46f8b63b86d"
+    },
+    "exchange": {
+      "address": "0:dba0ec98b9d28a5714b47fb3934a3a07ed7cf507f06badf0dd21024f904e879f",
+      "sdkAddress": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f::dba0ec98b9d28a5714b47fb3934a3a07ed7cf507f06badf0dd21024f904e879f",
+      "beforeNano": "20490157000",
+      "afterNano": "10000009000000",
+      "vmshell": "10000.009",
+      "codeHash": "b2219f122aa62bd58729747829d1fa7e1676301bdc7ea7cd889e69fb98b3eaff"
+    }
+  },
+  "transactions": [
+    {
+      "purpose": "sharedCredit",
+      "txHash": "b73ba89a6a56bb823940bf372959056a0801f96eb95a4dd03b7742b5e9ad43b7"
+    },
+    {
+      "contract": "market",
+      "txHash": "42c7e2631c93b63d0cbaf691cb548cf99503c46cee7027b007d7f85dbfed1352"
+    },
+    {
+      "contract": "dappConfig",
+      "txHash": "37d07b3a4f5dc7f166cee9e49e9f9d2ad70ab9d06c95bc623423b1b6f2f75fdc"
+    },
+    {
+      "contract": "exchange",
+      "txHash": "40396591027ac9f2daede01e9c5248586496c5f75d839735344fbf57643470a0"
+    }
+  ],
+  "sharedCredit": {
+    "beforeNano": "996003765292",
+    "afterNano": "10001000007505"
+  }
+}

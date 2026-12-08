@@ -1,6 +1,7 @@
 # Security and review
 
-This is an experimental Mainnet application handling real funds. It has not
+The Mainnet application handles real funds; the separate Shellnet deployment
+uses test tokens and independent wallets, contracts and state. The project has not
 received an independent security audit. For a suspected vulnerability, contact
 the repository owner privately through an existing direct channel. Never publish
 recovery phrases, private keys, live gateway tokens or personal user data in an
@@ -22,6 +23,13 @@ Historical fixture files contain public blockchain snapshots, addresses and
 public keys. They do not contain wallet signing keys. Some fixtures intentionally
 use public deterministic test signing material in code. Anyone can reproduce
 that material. Never fund or reuse a fixture identity.
+
+Shellnet material follows the same publication boundary. Its private operator
+registry `Datafiles_shellnet.md`, `.secrets/`, `.deployment/`, wallet recovery
+phrases, live credentials and service databases are excluded. Published reports
+contain test account addresses and transaction identifiers. Funding snapshots
+are dated observations. Local file paths in the failed parity retry are redacted.
+Machine-specific live test/deployment scripts remain outside this publication.
 
 ## Important trust boundaries
 

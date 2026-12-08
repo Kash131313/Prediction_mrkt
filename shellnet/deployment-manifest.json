@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "verifiedOn": "2026-12-08",
+  "network": "Acki Nacki Shellnet",
+  "website": "https://shellnet.4all.website",
+  "release": "20261208-shellnet-v2",
+  "baseWebsiteVersion": "1.0.41",
+  "graphql": "https://shellnet.ackinacki.org/graphql",
+  "walletInitialBalanceNanoVmshell": "1200000000",
+  "walletTemplateCodeHash": "0b218b9d98faf7575cc5fa5fa9e1c1bd5e55501211545247792076bb44db9d19",
+  "accounts": {
+    "market": {
+      "address": "0:ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "dappId": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "codeCellHash": "cb8e18cf95c749c0745099074d6b36a18c654645fff6d34ffef320b3a7dc2249"
+    },
+    "multisig": {
+      "address": "0:2e79ba2232b0fda0b39b2b2e18e60214656cbba3a6ac67b3eff9d02de67a77b9",
+      "dappId": "2e79ba2232b0fda0b39b2b2e18e60214656cbba3a6ac67b3eff9d02de67a77b9",
+      "codeCellHash": "3a7a53248ff39fde936a4274eab143b5fac94feac0d8e2e2748aac5e74538d5f"
+    },
+    "exchange": {
+      "address": "0:dba0ec98b9d28a5714b47fb3934a3a07ed7cf507f06badf0dd21024f904e879f",
+      "dappId": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "codeCellHash": "b2219f122aa62bd58729747829d1fa7e1676301bdc7ea7cd889e69fb98b3eaff"
+    },
+    "dappConfig": {
+      "address": "0:31835614b3d35b6197d6373a03e7f7625cde0ec7aa1430cdbc2fabd4da3ac15a",
+      "dappId": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+      "codeCellHash": "b01fe34f99b5847e4402f6179436fd663690a856405fb9649a2cb46f8b63b86d"
+    }
+  },
+  "files": {
+    "shellnet/contracts/PredictionMarketV5Shellnet.sol": "4adde84baae90fc2a779c2cd12b69bb46984967381c98ba64a7d5a1c62f6e27d",
+    "shellnet/contracts/PredictionMarketV5Shellnet.abi.json": "e396fbf07cad766e554b3cae492f20c2a68f7539a049af895e46da3aa1f79d3f",
+    "shellnet/contracts/PrivateNoteV3-resource.tvc": "62340fb263409f11c18e6376bb03cdf1c251bc10088fdec23417a34414fa32ea",
+    "shellnet/contracts/ExchangeVault5.tvc": "7b09d2ef57692b5ab0e6d567db31b4b48da2df482a2f4a7ae2b0ed41ca545c62",
+    "shellnet/contracts/Multisig.tvc": "05f0a3bc8f4657aff0cb38edc8ab63a1de05c8571ee959f29e15294758bfa43b",
+    "tools/sold": "d52aefeb44068ecf26c8fed5c34bbeb85f96aa37b38e5f7ac147117fb16676ae",
+    "shellnet/contracts/PredictionMarketV5Shellnet.tvc": "f143e60f612f595455214921edb5f2d3dd903f7b9c45861263efb767920d9efb"
+  },
+  "evidence": {
+    "acceptance": "reports/acceptance-v2-20261208.json",
+    "settingsParity": "reports/parity-v2-20261208.json",
+    "gasFunding": "reports/gas-funding-20261208.json"
+  },
+  "notes": [
+    "File SHA-256 and executable code-cell hashes are different identifiers.",
+    "Balances in reports are dated snapshots; they decrease during use.",
+    "System Web Push delivery on a physical device has not been verified."
+  ]
+}

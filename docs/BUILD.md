@@ -91,4 +91,7 @@ API routes and contract calls. Its test also checks manual screen coverage.
 `cd web && npm run dev` starts Vite on loopback. Configuration in
 `web/src/config.js`, contract metadata, CSP and the registrar proxy still point
 to Mainnet. Creating/activating a wallet or confirming an operation can affect
-Mainnet. There is currently no isolated Shellnet website in this snapshot.
+Mainnet. For the independent testnet website and build commands use
+[shellnet/README.md](../shellnet/README.md). `node --test shellnet/tests/*.test.mjs`
+checks address rewriting and source isolation offline; the Shellnet builders
+compile a separate WASM engine without changing Mainnet source.

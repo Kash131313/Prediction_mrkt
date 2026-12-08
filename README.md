@@ -3,19 +3,22 @@
 A community prediction market on Acki Nacki, with a browser wallet, public events,
 private bets, a secondary position market, token exchange and notifications.
 
-**The deployed website uses Mainnet and real funds.** The current interface does
-not yet make this clear enough. Opening a local development build also retains
-Mainnet configuration. Use source review and offline tests before interacting.
-
-Website: https://app.4all.website/
+**The Mainnet website uses real funds:** https://app.4all.website/.
+**The independent Shellnet website uses test tokens:** https://shellnet.4all.website/.
+The current interface does not yet make the Mainnet distinction clear enough.
+A default build from `web/` retains Mainnet configuration. Use the separate
+[Shellnet build](shellnet/README.md) for testnet; review code and offline tests
+before interacting.
 
 ## Review snapshot
 
 This repository starts with a clean public history of the current web project.
 The deployed website is version **1.0.41**. PM5 was upgraded to **codeVersion 13**
 on 30 November 2026. The public documentation and application map were prepared
-for source review on 5 December 2026. Documentation preparation does not deploy
-changes to the website, server or contracts.
+for source review on 5 December 2026. Updated on 8 December with the independent
+Shellnet v2 deployment, build tooling and verification reports. Mainnet was not
+changed by the Shellnet work. Publishing source is separate from deploying sites,
+servers or contracts.
 
 The contract sources, ABI files and compiled contract artifacts are included.
 UI translations and existing source comments retain their original languages.
@@ -45,6 +48,7 @@ The public contributor documentation is in English.
 | `scripts/` | Offline contract checks and fixture preparation |
 | `tools/sold` | Exact macOS Apple Silicon compiler used for PM5, see build notes |
 | `docs/` | English review documentation |
+| `shellnet/` | Independent testnet build, contract artifacts, example settings and verification |
 
 `web/src/generated/` is maintained application source despite its directory name.
 There is no checked-in production configuration, wallet secret, server database

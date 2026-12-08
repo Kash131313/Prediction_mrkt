@@ -1,0 +1,11 @@
+# Закрытый Shellnet-реестр: адреса, ключи и seed-фразы не публикуются.
+Datafiles_shellnet.md
+.site-build/
+.DS_Store
+
+.server-runtime/
+.chain-runtime/
+.registrar-runtime/
+
+.secrets/
+.deployment/

@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-08T09:48:36.199Z",
+  "wallets": [
+    {
+      "name": "alice_v2",
+      "publicKey": "b2296f2f7f54256aa79be9a520f060451daaa764ec14978eb5b4b31ad9cf603b",
+      "requestId": "b09baed7571c0df97ff16b6531e4b57013c0673b3eeca7ce27e3c4cda0151815",
+      "status": "active",
+      "address": "0:69b4c69fc32555e08852b6141b9841621a0e65c21c60fd3ced3d3025acd478d9",
+      "error": null
+    },
+    {
+      "name": "bob_v2",
+      "publicKey": "5d4fcf0cd3e1165bfcdbe77fbfdf4ebfce784c1b9d4bc0202c28758182218d7a",
+      "requestId": "4d48a699bc465dfcd4c17a85401cb15a78831052ceafb2d62a52c38b940dcf80",
+      "status": "active",
+      "address": "0:4614b140ef73487402115ad3524b165d9cde4a58aa604c778cfa3cb31ef1fff9",
+      "error": null
+    }
+  ]
+}
