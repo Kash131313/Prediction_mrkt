@@ -27,9 +27,10 @@ from releasing the website or updating a chain contract.
   See [Shellnet verification](../shellnet/IMPLEMENTATION_STATE.md). Physical-device
   push delivery is not verified; the final parity retry hit a Mainnet HTTP 502
   after an earlier complete match.
-- Public CI excludes nine test files requiring the private historical Mainnet
-  snapshot and prints their names. The complete owner-side browser suite passed
-  all 584 tests locally on 8 December under Node.js 22. See [BUILD.md](BUILD.md).
+- The complete browser test suite is now public: nine files formerly requiring
+  the closed historical Mainnet snapshot use a fully fictional offline PM5
+  fixture. No browser test files are excluded by the public runner. See
+  [BUILD.md](BUILD.md) and [fixture provenance](../examples/synthetic-market/README.md).
 - Historical native Rust tests reference missing legacy fixture files. Full
   Cargo test suites are therefore not currently reproducible from this tree.
 - Wallet history loads many pages and needs performance work. Legacy browser

@@ -9,6 +9,10 @@ code hash where applicable, reproduction steps, expected behavior, actual
 behavior and sanitized logs. Use public transaction hashes when available.
 Do not send signing keys or wallet recovery phrases.
 
+Read [SERVER.md](docs/SERVER.md) for service/data boundaries and use the
+[fictional fixture](examples/synthetic-market/README.md) for reproducible offline
+review. Configuration templates are examples, not production access credentials.
+
 Run relevant existing checks and explain their scope. Keep changes focused.
 If screens, commands or API handlers change, update the manual map and regenerate
 its automatic section with `node web/scripts/app-map.mjs`.

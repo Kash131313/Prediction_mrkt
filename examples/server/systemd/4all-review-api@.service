@@ -1,0 +1,28 @@
+# Standalone template, not a production unit export.
+[Unit]
+Description=4ALL review api instance %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=review-api-%i
+Group=review-api-%i
+WorkingDirectory=/opt/4all-example/%i/current/server
+SupplementaryGroups=review-watcher-%i
+EnvironmentFile=/etc/4all-example/%i/api.env
+ExecStart=/opt/node22/bin/node /opt/4all-example/%i/current/server/server.js
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/4all-example/%i/api
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

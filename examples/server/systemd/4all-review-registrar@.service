@@ -1,0 +1,26 @@
+# Standalone template, not a production unit export.
+[Unit]
+Description=4ALL review registrar instance %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=review-registrar-%i
+Group=review-registrar-%i
+WorkingDirectory=/opt/4all-example/%i/current/server/wallet-registrar
+Environment=WALLET_REGISTRAR_CONFIG=/etc/4all-example/%i/registrar.json
+ExecStart=/opt/node22/bin/node /opt/4all-example/%i/current/server/wallet-registrar/main.cjs
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/4all-example/%i/registrar
+TimeoutStopSec=60
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

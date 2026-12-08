@@ -28,7 +28,7 @@ jobs:
         working-directory: media-server
       - run: npm run build:chain
         working-directory: web
-      - name: Public source tests (historical private fixture excluded)
+      - name: Public source tests (synthetic contract fixture)
         run: node scripts/test-public.mjs
         working-directory: web
   registrar:

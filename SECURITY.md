@@ -19,9 +19,10 @@ against locally held private material. Scanner matches in synthetic test data
 are documented narrowly in `.gitleaks.toml`. Automated scanning cannot establish
 a security audit of the application's authorization or financial logic.
 
-The full historical Mainnet snapshot used by internal tests includes wallet
-identities and history and is excluded. Public CI explicitly identifies tests
-requiring it; full owner-side testing requires authorized local access.
+The original historical Mainnet snapshot includes wallet identities and history
+and remains private. Public tests now use a fictional account constructed offline
+from ABI fields and example values; its generator does not read private files or
+access the network. See [fixture provenance](examples/synthetic-market/README.md).
 
 The included historical fixture files contain public blockchain snapshots, addresses and
 public keys. They do not contain wallet signing keys. Some fixtures intentionally

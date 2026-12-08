@@ -1,0 +1,27 @@
+# Standalone template, not a production unit export.
+[Unit]
+Description=4ALL review watcher instance %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=review-watcher-%i
+Group=review-watcher-%i
+WorkingDirectory=/opt/4all-example/%i/current/runtime/web
+EnvironmentFile=/etc/4all-example/%i/watcher.env
+ExecStart=/opt/4all-example/%i/current/bin/acki-chain-push-watcher
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/4all-example/%i/watcher
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

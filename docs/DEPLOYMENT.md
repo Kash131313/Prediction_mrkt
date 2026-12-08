@@ -63,3 +63,165 @@ The testnet uses `4all-shellnet-media`, `4all-shellnet-registrar`,
 `4all-shellnet-watcher` and `4all-shellnet-keeper`. The operator keeps separate
 configuration and storage. Private deployment records, live secrets, databases
 and machine-specific automation are excluded from this public source.
+
+## Standalone Shellnet installation
+
+A source build is not a production installation. The following sequence applies
+to a new, independently provisioned instance. It does not authorize access to
+or changes on the published Mainnet/Shellnet installations. See the
+[example configuration bundle](../examples/server/README.md).
+
+### 1. Select and record one deployment scope
+
+Choose a network, HTTPS web/API origins, contract addresses, DApp IDs and expected
+code-cell hashes. The current manifests describe the published deployments,
+not automatically the deployment you will own. For a new contract set, provision
+separate recoverable owner/multisig/registrar identities privately, compute
+addresses, fund and deploy, create/configure the DappConfig, and set the registrar
+role and wallet template. Validate constructors, owners and links using getters
+and recipient evidence. Do not infer successful deployment from Active alone.
+
+Contract deployment/signing automation and live credentials are not published.
+Use the source/ABIs and your own operator tooling; the repository does not offer
+a one-command independent contract deployment. Original operator keys are neither
+needed for understanding the design nor available for operating another instance.
+
+For current Shellnet, configuration parity and wallet reserve were checked on
+8 December: the wallet reserve is 1.2 VMSHELL. Constructor defaults in Solidity
+are not guaranteed to equal live settings. Token liquidity, per-account gas and
+shared DappConfig credit must be checked separately.
+
+### 2. Build all components for that scope
+
+Follow [BUILD.md](BUILD.md) and [Shellnet build instructions](../shellnet/README.md).
+The browser, API runtime, native watcher/helpers, registrar metadata and keeper
+must agree on the same identities. A new environment file does not rewrite
+constants compiled into Rust/WASM or source-level Mainnet bindings. For your own
+hostnames, review the explicit origin allowlist, CSP and API origin checks.
+
+From the isolated `.chain-runtime` copy, build these native binaries for the
+server's OS/architecture:
+
+```sh
+cargo build --release --locked --manifest-path shellnet/.chain-runtime/Cargo.toml --bin acki-chain-push-watcher --bin wallet_registrar --bin financial_archive --bin push_identity
+```
+
+Assemble a release using the example layout:
+
+| Release destination | Source |
+| --- | --- |
+| `site/` | `shellnet/.site-build/dist/` |
+| `runtime/web/` | Isolated `src/`, `server/`, required `public/sdk`/engine assets, `package.json` and `package-lock.json` |
+| `server/` | Isolated `.server-runtime` code, registrar code, `app-guide.v1.md` and dependency manifests |
+| `bin/` | Matching Linux/native binaries built above |
+
+Install pinned Node dependencies for both `server/` and `runtime/web/`. Do not
+copy a developer's dependency symlinks, private files or mutable DBs into a
+release. Preserve `package-lock.json` if assembling a release manually; a copied
+`package.json` alone is insufficient for `npm ci`. Record source/build identities.
+
+### 3. Provision private configuration and persistent data
+
+Create separate service users, private data directories and environment files
+following [examples/server/README.md](../examples/server/README.md). Set the
+registrar public key and keep it disabled; keep keeper dry-run enabled.
+
+| Parameter / group | Meaning |
+| --- | --- |
+| `HOST`, `PORT` | Loopback API listener; not the public HTTPS port |
+| `WEB_RUNTIME_DIR` | Network-matched read-worker source and compiled SDK |
+| `MESSAGES_DIR`, `MESSAGE_INDEX_DIR`, `PUSH_DIR` | Index, device/feed/outbox and push-subscription storage roots |
+| `FINANCIAL_ARCHIVE_FILE`, `COMMUNITY_DB` | Separate permanent archive and community DB paths; the archive override applies to generated Shellnet code |
+| `PM_DAPP_ID`, `EXCHANGE_ACCOUNT_ID`, `BLOCKCHAIN_URL` | Generated Shellnet API scope; not a general override for compiled native helpers |
+| `PUSH_PUBLIC_ORIGIN` | Exact archive/device authorization scope; HTTPS is required |
+| `PUSH_IDENTITY_BINARY`, `FINANCIAL_ARCHIVE_BINARY` | Matching on-demand helper binaries |
+| `CHAIN_WATCHER_SECRET_FILE` | Private shared credential for watcher-to-API messages |
+| `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_SUBJECT` | Browser Web Push configuration |
+| `AGENT_STORAGE_KEY` | 32-byte encryption key encoded as 64 hex characters; preserve with agent storage |
+| `AI_API_KEY`, `AI_API_BASE`, `AI_MODELS`, `AI_GUIDE_FILE` | Explanatory assistant provider and guide; separate from wallet signing |
+| `WALLET_REGISTRAR_CONFIG` | Strict registrar JSON path, including public scope, key path, adapter path and journal directory |
+| `CHAIN_WATCHER_MODE`, `CHAIN_WATCHER_STATE_FILE`, `CHAIN_WATCHER_SERVER_URL` | Cursor mode, durable watcher state and loopback API destination |
+| `KEEPER_DRY_RUN`, `KEEPER_ONCE` | Read-only proposal mode and single-cycle execution |
+
+No secret values are supplied in the templates. Missing push/agent/AI settings
+leave those features unavailable; do not mistake process liveness for readiness.
+
+### 4. Initialize only a genuinely fresh instance
+
+The permanent archive must be explicitly created once with the exact origin
+and DApp. The example initializer uses the API's own schema factory, refuses an
+existing DB and makes no network calls:
+
+```sh
+# Run with your privately provisioned environment, as the API service account.
+node examples/server/initialize-archive.cjs --fresh-install
+```
+
+Separately, while the registrar configuration has `enabled: false`, initialize
+its new journal with its existing operator tool:
+
+```sh
+# WALLET_REGISTRAR_CONFIG must point to the new instance's private JSON.
+node /opt/4all-example/shellnet/current/server/wallet-registrar/operator.cjs initialize --fresh-install
+```
+
+Never use either command to recover a lost production database. API startup
+refuses a missing permanent archive; the registrar requires a valid initialized
+journal. Watcher startup accepts a missing state file as fresh, which is precisely
+why an accidentally missing old state must be restored rather than silently reset.
+
+### 5. Start and verify incrementally
+
+Start the API and disabled registrar, then check the HTTPS proxy and API workers.
+Start the watcher after its shared credential and data scope are verified. Run
+a keeper cycle with `KEEPER_DRY_RUN=1 KEEPER_ONCE=1` before allowing any sending.
+Finally enable registration and continuous keeper only after contract-role,
+funding, constructor, template and code-hash checks. These last steps can submit
+transactions and require your deployment's operator authority.
+
+For the standalone example, useful read-only observations are:
+
+```sh
+systemctl status 4all-review-api@shellnet 4all-review-registrar@shellnet 4all-review-watcher@shellnet 4all-review-keeper@shellnet
+journalctl -u 4all-review-api@shellnet -n 100 --no-pager
+curl --fail https://shellnet.example.invalid/health
+curl --fail https://shellnet.example.invalid/api/web-readiness
+```
+
+Inspect logs locally and redact before sharing. `/health` tests process liveness;
+`/api/web-readiness` tests configured features/runtime presence. Neither proves
+that registration, payments or device push work. Test activation through the
+actual HTTPS gateway, read the recipient constructor/identity, and reconcile a
+small test transfer, exchange and complete market flow. Verify private event
+scope and refusals of unauthenticated internal routes. Use the scenario/evidence
+checklist in [SERVER.md](SERVER.md).
+
+The API and registrar listen on loopback. The HTTPS proxy must support long-lived
+SSE streams without buffering, preserve normal API authorization, expose only
+the intended registrar routes, and keep watcher internal routes non-public.
+The example Nginx configuration documents this separation. Validate it with
+`nginx -t` on the deployment host before any operator-approved reload.
+
+### 6. Backup, restart and rollback
+
+Keep immutable releases separate from mutable data. Preserve the permanent
+financial archive, registrar journal, watcher state, push/feed/outbox DBs,
+community state and matching private encryption/signing configuration. SQLite
+uses WAL: use a coherent SQLite backup/snapshot or stop all writers; copying
+only a live `.sqlite` file is not a complete backup method.
+
+The registrar's existing `operator.cjs backup DESTINATION` creates a checked
+journal backup; stop its service first to release the exclusive lock. Follow
+`maintenance.cjs` restore/recheck rules and keep it disabled during recovery.
+Do not delete a stale lock or pending request simply to make startup succeed.
+Backups contain private user/operation data and must stay outside Git.
+
+A server release rollback does not undo blockchain transactions or schema
+migrations. Restore only compatible, validated DB/config snapshots. Reconcile
+already sent messages, archive cursors and pending notification batches before
+resuming. Browser operation journals and keeper settlement markers provide
+additional boundaries; they do not justify dropping server history.
+
+Scheduling, retention, off-host storage and restore drills are operator tasks.
+The source does not claim that automatic production backup scheduling is already
+implemented. Existing [STATUS.md](STATUS.md) limitations remain applicable.

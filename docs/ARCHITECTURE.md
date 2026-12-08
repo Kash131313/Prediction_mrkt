@@ -20,6 +20,9 @@ flowchart LR
     Wallet --- Exchange[ExchangeVault5]
 ```
 
+The complete process catalog, helper/daemon distinction, storage map, request
+flows and failure behavior are in [SERVER.md](SERVER.md).
+
 ## Browser and wallet
 
 The browser creates or restores a PrivateNoteV3 wallet from a name and a 12-word

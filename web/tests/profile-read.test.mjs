@@ -1,14 +1,14 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile}from'node:fs/promises';
 import {readProfile}from'../src/core/profile-read.js';import {createMarketEventsModel}from'../server/market-events-model.mjs';import {AppMarketService}from'../src/core/app-market-service.js';
-const A='0:07b4a18b45654ff40f57caec127b4672aed218418944589bcb3edd43ef015b00',B='0:5b1f1569aaf12e9de5aa377fbb0c017cc1f53818c94366cd0763d304f61e4b77';
+const A='0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',B='0:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 test('profile retries exactly seven times at 500ms on transient failures, never authentication or proof failures',async()=>{
  let calls=0;const pauses=[];assert.equal(await readProfile(async()=>{if(++calls<8)throw Error('EVENTS_UNAVAILABLE');return 'ok';},{pause:async ms=>pauses.push(ms)}),'ok');assert.equal(calls,8);assert.deepEqual(pauses,Array(7).fill(500));
  for(const code of ['ARCHIVE_AUTH_REQUIRED','ARCHIVE_PROOF','EVENTS_RESPONSE','MARKET_PRIVATE']){calls=0;await assert.rejects(readProfile(async()=>{calls++;throw Error(code);},{pause:async()=>assert.fail('unexpected retry')}),new RegExp(code));assert.equal(calls,1);}
  calls=0;await assert.rejects(readProfile(async()=>{calls++;throw Error('ARCHIVE_NETWORK');},{pause:async()=>{}}),/ARCHIVE_NETWORK/);assert.equal(calls,8);
 });
 test('profile abort prevents another read and another retry',async()=>{const c=new AbortController();let calls=0;await assert.rejects(readProfile(async()=>{calls++;throw Error('EVENTS_UNAVAILABLE');},{signal:c.signal,pause:async()=>{c.abort();}}));assert.equal(calls,1);});
-test('real profile summary, pages and invitations use the single prepared PM5 snapshot and wallet ownership',async()=>{
- const account=JSON.parse(await readFile(new URL('../artifacts/public-market-snapshot.json',import.meta.url))).account;let reads=0;
+test('synthetic profile summary, pages and invitations use the single prepared PM5 snapshot and wallet ownership',async()=>{
+ const account=JSON.parse(await readFile(new URL('./fixtures/synthetic-market.json',import.meta.url))).account;let reads=0;
  const model=createMarketEventsModel({readAccount:async()=>{reads++;return account;}});
  try{
   const summary=await model.scoped(A,'profile',{view:'summary'});assert.equal(summary.wallet,A);assert.ok(Number(summary.value.stats.reputation)>=0);assert.deepEqual(summary.value.configs.map(x=>x.key),[15,24,25,68]);

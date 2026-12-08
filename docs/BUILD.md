@@ -29,16 +29,20 @@ these commands contain no contract deployment or transaction submission step.
 
 The public source suite includes local HTTP/WebSocket server tests and needs
 permission to bind loopback ports. Install both browser and server dependencies
-as shown above. `scripts/test-public.mjs` prints the exact nine files it excludes
-because they require the operator's historical Mainnet snapshot. It runs the
-remaining files with concurrency limited to two to avoid timing-test overload.
+as shown above. `scripts/test-public.mjs` runs every browser test file with
+concurrency limited to two; `npm test` runs the same files with Node's default
+concurrency. No files are excluded for a missing historical Mainnet snapshot.
 
-The complete owner-side suite is `npm test`. It additionally needs an authorized
-local fixture at `web/artifacts/public-market-snapshot.json`. This historical
-snapshot includes wallet identities and history, so it is excluded from the public
-repository. Do not upload it or replace it with a live network read. The owner-side
-suite passed all 584 tests locally under Node.js 22 on 8 December 2026. That result
-is separate from the smaller public CI suite and from live Shellnet operations.
+The nine former snapshot-dependent test files now use a wholly fictional PM5
+account built from ABI fields and explicit example data. They still exercise
+real WASM getters, scoped server readers and authorization. No live wallet names,
+history or private operator snapshot is needed. Read the
+[fixture provenance and regeneration procedure](../examples/synthetic-market/README.md).
+
+The complete 584-test browser suite passed locally under Node.js 22 on
+8 December 2026 with the fictional fixture, without historical-test exclusions.
+Check the current CI result when reviewing a later revision. Offline fixture checks are
+separate from real network operations and the dated Shellnet acceptance reports.
 
 ## Contract compiler
 
@@ -60,7 +64,7 @@ from `.tvc`, rather than the SHA-256 of the entire TVC, to the network code hash
 ## Rust services and offline helper
 
 ```sh
-cargo build --locked --manifest-path media-server/chain-push-watcher/Cargo.toml --bin acki-chain-push-watcher --bin financial_archive --bin push_identity
+cargo build --locked --manifest-path media-server/chain-push-watcher/Cargo.toml --bin acki-chain-push-watcher --bin wallet_registrar --bin financial_archive --bin push_identity
 cargo build --locked --manifest-path media-server/chain-push-watcher/Cargo.toml --bin pm5_snapshot
 media-server/chain-push-watcher/target/debug/pm5_snapshot code /tmp/4all-contract-build/PredictionMarketV5.tvc /tmp/4all-code-params.json
 ```

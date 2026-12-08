@@ -1,0 +1,25 @@
+# Standalone template, not a production unit export.
+[Unit]
+Description=4ALL review keeper instance %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=review-keeper-%i
+Group=review-keeper-%i
+WorkingDirectory=/opt/4all-example/%i/current/runtime/web
+EnvironmentFile=/etc/4all-example/%i/keeper.env
+ExecStart=/opt/node22/bin/node /opt/4all-example/%i/current/runtime/web/server/market-keeper.mjs
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStopSec=60
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

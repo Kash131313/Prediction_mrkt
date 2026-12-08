@@ -1,0 +1,18 @@
+{
+  "public": {
+    "origin": "https://shellnet.example.invalid",
+    "market": "0:ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+    "dapp": "ae3329f1900e938e36b6f02d87de66d706c1c7cac32b2b017766e12a49e4b58f",
+    "marketCodeHash": "cb8e18cf95c749c0745099074d6b36a18c654645fff6d34ffef320b3a7dc2249",
+    "walletCodeHash": "0b218b9d98faf7575cc5fa5fa9e1c1bd5e55501211545247792076bb44db9d19",
+    "registrarPublicKey": "REPLACE_WITH_YOUR_REGISTRAR_PUBLIC_KEY",
+    "dailyLimit": 0,
+    "challengeSeconds": 120,
+    "maxRecords": 10000
+  },
+  "dataDirectory": "/var/lib/4all-example/shellnet/registrar",
+  "adapterBinary": "/opt/4all-example/shellnet/current/bin/wallet_registrar",
+  "keyFile": "/etc/4all-example/shellnet/registrar.hex",
+  "enabled": false,
+  "port": 5313
+}

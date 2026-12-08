@@ -9,12 +9,12 @@ import {hex,unhex} from '../src/core/bytes.js';
 import {adminSettingsHTML,adminValueLabel} from '../src/admin-ui.js';
 import {encodeAdminConfigValue,validateAdminConfigResponse} from '../src/generated/admin-settings.js';
 await init({module_or_path:await readFile(new URL('../public/sdk/fourall_web_chain_bg.wasm',import.meta.url))});
-const account=JSON.parse(await readFile(new URL('../artifacts/public-market-snapshot.json',import.meta.url))).account,run=r=>JSON.parse(execute(JSON.stringify(r))),owner=run({op:'adminOwner',account}).owner,base={account,publicKey:owner,now:1800000000};
+const account=JSON.parse(await readFile(new URL('./fixtures/synthetic-market.json',import.meta.url))).account,run=r=>JSON.parse(execute(JSON.stringify(r))),owner=run({op:'adminOwner',account}).owner,base={account,publicKey:owner,now:1800000000};
 const real=run({op:'adminOverview',...base}),key='01'.repeat(32),publicKey=hex(ed25519.getPublicKey(unhex(key))),A='0:'+'a'.repeat(64);
 function fixture(){const access=new AbortController(),session={identity:{name:'Synthetic_1',binding:{address:A}},actionSignal:access.signal},state={owner:publicKey,calls:[],accounts:0,gate:null,missing:false};
  const dependencies={session,now:()=>1800000000000,account:async(address,{signal})=>{assert.equal(address,CONFIG.market);state.accounts++;if(state.gate)await state.gate();return account;},chain:{call:async r=>{state.calls.push(r);assert.equal(JSON.stringify(r).includes(key),false);if(r.op==='adminOwner')return {owner:state.owner};if(r.op==='adminOverview')return {...real,owner:r.publicKey,configs:state.missing?real.configs.slice(1):real.configs};if(r.op==='adminConfigQuote'){const q=run({...r,publicKey:owner});return {...q,owner_pubkey:r.publicKey};}throw new Error('UNEXPECTED_OPERATION');}}};return {session,access,state,dependencies,service:new AdminMarket(dependencies)};
 }
-test('all 62 settings (57 original + 5 Diamond) and exact complete statistics read from real saved public contract data',()=>{
+test('all 62 settings (57 original + 5 Diamond) and exact complete statistics read from synthetic public contract data',()=>{
  const diamond=[68,69,70,1070,2070],old=ADMIN_ITEMS.filter(i=>!diamond.includes(i.key));
  assert.equal(ADMIN_ITEMS.length,62);assert.equal(new Set(ADMIN_ITEMS.map(i=>i.key)).size,62);assert.ok(diamond.every(k=>ADMIN_ITEMS.some(i=>i.key===k)));assert.equal(validateAdminConfigResponse(real.configs,ADMIN_ITEMS).size,62);assert.deepEqual(new Set(real.configs.map(c=>c.key)),new Set(ADMIN_ITEMS.map(i=>i.key)));assert.equal(old.length,57);assert.ok(diamond.every(k=>real.configs.find(c=>c.key===k).value==='0'));assert.equal(real.stats.total_events,31);assert.equal(real.stats.disputed_count,0);assert.equal(real.stats.pn_count,8);assert.equal(real.stats.wallet_count,15);
 });
@@ -52,14 +52,14 @@ test('complete admin view filters by original RU/EN labels, uses original format
  for(const language of ['ru','en']){const html=adminSettingsHTML(real,language);assert.equal((html.match(/data-admin-config=/g)||[]).length,56);assert.doesNotMatch(html,/type="password"/);assert.match(html,/USDC/);const filtered=adminSettingsHTML(real,language,'2010');assert.equal((filtered.match(/data-admin-config=/g)||[]).length,1);}
  assert.equal(adminValueLabel(ADMIN_ITEMS.find(i=>i.key===2010),'9007199254740993'),'9007199254.740993 USDC');
 });
-test('notification pages run original dispute scan against a saved real PM account and reject owner/account substitutions',()=>{
+test('notification pages run original dispute scan against a synthetic PM5 account and reject owner/account substitutions',()=>{
  const first=run({op:'adminNotificationPage',...base,page:0}),last=run({op:'adminNotificationPage',...base,page:1});
  assert.equal(first.total,'31');assert.equal(first.hasMore,true);assert.equal(last.hasMore,false);assert.deepEqual(first.ids,[]);assert.deepEqual(last.ids,[]);
  for(const patch of [{publicKey:'f'.repeat(64)},{account:'bad'},{page:-1},{page:null}])assert.throws(()=>run({op:'adminNotificationPage',...base,page:0,...patch}));
  assert.throws(()=>run({op:'adminNotificationReserve',...base,reserveAccount:account}));
 });
 
-test('administrator reads all event pages, including private metadata, and the original full wallet-name map',()=>{
+test('administrator reads all event pages, including private metadata, and the synthetic full wallet-name map',()=>{
  const first=run({op:'adminEventPage',...base,page:0}),second=run({op:'adminEventPage',...base,page:1}),wallets=run({op:'adminWalletDirectory',...base});assert.equal(first.events.length,20);assert.equal(second.events.length,11);assert.equal(first.hasMore,true);assert.equal(second.hasMore,false);assert.equal(new Set([...first.events,...second.events].map(e=>e.id)).size,31);assert.ok(wallets.wallets.length>0);assert.ok(wallets.wallets.every(w=>typeof w.name==='string'&&typeof w.address==='string'));
  assert.throws(()=>run({op:'adminWalletDirectory',...base,publicKey:'f'.repeat(64)}));
 });

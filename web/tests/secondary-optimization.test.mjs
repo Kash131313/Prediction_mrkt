@@ -25,7 +25,7 @@ test('unconfirmed secondary submission remains pending, is looked up several tim
  assert.equal(appMarketOutcome({kind:'secondary_trade',entry:{event_id:'73',outcome:'refunded',secondary:{action:'create',bet_id:'101',fee_nano:'2'}}}).state,'listing_refunded');
 });
 test('server secondary pages reuse one PM5 snapshot, original native DTOs and signed-in wallet scope',async()=>{
- const snapshot=JSON.parse(await readFile(new URL('../artifacts/public-market-snapshot.json',import.meta.url))).account;let reads=0;const model=createMarketEventsModel({readAccount:async()=>{reads++;return snapshot;}});
+ const snapshot=JSON.parse(await readFile(new URL('./fixtures/synthetic-market.json',import.meta.url))).account;let reads=0;const model=createMarketEventsModel({readAccount:async()=>{reads++;return snapshot;}});
  try{
   const listings=await model.scoped(A,'secondary',{view:'listings',offset:0,indexRevision:null,limit:20});assert.ok(Array.isArray(listings.value.page.listings));assert.ok(listings.value.names);
   const own=await model.scoped(A,'secondary',{view:'positions',sold:false,before:null,historyTotal:null,limit:20});assert.equal(own.value.page.wallet,A);assert.equal(own.value.page.sold,false);assert.equal(reads,1);

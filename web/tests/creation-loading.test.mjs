@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile}from'node:fs/promises';
 import {createMarketEventsModel}from'../server/market-events-model.mjs';import {AppMarketService}from'../src/core/app-market-service.js';
-const A='0:5b1f1569aaf12e9de5aa377fbb0c017cc1f53818c94366cd0763d304f61e4b77',B='0:'+'b'.repeat(64);
+const A='0:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',B='0:'+'b'.repeat(64);
 test('creation options for all three currencies reuse the server snapshot and authenticated owner',async()=>{
- let reads=0;const account=JSON.parse(await readFile(new URL('../artifacts/public-market-snapshot.json',import.meta.url))).account,model=createMarketEventsModel({readAccount:async()=>{reads++;return account;}});
+ let reads=0;const account=JSON.parse(await readFile(new URL('./fixtures/synthetic-market.json',import.meta.url))).account,model=createMarketEventsModel({readAccount:async()=>{reads++;return account;}});
  try{
   const out=await model.scoped(A,'creation',{view:'options',tokens:[1,2,3],privateMode:false,wantsFee:true});assert.equal(out.wallet,A);assert.deepEqual(out.value.quotes.map(q=>q.bet_token),[1,2,3]);assert.ok(out.value.quotes.every(q=>q.wallet===A));
   const privateQuote=await model.scoped(A,'creation',{view:'options',tokens:[3],privateMode:true,wantsFee:false});assert.equal(privateQuote.value.quotes.length,1);assert.equal(privateQuote.value.quotes[0].is_private,true);assert.equal(privateQuote.value.quotes[0].creator_percent,0);
