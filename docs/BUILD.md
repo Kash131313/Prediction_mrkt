@@ -18,7 +18,7 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.121 --locked --root web/.tools
 cd web
 npm run build:chain
-npm test
+node scripts/test-public.mjs
 npm run build
 ```
 
@@ -27,10 +27,18 @@ The chain build generates `web/public/sdk`, a content-addressed copy under
 Vite writes the website to `web/dist`. Installing/building runs code locally but
 these commands contain no contract deployment or transaction submission step.
 
-`npm test` includes local HTTP/WebSocket server tests and needs permission to
-bind loopback ports. One HTTP test also needs the public historical PM5 snapshot
-at `web/artifacts/public-market-snapshot.json`, included in this repository.
-It is a fixed fixture, not a current chain snapshot.
+The public source suite includes local HTTP/WebSocket server tests and needs
+permission to bind loopback ports. Install both browser and server dependencies
+as shown above. `scripts/test-public.mjs` prints the exact nine files it excludes
+because they require the operator's historical Mainnet snapshot. It runs the
+remaining files with concurrency limited to two to avoid timing-test overload.
+
+The complete owner-side suite is `npm test`. It additionally needs an authorized
+local fixture at `web/artifacts/public-market-snapshot.json`. This historical
+snapshot includes wallet identities and history, so it is excluded from the public
+repository. Do not upload it or replace it with a live network read. The owner-side
+suite passed all 584 tests locally under Node.js 22 on 8 December 2026. That result
+is separate from the smaller public CI suite and from live Shellnet operations.
 
 ## Contract compiler
 

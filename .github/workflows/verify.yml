@@ -24,9 +24,12 @@ jobs:
       - run: cargo install wasm-bindgen-cli --version 0.2.121 --locked --root web/.tools
       - run: npm ci --ignore-scripts
         working-directory: web
+      - run: npm ci --ignore-scripts
+        working-directory: media-server
       - run: npm run build:chain
         working-directory: web
-      - run: npm test
+      - name: Public source tests (historical private fixture excluded)
+        run: node scripts/test-public.mjs
         working-directory: web
   registrar:
     runs-on: ubuntu-latest

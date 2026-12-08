@@ -19,7 +19,11 @@ against locally held private material. Scanner matches in synthetic test data
 are documented narrowly in `.gitleaks.toml`. Automated scanning cannot establish
 a security audit of the application's authorization or financial logic.
 
-Historical fixture files contain public blockchain snapshots, addresses and
+The full historical Mainnet snapshot used by internal tests includes wallet
+identities and history and is excluded. Public CI explicitly identifies tests
+requiring it; full owner-side testing requires authorized local access.
+
+The included historical fixture files contain public blockchain snapshots, addresses and
 public keys. They do not contain wallet signing keys. Some fixtures intentionally
 use public deterministic test signing material in code. Anyone can reproduce
 that material. Never fund or reuse a fixture identity.
