@@ -21,7 +21,7 @@ jobs:
         with:
           path: web/.tools
           key: wasm-bindgen-0.2.121
-      - run: npm install --global wasm-bindgen-cli@0.2.121
+      - run: cargo install wasm-bindgen-cli --version 0.2.121 --locked --root web/.tools
       - run: npm ci --ignore-scripts
         working-directory: web
       - run: npm run build:chain
